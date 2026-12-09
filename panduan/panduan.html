@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Panduan Ringkas — Analisis Alpha &amp; Theta EEG</title>
+<!-- Sumber PDF panduan. Cetak ulang: weasyprint panduan/panduan.html Panduan_Belajar_EEG_Alpha_Theta.pdf
+     Semua angka dihitung dengan kode index.html (versi 7, pipeline) pada 56 rekaman Mumtaz EC, Desember 2026. -->
+<style>
+@page{size:A4;margin:15mm 16mm 16mm;
+  @top-right{content:string(bab,start);font:7.5pt "Noto Sans";color:#7a838a}
+  @bottom-center{content:counter(page);font:7.5pt "Noto Sans";color:#7a838a}}
+@page:first{@top-right{content:none}}
+html{font:9.2pt/1.42 "Noto Sans",sans-serif;color:#1d2226;text-align:justify;hyphens:auto}
+h1,h2,h3{font-family:"Noto Serif",serif;text-align:left;line-height:1.2;break-after:avoid}
+h1{font-size:19pt;margin:0 0 4pt}
+h2{font-size:13pt;margin:13pt 0 5pt;padding-top:3pt;border-top:1.4pt solid #1d2226;string-set:bab content()}
+h3{font-size:10pt;margin:9pt 0 3pt}
+p{margin:0 0 5pt}ul,ol{margin:0 0 5pt;padding-left:14pt}li{margin:0 0 1.5pt}
+.kicker{font-size:7.5pt;letter-spacing:.12em;text-transform:uppercase;color:#5d666d;margin:0 0 6pt}
+.lead{font-size:10pt;color:#3d464d;margin-bottom:8pt}
+.H{color:#0f7f86;font-weight:600}.D{color:#b0215f;font-weight:600}
+.box{border-left:3pt solid #0f7f86;background:#eef7f7;padding:5pt 8pt;margin:5pt 0 7pt;break-inside:avoid}
+.box.warn{border-color:#b0215f;background:#fbeff4}
+.box b:first-child{display:block;margin-bottom:1pt}
+.f{font-family:"DejaVu Sans",sans-serif;font-size:8.6pt;background:#f4f5f6;padding:3pt 7pt;margin:3pt 0 5pt;border-radius:2pt;text-align:left;break-inside:avoid}
+code{font-family:"DejaVu Sans Mono",monospace;font-size:8pt;background:#f1f3f4;padding:0 2pt}
+thead{break-after:avoid}table{border-collapse:collapse;width:100%;margin:3pt 0 7pt;font-size:8.2pt;text-align:left;break-inside:auto}
+th,td{border-bottom:.5pt solid #d5dadd;padding:2.2pt 4pt;vertical-align:top}
+th{font-weight:600;color:#4d565d;border-bottom:.9pt solid #1d2226}
+tr{break-inside:avoid}
+td.n,th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.sig{background:#f9dde8}
+.sc td{padding:1.8pt 3pt}.sc{font-size:7.8pt}
+figure{margin:5pt 0 7pt;break-inside:avoid}figure img{width:100%}
+figcaption{font-size:7.8pt;color:#4d565d;text-align:left}
+.cols{columns:2;column-gap:14pt}.cols>*{break-inside:avoid}
+.qa p{margin:0 0 4pt}.qa b{display:block}
+.toc{columns:2;font-size:8.6pt;margin:4pt 0 8pt;padding-left:14pt}
+.small{font-size:7.8pt;color:#4d565d}
+</style>
+</head>
+<body>
+
+<p class="kicker">Panduan ringkas &amp; persiapan tanya-jawab</p>
+<h1>Perbandingan Alpha dan Theta EEG antara Pasien Depresi dan Orang Sehat</h1>
+<p class="lead">Rumus, cara kerja, cara membaca hasil, cara menganalisis, dan apa yang terjadi bila parameter diubah saat demo. Semua angka dihitung dengan kode web (versi 7, tampilan pipeline 7 langkah) pada 56 rekaman asli dataset Mumtaz (Desember 2026).</p>
+<ol class="toc">
+<li>Pesan utama</li><li>Data dan asal label sehat/depresi</li><li>Cara kerja dan rumus</li><li>Statistik dan model</li><li>Cara memakai dan membaca web (7 langkah)</li><li>Cara menganalisis</li><li>Kalau parameter diubah</li><li>Tanya-jawab kilat</li>
+</ol>
+
+<h2>1. Pesan utama</h2>
+<div class="box"><b>Satu kalimat</b>Web menghitung daya theta (4–8 Hz) dan alpha (8–13 Hz) dari EEG istirahat mata tertutup, membandingkan kelompok sehat dan depresi secara statistik, lalu menguji apakah pola itu bisa membedakan individu. Pada data asli, <b>setelah artefak dibersihkan, theta dan alpha tidak berbeda bermakna</b>, dan model tidak lebih baik dari menebak.</div>
+<table>
+<tr><th>Hal</th><th>Nilai (pengaturan bawaan)</th></tr>
+<tr><td>Subjek</td><td><span class="H">27 sehat</span> + <span class="D">29 depresi (MDD)</span>, mata tertutup, 19 kanal, 256 Hz, ±5 menit</td></tr>
+<tr><td>Theta relatif</td><td>16,0% vs 15,9% — q = 0,97</td></tr>
+<tr><td>Alpha relatif</td><td>34,8% vs 31,6% — q = 0,68</td></tr>
+<tr><td>FAA</td><td>0,15 vs 0,05 — q = 0,26</td></tr>
+<tr><td>Model</td><td>akurasi 46% [95% CI 34–59], AUC 0,47, uji permutasi p = 0,41 → setara menebak</td></tr>
+<tr><td>Pelajaran utama</td><td>tanpa menghapus derau alat 4,4–5,6 Hz muncul “theta sehat lebih tinggi” palsu (q = 0,002)</td></tr>
+</table>
+<div class="box warn"><b>Jangan pernah mengatakan</b>“Web ini mendiagnosis depresi” (katakan: mengklasifikasikan pola sinyal untuk penelitian) · “Tidak signifikan = tidak ada beda sama sekali” (katakan: tidak ada bukti beda pada sampel ini; CI masih memuat efek kecil) · “Model ML-nya akurat” (akurasi jujur 46%; angka 70% hanya didapat bila model diuji pada data latihnya sendiri).</div>
+
+<h2>2. Data dan asal label sehat/depresi</h2>
+<p><b>Dataset:</b> Mumtaz (2016), “MDD Patients and Healthy Controls EEG Data (New)”, figshare, doi:10.6084/m9.figshare.4244171.v2 (CC BY 4.0); terkait Mumtaz dkk. (2017), PLoS ONE. EDF, 19 kanal 10–20, referensi telinga terhubung, 256 Hz.</p>
+<h3>Siapa sehat, siapa depresi?</h3>
+<p><b>Label tidak dihitung dari EEG.</b> Label berasal dari diagnosis klinis tim peneliti asli (Mumtaz dkk., 2017). Kelompok depresi adalah 34 pasien rawat jalan Hospital Universiti Sains Malaysia yang memenuhi kriteria DSM-IV untuk MDD, berusia 18–65 tahun. Pasien dengan gangguan psikotik/kognitif, penyalahgunaan obat, kehamilan, atau epilepsi dikeluarkan, dan obat dihentikan 2 minggu (washout) sebelum perekaman. Kelompok sehat adalah 30 orang seusia yang diperiksa dan dinyatakan tidak memiliki gangguan psikiatri. Makalah tidak menyebut siapa yang menegakkan diagnosis. Web hanya <b>membaca label itu dari nama file</b>:</p>
+<table>
+<tr><th>Nama file mengandung</th><th>Kelompok di web</th></tr>
+<tr><td><code>mdd</code>, <code>depres</code>, <code>pasien</code>, <code>patient</code></td><td class="D">Depresi</td></tr>
+<tr><td><code>sehat</code>, <code>healthy</code>, <code>control</code>, <code>kontrol</code>, <code>normal</code>, atau pola <code>H S1</code></td><td class="H">Sehat</td></tr>
+<tr><td>lainnya</td><td>Belum diketahui → diberi putusan oleh model</td></tr>
+</table>
+<p>Label bisa diganti di kolom Kelompok pada tabel file. File “Belum diketahui” mendapat putusan model: P ≥ 60% Depresi, P ≤ 40% Sehat, di antaranya “Tidak dapat dipastikan”. Karena AUC ≈ 0,5, putusan ini <b>tidak bisa diandalkan</b>; itulah temuannya.</p>
+<h3>Pemeriksaan kualitas</h3>
+<table>
+<tr><th>Masalah</th><th>Temuan</th><th>Tindakan</th></tr>
+<tr><td>File hilang</td><td>6 dari 64 file EC tidak ada di figshare (H S12, H S18, MDD S4, S8, S12, S16)</td><td>tersedia 28 H + 30 MDD</td></tr>
+<tr><td>Duplikat</td><td>H S27 = H S30, MDD S33 = MDD S34 (identik byte-per-byte)</td><td>satu dibuang → 27 H + 29 MDD; web memberi tombol “Sisihkan duplikat” di Langkah 1</td></tr>
+<tr><td>Derau pita sempit</td><td>10 file sehat (1 MDD) punya garis tajam 4,4–5,6 Hz + harmonik</td><td>dideteksi &amp; dihapus (bagian 3, langkah 5)</td></tr>
+<tr><td>Filter alat berbeda</td><td>daya 1 Hz rekaman MDD jauh lebih rendah (Mann–Whitney p = 2×10<sup>−6</sup>)</td><td>dilaporkan sebagai perancu; uji ulang daya total 2–40 Hz</td></tr>
+</table>
+
+<h2>3. Cara kerja dan rumus</h2>
+<p><b>Alur:</b> baca EDF → referensi → segmen 2 detik &amp; tolak artefak → spektrum Welch → hapus derau sempit → fitur → statistik &amp; model.</p>
+<p><b>1. Baca EDF.</b> Nilai digital <i>d</i> (16-bit) diubah ke µV:</p>
+<div class="f">x = (d − d<sub>min</sub>) · (p<sub>max</sub> − p<sub>min</sub>) / (d<sub>max</sub> − d<sub>min</sub>) + p<sub>min</sub></div>
+<p><b>2. Referensi.</b> Bawaan: sesuai rekaman (telinga terhubung). CAR: rata-rata semua kanal dikurangkan dari tiap kanal, x′<sub>c</sub>(n) = x<sub>c</sub>(n) − (1/C) Σ<sub>j</sub> x<sub>j</sub>(n).</p>
+<p><b>3. Segmen &amp; artefak.</b> Segmen L = 512 sampel (2 detik), bergeser 1 detik (tumpang-tindih 50%). Tren linear tiap segmen dibuang; bila |amplitudo| di kanal mana pun &gt; ambang (bawaan 100 µV), segmen dibuang untuk semua kanal. EEG istirahat normal 10–50 µV; kedip/gerak jauh di atas 100 µV.</p>
+<p><b>4. Spektrum Welch.</b> Tiap segmen: kurangi rata-rata, kalikan jendela Hann w[n] = 0,5 − 0,5·cos(2πn/L), FFT, lalu rata-ratakan K segmen:</p>
+<div class="f">P(f<sub>k</sub>) = (1/K) Σ<sub>segmen</sub> |X<sub>k</sub>|² / (f<sub>s</sub> · Σ<sub>n</sub> w[n]²) × 2  [µV²/Hz]<br>resolusi Δf = f<sub>s</sub>/L = 256/512 = 0,5 Hz</div>
+<p>Hann mengurangi kebocoran spektral; perataan K segmen menurunkan varians ±1/K. Hasil identik dengan <code>scipy.signal.welch</code> (selisih &lt; 10<sup>−14</sup>).</p>
+<p><b>5. Derau pita sempit.</b> Pada spektrum resolusi 0,125 Hz (rata-rata kanal), frekuensi f₀ di 1–45 Hz dianggap derau bila: puncak lokal, ≥ 8× median sekitarnya (0,5–2 Hz kiri-kanan), dan lebar setengah-daya ≤ 0,4 Hz (ritme otak selebar 0,5–2 Hz). Penghapusan (interpolasi spektrum, Leske &amp; Dalal, 2019): bin f₀ ± 1 Hz diganti garis lurus pada skala log antara f₀ − 1,5 dan f₀ + 1,5 Hz.</p>
+<p><b>6. Fitur.</b> Daya pita = jumlah spektrum di pita dikali Δf:</p>
+<div class="f">Daya[a, b) = Σ<sub>a ≤ f<sub>k</sub> &lt; b</sub> P(f<sub>k</sub>) · Δf  [µV²]<br>Daya relatif = 100 × Daya pita / Daya[1, 40)</div>
+<table>
+<tr><th>Fitur</th><th>Definisi</th><th>Catatan</th></tr>
+<tr><td>Daya absolut θ/α</td><td>rata-rata 17 kanal (tanpa Fp1/Fp2)</td><td>Fp1/Fp2 di atas mata, paling tercemar kedip</td></tr>
+<tr><td>Daya relatif θ/α (%)</td><td>100 × pita / total 1–40 Hz</td><td>menormalkan beda antar-orang/alat</td></tr>
+<tr><td>Rasio θ/α</td><td>rata-rata θ / rata-rata α</td><td>pergeseran ke frekuensi lambat</td></tr>
+<tr><td>FAA</td><td>ln(α F4) − ln(α F3)</td><td>negatif = alpha kiri lebih besar (model Davidson)</td></tr>
+<tr><td>PAF</td><td>puncak 7–13 Hz kanal O/P, δ = ½(α−γ)/(α−2β+γ)</td><td>interpolasi parabola 3 bin di sekitar puncak</td></tr>
+<tr><td>CoG</td><td>Σ f·P(f) / Σ P(f), 7–13 Hz</td><td>frekuensi pusat alpha</td></tr>
+<tr><td>Per area</td><td>F, C (+T3/T4), P (+T5/T6), O</td><td>pola topografi</td></tr>
+</table>
+
+<h2>4. Statistik dan model</h2>
+<div class="box"><b>Bagaimana file sehat dan depresi dibandingkan</b>Web tidak mengadu satu file sehat dengan satu file depresi. (1) Setiap file diringkas menjadi satu nilai per fitur, misalnya theta relatif H S1 = 12,2% dan MDD S1 = 13,1%. (2) Nilai dikumpulkan per kelompok: 27 nilai sehat (rata-rata 16,0%, SD 6,2) dan 29 nilai depresi (15,9%, SD 4,9). (3) Uji statistik menilai apakah selisih rata-rata (0,1%) lebih besar daripada wajarnya variasi antar-orang (±5–6%). Di sini tidak (q = 0,97). Model menjawab pertanyaan lain: bisakah satu orang baru ditebak kelompoknya?</div>
+<p><b>Welch t-test</b> (tidak menganggap varians sama; ukuran kelompok berbeda):</p>
+<div class="f">t = (x̄<sub>D</sub> − x̄<sub>H</sub>) / √(s<sub>H</sub>²/n<sub>H</sub> + s<sub>D</sub>²/n<sub>D</sub>)<br>df = (s<sub>H</sub>²/n<sub>H</sub> + s<sub>D</sub>²/n<sub>D</sub>)² / [(s<sub>H</sub>²/n<sub>H</sub>)²/(n<sub>H</sub>−1) + (s<sub>D</sub>²/n<sub>D</sub>)²/(n<sub>D</sub>−1)]<br>95% CI = selisih ± t<sub>0,975;df</sub>·SE</div>
+<p><b>Skala ln</b> untuk daya absolut dan rasio θ/α (selalu positif, miring ke kanan). Selisih rata-rata ln menjadi <b>rasio rerata geometrik</b> exp(selisih): “×1,12 [0,79–1,60]” = depresi 12% lebih tinggi, tetapi CI memuat 1, jadi tidak ada beda.</p>
+<p><b>Mann–Whitney U</b> (berbasis peringkat, tanpa asumsi normal) sebagai pembanding; bila sepakat dengan t-test, kesimpulan lebih kuat. <b>Cohen's d</b> = selisih / SD gabungan; 0,2 kecil, 0,5 sedang, 0,8 besar.</p>
+<p><b>Koreksi FDR Benjamini–Hochberg.</b> Urutkan m nilai p: p<sub>(1)</sub> ≤ … ≤ p<sub>(m)</sub>, lalu q<sub>(i)</sub> = min<sub>j≥i</sub> p<sub>(j)</sub>·m/j. Signifikan bila <b>q &lt; 0,05</b>. Keluarga uji: 8 fitur; 4 area; 19 kanal × 2 pita.</p>
+<p><b>Model: regresi logistik L2</b> pada 16 fitur ter-standardisasi z = (x − μ)/σ:</p>
+<div class="f">P(depresi) = 1 / (1 + e<sup>−(b + Σ w<sub>j</sub>z<sub>j</sub>)</sup>)<br>J = −Σ[y ln p + (1−y) ln(1−p)] + (λ/2) Σ w<sub>j</sub>²<br>(IRLS / Newton–Raphson)</div>
+<ul>
+<li><b>λ</b> dipilih dari {0,3; 1; 3; 10; 30; 100} dengan validasi silang 5-lipat berstrata (log-loss terkecil).</li>
+<li><b>Leave-one-out bersarang:</b> untuk tiap subjek, μ, σ, λ, dan bobot dihitung dari 55 subjek lain saja, lalu subjek itu diprediksi. Tidak ada kebocoran data.</li>
+<li><b>Metrik:</b> akurasi (TP+TN)/N (CI Wilson); sensitivitas TP/(TP+FN); spesifisitas TN/(TN+FP); AUC = peluang skor pasien acak &gt; skor sehat acak (0,5 = menebak).</li>
+<li><b>Uji permutasi:</b> label diacak 100×, seluruh prosedur diulang; p = (1 + jumlah acakan dengan akurasi seimbang ≥ asli)/101.</li>
+</ul>
+<h3>Cara model belajar (dengan angka data asli)</h3>
+<div class="box"><b>Pengibaratan</b>Murid belajar menebak mangga matang dari beberapa petunjuk (warna, aroma, kekenyalan). Petunjuk = 16 angka EEG, “matang” = depresi. Awalnya ia menebak 50:50 untuk semua mangga. Setiap tebakan dicocokkan dengan kunci jawaban; petunjuk yang membantu dinaikkan <b>bobotnya</b>, yang menyesatkan diturunkan. <b>Rem</b> (λ) mencegahnya menghafal kebetulan seperti “yang matang selalu di keranjang kiri”. <b>Ujian jujur</b>: satu mangga disembunyikan, murid belajar dari sisanya, lalu menebak mangga itu; diulang untuk setiap mangga.</div>
+<table>
+<tr><th style="width:4%">#</th><th style="width:24%">Tahap</th><th>Yang terjadi (pengaturan bawaan, 27 H + 29 D)</th></tr>
+<tr><td>1</td><td>Bahan belajar</td><td>Tabel 56 orang × 16 fitur + kunci y (1 = depresi, 0 = sehat). Fitur yang kosong pada &gt; 20% orang dibuang.</td></tr>
+<tr><td>2</td><td>Standardisasi</td><td>x′ = (x − μ)/σ per fitur, supaya PAF (±10 Hz), FAA (±0,1), dan persen bisa dibandingkan dan didenda adil.</td></tr>
+<tr><td>3</td><td>Rumus tebakan</td><td>z = b + Σ w<sub>j</sub>x′<sub>j</sub>; P = 1/(1+e<sup>−z</sup>). z = −2, 0, 2 → 12%, 50%, 88%. Depresi bila P ≥ 50%. e<sup>w</sup> = pengali odds bila fitur naik 1 SD.</td></tr>
+<tr><td>4</td><td>Ukuran salah (log-loss)</td><td>−[y ln p + (1−y) ln(1−p)]: benar-yakin (p = 0,9) → 0,105; ragu (0,5) → 0,693; salah-yakin (0,1) → 2,303. Titik awal (semua 50%) = 56 × ln 2 = 38,82.</td></tr>
+<tr><td>5</td><td>Rem L2</td><td>Diminimalkan: Σ log-loss + (λ/2) Σ w<sub>j</sub>² (b tidak didenda).</td></tr>
+<tr><td>6</td><td>Mencari bobot (Newton–Raphson/IRLS)</td><td>g = Σ(p<sub>i</sub>−y<sub>i</sub>)x̃<sub>i</sub> + λw; H = Σ p<sub>i</sub>(1−p<sub>i</sub>)x̃<sub>i</sub>x̃<sub>i</sub>ᵀ + λI; [b,w] ← [b,w] − H⁻¹g, berhenti bila perubahan &lt; 10⁻⁷. Model akhir (λ = 3): total 38,82 → 33,32 → 33,28 → … selesai dalam <b>5 putaran</b> (fungsi cembung, tidak ada lembah palsu).</td></tr>
+<tr><td>7</td><td>Memilih λ (CV 5-lipat berstrata)</td><td>Log-loss ujian per orang: λ 0,3 → 0,755; 1 → 0,703; <b>3 → 0,691</b> (dipilih); 10 → 0,695; 30 → 0,702; 100 → 0,703. Patokan menebak 50% = 0,693: λ terbaik pun praktis sama dengan menebak.</td></tr>
+<tr><td>8</td><td>Ujian jujur (LOO bersarang)</td><td>Untuk tiap orang: sembunyikan, ulangi tahap 2–7 dengan 55 orang lain, tebak. Total 56 × (1 + 6 × 5) = 1.736 kali pelatihan. Akurasi <b>70%</b> bila diuji pada data latih sendiri (menyontek) vs <b>46%</b> pada ujian jujur: selisih 23 poin = hafalan.</td></tr>
+<tr><td>9</td><td>Contoh satu orang (H S1)</td><td>Sumbangan w·x′ 16 fitur dijumlah: z = 0,076 − 0,208 = −0,132 → P = 46,7% (Sehat) pada model akhir; pada ujian jujur 51,0% (Depresi, salah).</td></tr>
+</table>
+<p>AUC dihitung dari pasangan: dari 29 × 27 = 783 pasangan pasien–sehat, pasien mendapat peluang lebih tinggi pada 370 pasangan → AUC = 370/783 = 0,47. Bobot akhir terbesar: CoG +0,45, alpha rel. oksipital −0,44, FAA −0,42 (kecil dan bercampur arah).</p>
+
+<h2>5. Cara memakai dan membaca web (7 langkah)</h2>
+<p>Web berbentuk <b>pipeline</b>: menu kiri berisi Langkah 0–7 (di HP lewat tombol ☰); langkah yang selesai bertanda ✓, dan langkah yang belum bisa dikerjakan menampilkan petunjuk ke langkah sebelumnya. Setiap langkah punya kotak <b>Pengibaratan</b> untuk orang awam, dan setiap hasil punya tombol <b>Cara kerja · Rumus · Cara membaca · Kesimpulan</b>. Tombol Rumus dan Kesimpulan memakai angka data yang sedang dimuat, jadi bisa langsung dibacakan saat ditanya. Kolom kanan berisi contoh kalimat (pengaturan bawaan).</p>
+<table>
+<tr><th style="width:16%">Langkah</th><th style="width:40%">Yang ditampilkan dan dibaca</th><th>Contoh kalimat</th></tr>
+<tr><td>0 Mulai</td><td>Pertanyaan penelitian, gambaran pipeline, pita EEG, asal label</td><td>“Label berasal dari diagnosis DSM-IV klinisi di HUSM, bukan dari EEG.”</td></tr>
+<tr><td>1 Muat data</td><td>Seret file <code>EC.edf</code>. Tabel kelompok (dibaca dari nama file, bisa diubah), kondisi, durasi, Fs; tombol <b>Sisihkan duplikat</b></td><td>“58 file dibaca, 2 duplikat disisihkan: 27 sehat dan 29 depresi.”</td></tr>
+<tr><td>2 Bersihkan sinyal</td><td>Pengaturan referensi, ambang µV, dengung alat → <b>Jalankan pembersihan</b>. Persen potongan dibuang per kelompok (p), file berdengung, penampil sinyal mentah (latar merah = dibuang), tabel per rekaman</td><td>“Potongan dibuang 5,9% vs 4,5% (p = 0,70): kualitas setara. Dengung ditemukan di 12 sehat dan 3 depresi, sudah dihapus.”</td></tr>
+<tr><td>3 Spektrum</td><td>Spektrum rata-rata kelompok ± galat baku (pita ungu θ, hijau α); peringatan bentuk spektrum &lt; 3 Hz; spektrum satu orang terhadap kedua rata-rata</td><td>“Di theta dan alpha kurvanya berimpit; beda hanya di 1–2 Hz (filter alat) dan beta.”</td></tr>
+<tr><td>4 Fitur</td><td>Batas pita → <b>Hitung ulang</b>. Kartu 8 fitur (arti + ibarat + rumus), <b>contoh hitungan satu orang</b> (bin alpha O1 dijumlah × 0,5 Hz → persen → FAA → PAF), tabel fitur semua orang</td><td>“Alpha O1 orang ini = jumlah P(f) 8–12,5 Hz × 0,5 Hz; relatif = alpha ÷ daya 1–40 Hz.”</td></tr>
+<tr><td>5 Bandingkan kelompok</td><td>Tabel ringkasan (sehat, depresi, efek [CI], d, q, Berbeda?); kartu tiap fitur dengan sebaran per orang dan tombol <b>Rumus &amp; hitungan</b> (n, rata-rata, SD, SE, t, df, p, FDR, d, CI, Mann–Whitney); tabel FDR; per area; per kanal</td><td>“Theta relatif 16,0% vs 15,9%, d = −0,01, q = 0,97: tidak berbeda. Mann–Whitney sepakat.”</td></tr>
+<tr><td>6 Uji model</td><td><b>Bagaimana model belajar</b> (9 tahap, bagian 4); tabel benar/salah, akurasi vs pembanding 52%, AUC, ROC; uji permutasi; bobot; tebakan tiap orang; rekaman tanpa label</td><td>“Akurasi jujur 46% [34–59], tidak melampaui 52%; AUC 0,47; permutasi p = 0,41.”</td></tr>
+<tr><td>7 Kesimpulan</td><td>Jawaban akhir, perjalanan data, <b>kalimat untuk presentasi</b>, cara menafsirkan, keterbatasan, salin CSV, referensi</td><td>Bacakan tombol “Kalimat untuk presentasi”.</td></tr>
+</table>
+<figure style="width:72%;margin-left:auto;margin-right:auto"><img src="img/g4_spektrum.png" alt="Spektrum rata-rata kelompok"><figcaption><b>Gambar 1.</b> Spektrum rata-rata kelompok (pengaturan bawaan). Di theta dan alpha kurva berimpit; beda di 1–2 Hz (filter alat) dan beta 15–30 Hz.</figcaption></figure>
+
+<h2>6. Cara menganalisis</h2>
+<p>Untuk setiap fitur atau setiap skenario, ikuti lima langkah ini secara berurutan:</p>
+<ol>
+<li><b>Ada beda?</b> Lihat q. q &lt; 0,05 = bermakna setelah koreksi banyak uji. Jangan memakai p saja.</li>
+<li><b>Seberapa besar?</b> Lihat d dan CI. CI memuat 0 (atau 1 untuk fitur ln) = tidak ada bukti beda. CI lebar = sampel kurang untuk memastikan.</li>
+<li><b>Kokoh?</b> t-test dan Mann–Whitney sepakat? Hasil bertahan bila parameter diubah (bagian 7)?</li>
+<li><b>Bisa membedakan individu?</b> Akurasi harus melewati 52% (tebakan kelas terbanyak), AUC &gt; 0,5 dengan CI tidak memuat 0,5, dan uji permutasi p &lt; 0,05.</li>
+<li><b>Bukan artefak?</b> Bandingkan segmen ditolak dan derau per kelompok, perhatikan kotak peringatan filter. Beda yang hilang setelah pembersihan berarti beda palsu.</li>
+</ol>
+<div class="box"><b>Kesimpulan dengan pengaturan bawaan</b>Langkah 1 gagal untuk semua fitur (q ≥ 0,26), efek kecil (|d| ≤ 0,48), kedua uji sepakat, dan model setara menebak. Jadi alpha/theta tidak membedakan sehat dan depresi pada data ini. Hasil ini sejalan dengan meta-analisis van der Vinne dkk. (2017; FAA d = −0,007) dan tinjauan Newson &amp; Thiagarajan (2019).</div>
+
+<h2>7. Kalau parameter diubah saat demo</h2>
+<p><b>Dua jenis parameter.</b> <i>Pembersihan</i> (referensi, ambang µV, dengung alat) ada di <b>Langkah 2</b>: ubah lalu klik <b>Jalankan pembersihan</b> (file tidak perlu dimuat ulang). <i>Batas pita</i> (theta, alpha, daya total) ada di <b>Langkah 4</b>: ubah lalu klik <b>Hitung ulang</b>. Langkah sesudahnya ikut diperbarui otomatis. Bila pengaturan diubah tapi belum dijalankan, Langkah 2 menampilkan peringatan merah.</p>
+
+<p><b>Tabel jawaban.</b> Tiap baris adalah analisis ulang lengkap (27 H vs 29 D). Nilai sehat / depresi, q di bawahnya. Sel merah muda = q &lt; 0,05. Ac = akurasi LOO bersarang [95% CI].</p>
+<table class="sc">
+<thead><tr><th></th><th>Yang diubah</th><th class="n">θ rel. H / D</th><th class="n">α rel. H / D</th><th class="n">FAA q</th><th class="n">Ac</th><th class="n">AUC</th><th>Arti</th></tr></thead>
+<tr><td><b>D</b></td><td><b>Bawaan</b> (100 µV, derau dihapus, 1–40 Hz)</td><td class="n">16,0 / 15,9<br>q 0,971</td><td class="n">34,8 / 31,6<br>q 0,675</td><td class="n">0,258</td><td class="n">46%<br>[34–59]</td><td class="n">0,47</td><td>tidak ada beda; model = menebak (permutasi p 0,41)</td></tr>
+<tr><td><b>A</b></td><td>Tanpa tolak artefak + derau dibiarkan</td><td class="n sig">32,1 / 17,2<br>q 0,010</td><td class="n">27,0 / 27,7<br>q 0,864</td><td class="n">0,570</td><td class="n">62%<br>[49–74]</td><td class="n">0,61</td><td>theta “sehat lebih tinggi” <b>palsu</b> (derau alat)</td></tr>
+<tr><td><b>B</b></td><td>Derau pita sempit dibiarkan</td><td class="n sig">34,2 / 17,0<br>q 0,002</td><td class="n">28,5 / 31,1<br>q 0,582</td><td class="n sig">0,036</td><td class="n">64%<br>[51–76]</td><td class="n">0,72</td><td>theta palsu, FAA ikut “bermakna”</td></tr>
+<tr><td><b>C</b></td><td>Tanpa tolak artefak (derau tetap dihapus)</td><td class="n">14,7 / 16,2<br>q 0,574</td><td class="n">32,8 / 28,2<br>q 0,574</td><td class="n">0,768</td><td class="n">46%<br>[34–59]</td><td class="n">0,45</td><td>tidak ada beda</td></tr>
+<tr><td><b>E</b></td><td>Referensi CAR</td><td class="n">14,9 / 14,5<br>q 0,800</td><td class="n">40,2 / 35,5<br>q 0,487</td><td class="n">0,798</td><td class="n">57%<br>[44–69]</td><td class="n">0,46</td><td>tidak ada beda</td></tr>
+<tr><td><b>I</b></td><td>Ambang 50 µV (±25% segmen dibuang)</td><td class="n">16,7 / 16,4<br>q 0,844</td><td class="n">34,2 / 32,0<br>q 0,844</td><td class="n">0,299</td><td class="n">45%<br>[32–58]</td><td class="n">0,48</td><td>tidak ada beda</td></tr>
+<tr><td><b>F</b></td><td>Ambang 75 µV</td><td class="n">16,4 / 16,0<br>q 0,771</td><td class="n">35,2 / 32,0<br>q 0,771</td><td class="n">0,235</td><td class="n">50%<br>[37–63]</td><td class="n">0,55</td><td>tidak ada beda</td></tr>
+<tr><td><b>G</b></td><td>Ambang 150 µV</td><td class="n">16,0 / 15,9<br>q 0,952</td><td class="n">34,6 / 30,7<br>q 0,589</td><td class="n">0,457</td><td class="n">48%<br>[36–61]</td><td class="n">0,40</td><td>tidak ada beda</td></tr>
+<tr><td><b>H</b></td><td>Daya total 2–40 Hz</td><td class="n">19,3 / 17,2<br>q 0,349</td><td class="n">40,0 / 33,5<br>q 0,274</td><td class="n">0,258</td><td class="n">73%<br>[60–83]</td><td class="n">0,76</td><td>fitur tetap tidak beda; model naik (permutasi p 0,0099) karena beta, eksploratif</td></tr>
+<tr><td><b>J</b></td><td>Daya total 1–30 Hz</td><td class="n">16,6 / 16,3<br>q 0,868</td><td class="n">36,0 / 32,2<br>q 0,675</td><td class="n">0,258</td><td class="n">52%<br>[39–64]</td><td class="n">0,58</td><td>tidak ada beda</td></tr>
+<tr><td><b>K</b></td><td>Daya total 1–45 Hz</td><td class="n">15,8 / 15,9<br>q 0,933</td><td class="n">34,5 / 31,5<br>q 0,675</td><td class="n">0,258</td><td class="n">46%<br>[34–59]</td><td class="n">0,47</td><td>tidak ada beda</td></tr>
+<tr><td><b>L</b></td><td>Alpha 8–12 Hz</td><td class="n">16,0 / 15,9<br>q 0,971</td><td class="n">32,6 / 28,0<br>q 0,521</td><td class="n">0,258</td><td class="n">55%<br>[42–68]</td><td class="n">0,60</td><td>tidak ada beda</td></tr>
+<tr><td><b>M</b></td><td>Theta 4–7,5, alpha 7,5–12,5 Hz</td><td class="n">14,3 / 14,1<br>q 0,890</td><td class="n">35,6 / 31,9<br>q 0,687</td><td class="n">0,258</td><td class="n">57%<br>[44–69]</td><td class="n">0,63</td><td>tidak ada beda</td></tr>
+<tr><td><b>N</b></td><td>Theta 4–7 Hz</td><td class="n">12,7 / 12,3<br>q 0,868</td><td class="n">34,8 / 31,6<br>q 0,706</td><td class="n">0,258</td><td class="n">52%<br>[39–64]</td><td class="n">0,60</td><td>tidak ada beda</td></tr>
+<tr><td><b>O</b></td><td>Theta 3,5–7,5 Hz</td><td class="n">17,0 / 17,4<br>q 0,868</td><td class="n">34,8 / 31,6<br>q 0,597</td><td class="n">0,258</td><td class="n">45%<br>[32–58]</td><td class="n">0,49</td><td>tidak ada beda</td></tr>
+<tr><td><b>P</b></td><td>Alpha rendah 8–10 Hz</td><td class="n">16,0 / 15,9<br>q 0,971</td><td class="n">14,1 / 12,5<br>q 0,686</td><td class="n">0,485</td><td class="n">45%<br>[32–58]</td><td class="n">0,41</td><td>tidak ada beda</td></tr>
+<tr><td><b>Q</b></td><td>Alpha tinggi 10–13 Hz</td><td class="n">16,0 / 15,9<br>q 0,985</td><td class="n">20,7 / 19,0<br>q 0,809</td><td class="n">0,258</td><td class="n">39%<br>[28–52]</td><td class="n">0,45</td><td>tidak ada beda</td></tr>
+<tr><td><b>R</b></td><td>Kolom alpha diisi 15–30 Hz (= beta)</td><td class="n">16,0 / 15,9<br>q 0,971</td><td class="n sig">12,0 / 18,7<br>q 0,008</td><td class="n">0,603</td><td class="n">70%<br>[57–80]</td><td class="n">0,76</td><td><b>beta</b> depresi 1,6× lebih tinggi; model 70% (permutasi p 0,0099)</td></tr>
+<tr><td><b>S</b></td><td>Kolom theta diisi 1–4 Hz (= delta)</td><td class="n">30,5 / 27,3<br>q 0,717</td><td class="n">34,8 / 31,6<br>q 0,717</td><td class="n">0,258</td><td class="n">71%<br>[59–82]</td><td class="n">0,70</td><td>fitur tidak beda; model 71% (permutasi p 0,0099) karena beda filter alat</td></tr>
+</table>
+
+<figure style="width:70%;margin-left:auto;margin-right:auto"><img src="img/g5_theta_derau.png" alt="Theta relatif dengan dan tanpa penghapusan derau"><figcaption><b>Gambar 2.</b> Theta relatif per subjek. (a) Derau 4,4–5,6 Hz dibiarkan: sehat tampak jauh lebih tinggi. (b) Derau dihapus: kedua kelompok sama. Ini demo “sebelum vs sesudah” paling meyakinkan.</figcaption></figure>
+<h3>Cara menjawab bila angka diganti</h3>
+<ul>
+<li><b>Nilai pasti berubah, kesimpulan yang dinilai.</b> Mempersempit pita (mis. alpha 8–12) mengurangi daya karena lebih sedikit bin yang dijumlahkan. Pertanyaannya: apakah q berpindah melewati 0,05? Untuk semua variasi pita theta/alpha (L–Q), jawabannya tidak.</li>
+<li><b>Ambang µV dan CAR</b> (E, F, G, I): kesimpulan sama. Ambang 50 µV membuang ±25% segmen tetapi hasilnya tetap.</li>
+<li><b>Derau dibiarkan</b> (A, B): muncul theta “sehat lebih tinggi” q = 0,002–0,01. Itu efek alat (garis setajam ≤ 0,4 Hz dengan harmonik 2× dan 3×, hanya di sebagian rekaman sehat), bukan otak.</li>
+<li><b>Model naik ke ±70%</b> (H, R, S): yang membedakan adalah <b>beta</b> (15–30 Hz, 1,6× lebih tinggi pada depresi, p = 0,0004) atau <b>1–4 Hz</b> (terkena beda filter alat), bukan alpha/theta. Pengaturan ini dipilih setelah melihat data, jadi bersifat eksploratif. Beta bisa berasal dari obat (benzodiazepin), otot, atau alat; datasetnya tidak memuat informasi obat dan alat.</li>
+<li><b>Jangan memilih pengaturan yang “paling signifikan”.</b> Mencoba banyak pengaturan lalu melaporkan yang terbaik adalah p-hacking. Laporkan seluruh tabel ini.</li>
+</ul>
+
+<h2>8. Tanya-jawab kilat</h2>
+<div class="qa cols">
+<p><b>Kenapa Welch, bukan FFT biasa?</b>Periodogram satu FFT sangat berisik dan variansnya tidak turun walau data makin panjang. Welch merata-ratakan ±299 segmen.</p>
+<p><b>Kenapa segmen 2 detik?</b>Resolusi 0,5 Hz cukup memisahkan theta dan alpha, dan menghasilkan banyak segmen sehingga estimasinya stabil.</p>
+<p><b>Kenapa tanpa filter band-pass?</b>Daya pita hanya menjumlahkan bin 1–40 Hz, jadi drift dan 50 Hz tidak terhitung. Tren linear tiap segmen sudah dibuang.</p>
+<p><b>Kenapa 100 µV?</b>Nilai lazim di literatur. Hasil sama pada 50, 75, dan 150 µV.</p>
+<p><b>Menghapus puncak = manipulasi?</b>Aturannya objektif (≥ 8×, lebar ≤ 0,4 Hz), sama untuk semua file, bisa dimatikan, dan hasil tanpa penghapusan ikut dilaporkan.</p>
+<p><b>Kenapa skala ln?</b>Daya selalu positif dan miring ke kanan. Setelah ln mendekati normal, dan selisihnya terbaca sebagai rasio.</p>
+<p><b>Apa itu q? Kenapa FDR, bukan Bonferroni?</b>q = p terkoreksi Benjamini–Hochberg; mengendalikan proporsi temuan palsu ≤ 5%. Bonferroni terlalu ketat untuk kanal yang saling berkorelasi. Untuk data ini keduanya sama: tidak ada yang signifikan.</p>
+<p><b>Sudah diuji normalitas?</b>Fitur miring diuji dalam ln, dan Mann–Whitney (tanpa asumsi normal) memberi kesimpulan yang sama.</p>
+<p><b>Memangnya ada model ML?</b>Ada: regresi logistik L2 (setara <code>LogisticRegression</code> scikit-learn) di Langkah 6, dilatih dengan Newton–Raphson, λ dipilih lewat validasi silang.</p><p><b>Kenapa regresi logistik, bukan SVM/random forest/deep learning?</b>56 sampel terlalu sedikit untuk model kompleks (mudah overfit). Logistik L2 stabil, bobotnya terbaca, dan keluarannya probabilitas. Lagi pula fitur tidak berbeda antarkelompok (Langkah 5), jadi model apa pun tidak punya informasi untuk dipelajari.</p>
+<p><b>Kenapa LOO bersarang, bukan 80/20?</b>Set uji 20% hanya 11 orang. LOO memakai semua subjek sebagai uji satu kali; “bersarang” menjamin λ dan z-score tidak melihat subjek uji.</p>
+<p><b>Akurasi 46%, lebih buruk dari menebak?</b>Secara statistik setara menebak: CI memuat 50%, AUC 0,47, permutasi p = 0,41.</p>
+<p><b>Studi lain dapat 90%+ di dataset ini?</b>Banyak yang mengacak epoch dari orang yang sama ke data latih dan uji, sehingga model mengenali orang, bukan depresi. Web ini memakai satu sampel per subjek.</p>
+<p><b>Apakah 56 subjek cukup?</b>Cukup untuk efek besar (d ≈ 0,75, power 80%), tidak untuk efek kecil. Karena itu CI dan d dilaporkan.</p>
+<p><b>Hasil nol = penelitian gagal?</b>Tidak. Hasil nol yang dikerjakan benar mereplikasi meta-analisis dan memperlihatkan bagaimana artefak memalsukan temuan.</p>
+<p><b>Faktor yang tidak dikontrol?</b>Obat, usia, jenis kelamin, keparahan, kantuk, dan alat/sesi rekam. Informasi ini tidak tersedia di dataset publik.</p>
+<p><b>Data dikirim ke server?</b>Tidak. Semua dihitung di browser, tanpa pustaka eksternal, dan divalidasi terhadap SciPy dan scikit-learn.</p>
+</div>
+
+<h2>Referensi</h2>
+<p class="small">Benjamini &amp; Hochberg (1995) J R Stat Soc B 57:289 · Davidson (1992) Brain Cogn 20:125 · Hanley &amp; McNeil (1982) Radiology 143:29 · Klimesch (1999) Brain Res Rev 29:169 · Leske &amp; Dalal (2019) NeuroImage 189:763 · Mumtaz dkk. (2017) PLoS ONE 12:e0171409, data doi:10.6084/m9.figshare.4244171.v2 · Newson &amp; Thiagarajan (2019) Front Hum Neurosci 12:521 · Ojala &amp; Garriga (2010) JMLR 11:1833 · van der Vinne dkk. (2017) NeuroImage Clin 16:79 · Varma &amp; Simon (2006) BMC Bioinformatics 7:91 · Welch (1967) IEEE Trans Audio Electroacoust 15:70 · Wilson (1927) JASA 22:209.</p>
+<p class="small">Alat penelitian dan pembelajaran, bukan alat diagnosis klinis. Versi panjang (28 halaman, 50 tanya-jawab) tersimpan di riwayat git repo ini.</p>
+</body>
+</html>
