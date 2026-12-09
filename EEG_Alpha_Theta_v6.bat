@@ -61,26 +61,69 @@ table{border-collapse:collapse;width:100%;font-size:15px}th,td{padding:8px 10px;
 <body>
 
 <style>
-.top{position:static;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
-.top .wrap{display:flex;gap:6px 18px;align-items:center;padding:10px max(5vw,16px);flex-wrap:wrap}
-@media(min-width:900px){.top{position:sticky;top:0}}
-.top b{font-family:"IBM Plex Serif",serif;margin-right:auto}
-.top nav{display:flex;gap:4px 16px;flex-wrap:wrap}.top nav a{text-decoration:none;font-size:15px;padding:6px 0;color:var(--mute)}.top nav a:hover{color:var(--ink)}
-.hero{background:var(--paper);border-bottom:1px solid var(--line);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:24px 24px}
+/* TATA LETAK DASBOR: menu tetap di kiri, konten di kanan; tiap bagian = satu tab (hash URL) */
+html{scroll-padding-top:0;scroll-behavior:auto}
+.app{display:grid;grid-template-columns:260px minmax(0,1fr);min-height:100vh}
+.main{min-width:0}
+.tab{display:none;min-height:100vh;border:0!important}.tab.on{display:block;animation:tabin .18s ease-out}
+@keyframes tabin{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+.side{order:-1;position:sticky;top:0;height:100vh;overflow-y:auto;border-right:1px solid var(--line);background:var(--paper);display:flex;flex-direction:column;gap:6px;padding:22px 14px 18px}
+.brand{padding:0 12px 14px;border-bottom:1px solid var(--line);margin-bottom:6px}
+.brand b{display:block;font-family:"IBM Plex Serif",serif;font-size:19px;line-height:1.2}
+.brand span{font-size:13px;color:var(--mute)}
+.brand svg{display:block;width:100%;height:26px;margin-bottom:8px}
+.side nav{display:flex;flex-direction:column;gap:2px}
+.grp{font-size:12px;letter-spacing:.07em;text-transform:uppercase;color:var(--mute);margin:14px 12px 6px;font-weight:600}
+.side nav a{display:flex;align-items:center;gap:11px;min-height:42px;padding:0 12px;border-radius:8px;text-decoration:none;color:var(--mute);font-size:15px;font-weight:500;white-space:nowrap}
+.side nav a svg{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.side nav a:hover{background:var(--grid);color:var(--ink)}
+.side nav a[aria-current=page]{background:var(--ink);color:var(--bg)}
+.side nav a:focus-visible,.side button:focus-visible{outline:3px solid var(--h);outline-offset:2px}
+.bdg{margin-left:auto;font-size:12px;font-weight:600;padding:1px 8px;border-radius:20px;background:color-mix(in srgb,var(--h) 16%,transparent);color:var(--h);font-variant-numeric:tabular-nums}
+.side nav a[aria-current=page] .bdg{background:color-mix(in srgb,var(--bg) 22%,transparent);color:var(--bg)}
+.bdg:empty{display:none}
+.sfoot{margin-top:auto;padding:14px 12px 0;border-top:1px solid var(--line);font-size:13px;color:var(--mute);display:grid;gap:10px}
+.sfoot button{min-height:38px;border:1px solid var(--line);border-radius:8px;background:transparent;color:var(--ink);cursor:pointer;font-size:14px}
+.mbar,.scrim{display:none}
+.hamb{width:44px;height:44px;flex:none;display:grid;place-items:center;border:1px solid var(--line);border-radius:8px;background:var(--paper);color:var(--ink);cursor:pointer}
+.hamb svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.hamb:focus-visible{outline:3px solid var(--h);outline-offset:2px}
+/* Layar sempit: menu tetap di kiri sebagai laci penuh tinggi, dibuka dengan tombol hamburger */
+@media(max-width:900px){
+ .app{display:block}
+ .mbar{display:flex;position:sticky;top:0;z-index:4;align-items:center;gap:12px;padding:8px 12px;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+ .mbar b{font-family:"IBM Plex Serif",serif;font-size:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .side{position:fixed;left:0;top:0;bottom:0;z-index:20;width:min(280px,84vw);height:auto;visibility:hidden;transform:translateX(-100%);transition:transform .22s ease,visibility 0s .22s}
+ .side.open{visibility:visible;transform:none;transition:transform .22s ease;box-shadow:0 0 40px rgba(0,0,0,.28)}
+ .scrim{display:block;position:fixed;inset:0;z-index:15;background:rgba(0,0,0,.38);opacity:0;pointer-events:none;transition:opacity .2s}
+ .scrim.on{opacity:1;pointer-events:auto}
+ html{scroll-padding-top:62px}
+ .tab{min-height:calc(100vh - 61px)}
+}
+.hero{background:var(--paper);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:24px 24px}
 .hero h1{font-size:clamp(28px,3.6vw,44px);max-width:34ch}
 .hero .lead{font-size:17px;color:var(--mute);max-width:64ch}
 .trace{min-height:380px;margin-top:18px;background:var(--paper);border:1px solid var(--line);border-radius:10px}
 .legend{display:flex;gap:18px;flex-wrap:wrap;font-size:14px;margin-top:10px;color:var(--mute)}
 .sw{display:inline-block;width:14px;height:10px;border-radius:2px;vertical-align:-1px;margin-right:6px}
+.go{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:26px}@media(max-width:760px){.go{grid-template-columns:minmax(0,1fr)}}
+.go a{display:block;text-decoration:none;border:1px solid var(--line);border-radius:12px;padding:16px;background:var(--paper)}
+.go a:hover{border-color:var(--ink)}.go b{display:block;font-size:16px;margin-bottom:2px}.go span{font-size:14px;color:var(--mute)}
 </style>
-<header class="top"><div class="wrap"><b>EEG · Alpha &amp; Theta</b>
-<nav class="scroll"><a href="#analisis">Analisis</a><a href="#hasil">Hasil</a><a href="#alur">Alur kerja</a><a href="#cara">Cara kerja</a><a href="#teori">Teori dasar</a><a href="#format">Format data</a></nav></div></header>
+<div class="app">
+<main class="main">
+<div class="mbar"><button class="hamb" id="hamb" type="button" aria-label="Buka menu" aria-controls="side" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><b id="mtitle">EEG · Alpha &amp; Theta</b></div>
 
-<section class="band hero"><div class="wrap">
+<section class="band hero tab" id="beranda"><div class="wrap">
 <h1>Perbandingan Aktivitas Gelombang Alpha dan Theta pada Sinyal Electroencephalography (EEG) antara Pasien Depresi dan Manusia Sehat</h1>
 <p class="lead">Unggah rekaman EEG (EDF atau CSV) dari kelompok sehat dan kelompok depresi. Sistem menghitung spektrum daya setiap kanal, mengekstrak daya theta (4–8 Hz) dan alpha (8–13 Hz), lalu menguji perbedaannya antarkelompok secara statistik — seluruhnya di browser Anda, tanpa data dikirim ke server.</p>
 <div class="fig trace" id="trace"><svg></svg></div>
 <div class="legend"><span><i class="sw" style="background:var(--h)"></i>Subjek sehat (contoh Sehat_04)</span><span><i class="sw" style="background:var(--d)"></i>Subjek depresi (contoh Depresi_07)</span><span>Jejak 4 detik, kanal F3 (frontal kiri) dan O1 (oksipital kiri), data sintetis</span></div>
+<div class="go">
+ <a href="#analisis"><b>1 · Unggah data →</b><span>Seret file EDF/CSV atau muat dataset contoh, atur parameter, lalu jalankan analisis.</span></a>
+ <a href="#hasil"><b>2 · Baca hasil →</b><span>Perbandingan kelompok, spektrum, statistik, kinerja model, dan putusan per file.</span></a>
+ <a href="#teori"><b>3 · Pelajari dasarnya →</b><span>Teori EEG, alpha &amp; theta, cara kerja perhitungan, dan keterbatasan.</span></a>
+</div>
 </div></section>
 
 <style>
@@ -101,7 +144,7 @@ select{min-height:40px;padding:0 8px;border:1px solid var(--line);border-radius:
 .msg{margin-top:12px;font-size:15px}.msg.err{color:var(--d)}
 .prog{height:4px;background:var(--line);border-radius:2px;overflow:hidden;margin-top:12px;display:none}.prog i{display:block;height:100%;width:0;background:var(--h);transition:width .15s}
 </style>
-<section class="band" id="analisis"><div class="wrap">
+<section class="band tab" id="analisis"><div class="wrap">
 <h2>Unggah rekaman EEG</h2>
 <p class="mute">Satu file CSV/EDF = satu subjek. Kelompok dibaca otomatis dari nama file (mengandung <code>sehat</code>/<code>healthy</code>/<code>kontrol</code>/<code>H S1</code> atau <code>depresi</code>/<code>mdd</code>/<code>pasien</code>; kondisi EC/EO juga dibaca) dan bisa diubah di tabel. File berlabel “Belum diketahui” akan diberi putusan Sehat/Depresi oleh model acuan.</p>
 <div class="work">
@@ -138,7 +181,7 @@ select{min-height:40px;padding:0 8px;border:1px solid var(--line);border-radius:
 </div></section>
 
 <style>
-#hasil{border-top:1px solid var(--line);background:var(--paper)}
+#hasil{background:var(--paper)}
 .finding{font-family:"IBM Plex Serif",serif;font-size:clamp(22px,2.6vw,30px);line-height:1.25;max-width:40ch;margin:0 0 18px}
 .kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
 @media(max-width:860px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -176,7 +219,7 @@ textarea{width:100%;min-height:140px;font:13px/1.4 ui-monospace,monospace;border
 .coef{display:grid;gap:4px;max-width:760px}.crow{display:grid;grid-template-columns:170px minmax(0,1fr) 56px;gap:10px;align-items:center;font-size:14px}.cbar{position:relative;height:14px;background:linear-gradient(var(--line),var(--line)) center/1px 100% no-repeat}.cbar i{position:absolute;top:2px;bottom:2px;border-radius:2px}
 .empty{border:1px dashed var(--line);border-radius:12px;padding:30px;text-align:center;color:var(--mute)}
 </style>
-<section class="band" id="hasil"><div class="wrap">
+<section class="band tab" id="hasil"><div class="wrap">
 <h2>Hasil analisis</h2>
 <div id="res"><div class="empty">Belum ada hasil. Unggah file atau muat dataset contoh, lalu tekan <b>Jalankan analisis</b>.</div></div>
 </div></section>
@@ -191,7 +234,7 @@ textarea{width:100%;min-height:140px;font:13px/1.4 ui-monospace,monospace;border
 .cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 40px}@media(max-width:800px){.cols{grid-template-columns:minmax(0,1fr)}}
 .eq{background:var(--paper);border:1px solid var(--line);border-left:3px solid var(--ink);padding:10px 14px;border-radius:6px;font-family:"IBM Plex Serif",serif;font-size:17px;margin:10px 0;overflow-x:auto}
 </style>
-<section class="band" id="alur"><div class="wrap">
+<section class="band tab" id="alur"><div class="wrap">
 <h2>Alur kerja sistem</h2>
 <p>Dari file mentah sampai kesimpulan, setiap subjek melewati enam tahap yang sama dengan pengaturan yang sama, sehingga perbandingan antarkelompok adil.</p>
 <div class="flow">
@@ -204,7 +247,7 @@ textarea{width:100%;min-height:140px;font:13px/1.4 ui-monospace,monospace;border
 </div>
 </div></section>
 
-<section class="band" id="cara" style="background:var(--paper);border-block:1px solid var(--line)"><div class="wrap">
+<section class="band tab" id="cara" style="background:var(--paper)"><div class="wrap">
 <h2>Cara kerja perhitungan</h2>
 <div class="cols">
 <div>
@@ -252,7 +295,7 @@ textarea{width:100%;min-height:140px;font:13px/1.4 ui-monospace,monospace;border
 .note{border-left:3px solid var(--d);padding:8px 14px;background:color-mix(in srgb,var(--d) 6%,transparent);border-radius:0 8px 8px 0;margin:14px 0;max-width:78ch}
 .refs li{margin:6px 0;font-size:15px}
 </style>
-<section class="band" id="teori"><div class="wrap">
+<section class="band tab" id="teori"><div class="wrap">
 <h2>Teori dasar</h2>
 <div class="cols">
 <div>
@@ -284,7 +327,7 @@ textarea{width:100%;min-height:140px;font:13px/1.4 ui-monospace,monospace;border
 </ul>
 </div></section>
 
-<section class="band" id="format" style="background:var(--paper);border-top:1px solid var(--line)"><div class="wrap">
+<section class="band tab" id="format" style="background:var(--paper)"><div class="wrap">
 <h2>Format data &amp; keterbatasan</h2>
 <div class="cols">
 <div>
@@ -321,6 +364,45 @@ textarea{width:100%;min-height:140px;font:13px/1.4 ui-monospace,monospace;border
 </div>
 <p class="small mute" style="margin-top:30px">Semua perhitungan berjalan lokal di browser. Data yang Anda unggah tidak disimpan maupun dikirim ke mana pun.</p>
 </div></section>
+</main>
+<div class="scrim" id="scrim"></div>
+<aside class="side" id="side" aria-label="Menu">
+ <div class="brand"><svg viewBox="0 0 200 26" preserveAspectRatio="none" aria-hidden="true"><path d="M0 13 L30 13 L36 6 L42 20 L48 4 L54 22 L60 13 L90 13 L95 9 L100 17 L105 13 L200 13" fill="none" stroke="var(--h)" stroke-width="1.6"/></svg><b>EEG · Alpha &amp; Theta</b><span>Sehat vs depresi</span></div>
+ <nav>
+  <div class="grp">Kerja</div>
+  <a href="#beranda"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11 12 4l9 7v9h-6v-6H9v6H3z"/></svg>Beranda</a>
+  <a href="#analisis"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4m0 0L7 9m5-5 5 5"/><path d="M4 15v5h16v-5"/></svg>Analisis<span class="bdg" id="bFiles"></span></a>
+  <a href="#hasil"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10m6 10V4m6 16v-7m4 7H2"/></svg>Hasil<span class="bdg" id="bRes"></span></a>
+  <div class="grp">Penjelasan</div>
+  <a href="#alur"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="2"/><circle cx="19" cy="12" r="2"/><circle cx="12" cy="5" r="2"/><path d="M7 11l3.5-4.5M14 6.5 17 11"/></svg>Alur kerja</a>
+  <a href="#cara"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v16H5z"/><path d="M8 8h8M8 12h3m2 0h3M8 16h3m2 0h3"/></svg>Cara kerja</a>
+  <a href="#teori"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12c2-6 4-6 5 0s3 6 5 0 3-6 5 0 3 6 5 0"/></svg>Teori dasar</a>
+  <a href="#format"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H6v18h12V7z"/><path d="M14 3v4h4M9 13h6M9 17h6"/></svg>Format data</a>
+ </nav>
+ <div class="sfoot"><button id="theme" type="button">Tema: otomatis</button><span>Semua perhitungan berjalan lokal di browser; data tidak dikirim ke mana pun.</span></div>
+</aside>
+</div>
+<script>
+/* Navigasi tab berbasis hash: #analisis, #hasil, dst. Grafik digambar ulang oleh ResizeObserver saat tab terlihat. */
+{const q=s=>document.querySelector(s),side=q('#side'),hb=q('#hamb'),scrim=q('#scrim');
+ const menu=o=>{side.classList.toggle('open',o);scrim.classList.toggle('on',o);hb.setAttribute('aria-expanded',o);document.body.style.overflow=o?'hidden':'';if(o)side.querySelector('[aria-current]')?.focus()};
+ hb.addEventListener('click',()=>menu(!side.classList.contains('open')));scrim.addEventListener('click',()=>menu(false));
+ addEventListener('keydown',e=>{if(e.key==='Escape'&&side.classList.contains('open')){menu(false);hb.focus()}});
+ const tabs=[...document.querySelectorAll('.tab')],links=[...document.querySelectorAll('.side nav a')];
+ const show=()=>{let id=location.hash.slice(1);if(!tabs.some(t=>t.id===id))id='beranda';
+  tabs.forEach(t=>t.classList.toggle('on',t.id===id));
+  links.forEach(a=>a.getAttribute('href')==='#'+id?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+  const a=links.find(a=>a.getAttribute('href')==='#'+id);document.title=(a?a.firstChild.nextSibling.textContent.trim()+' · ':'')+'Analisis Alpha Theta EEG';
+  q('#mtitle').textContent=a?a.firstChild.nextSibling.textContent.trim():'';menu(false);
+  window.scrollTo(0,0)};
+ links.forEach(a=>a.addEventListener('click',()=>menu(false)));
+ addEventListener('hashchange',show);show();addEventListener('load',()=>setTimeout(()=>scrollTo(0,0)));
+ const upd=()=>{const b=q('#files p.small b');q('#bFiles').textContent=b?b.textContent.replace(/\D+/g,''):'';q('#bRes').textContent=q('#res .empty')?'':'✓'};
+ new MutationObserver(upd).observe(q('#files'),{childList:true});new MutationObserver(upd).observe(q('#res'),{childList:true});upd();
+ const T=['otomatis','terang','gelap'],V=['','light','dark'];let ti=Math.max(0,V.indexOf(localStorage.getItem('eegTheme')||''));
+ const setT=()=>{V[ti]?document.documentElement.dataset.theme=V[ti]:delete document.documentElement.dataset.theme;q('#theme').textContent='Tema: '+T[ti];try{localStorage.setItem('eegTheme',V[ti])}catch(e){}};
+ q('#theme').addEventListener('click',()=>{ti=(ti+1)%3;setT()});setT()}
+</script>
 
 <script>
 // Generator sinyal EEG sintetis (seeded, reproducible). Dipakai di web & di Node.
@@ -667,7 +749,7 @@ function analyze(){
   const pre={lfT,lfM,set:pres,rejH:rejG('Sehat'),rejD:rejG('Depresi'),rejT:comp?ttest(H.map(s=>s.rej),D.map(s=>s.rej)):null,lnH:lnG('Sehat'),lnD:lnG('Depresi'),lnFix:files.some(f=>f.lineFix),dupN};
   last={subj,H,D,U,stats,chan,comp,M,built,band:B,syn,pre};render(last);location.hash='hasil';
 }
-$('#run').addEventListener('click',()=>{setMsg('Menghitung…');setTimeout(()=>{try{analyze();setMsg('Analisis selesai — lihat bagian Hasil.')}catch(e){setMsg('Terjadi galat: '+esc(e.message),true)}},20)});
+$('#run').addEventListener('click',()=>{setMsg('Menghitung…');setTimeout(()=>{try{analyze();setMsg('Analisis selesai — hasil ada di tab <a href="#hasil">Hasil</a>.')}catch(e){setMsg('Terjadi galat: '+esc(e.message),true)}},20)});
 $('#mdel').addEventListener('click',()=>{model=null;saveModel();if(BUILTIN){model=BUILTIN;renderModel()}});
 $('#mcopy').addEventListener('click',async e=>{const t=JSON.stringify(model);try{await navigator.clipboard.writeText(t);e.target.textContent='Tersalin ✓';setTimeout(()=>e.target.textContent='Salin model',1600)}catch(err){$('#mtxt').style.display='block';$('#mtxt').value=t;$('#mtxt').select()}});
 $('#mimp').addEventListener('click',()=>{const ta=$('#mtxt');if(ta.style.display!=='block'||!ta.value.trim()){ta.style.display='block';ta.value='';ta.placeholder='Tempel teks model di sini, lalu tekan “Impor model” lagi';ta.focus();return}
