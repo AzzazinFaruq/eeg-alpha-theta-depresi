@@ -1,4 +1,4 @@
-# Perbandingan Aktivitas Gelombang Alpha dan Theta pada EEG antara Pasien Depresi dan Manusia Sehat
+# Perbandingan Aktivitas Gelombang Alpha dan Theta pada Sinyal Electroencephalography (EEG) antara Pasien Depresi dan Manusia Sehat
 
 Web analisis EEG yang berjalan sepenuhnya di browser: unggah rekaman EEG (EDF/BDF/CSV), lalu web menghitung spektrum daya,
 mengekstrak daya theta (4–8 Hz) dan alpha (8–13 Hz), menguji perbedaan kelompok secara statistik, dan mengevaluasi model

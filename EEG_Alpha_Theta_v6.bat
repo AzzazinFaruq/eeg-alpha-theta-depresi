@@ -1,9 +1,9 @@
 @echo off
 setlocal
-title Analisis EEG Alpha dan Theta (versi 6)
+title Perbandingan Aktivitas Gelombang Alpha dan Theta pada Sinyal Electroencephalography (EEG) antara Pasien Depresi dan Manusia Sehat
 rem ==============================================================
-rem  Perbandingan Aktivitas Gelombang Alpha dan Theta pada Sinyal
-rem  EEG antara Pasien Depresi dan Manusia Sehat
+rem  Perbandingan Aktivitas Gelombang Alpha dan Theta pada Sinyal Electroencephalography
+rem  (EEG) antara Pasien Depresi dan Manusia Sehat
 rem  Klik dua kali file ini: website akan dipasang lalu dibuka
 rem  di browser default. Tidak perlu internet (kecuali font).
 rem ==============================================================
@@ -26,7 +26,7 @@ exit /b 0
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Pipeline Analisis Alpha &amp; Theta EEG</title>
+<title>Perbandingan Aktivitas Gelombang Alpha dan Theta pada Sinyal Electroencephalography (EEG) antara Pasien Depresi dan Manusia Sehat</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Serif:wght@500;600&display=swap" rel="stylesheet">
 <style>
@@ -222,8 +222,8 @@ tr.hl td{background:color-mix(in srgb,var(--h) 10%,transparent)}
 <!-- ===================== LANGKAH 0 ===================== -->
 <section class="tab" id="l0"><div class="wrap">
 <p class="kick">Pipeline analisis · Langkah 0</p>
-<h1 style="font-size:clamp(28px,3.4vw,42px);max-width:30ch">Apakah gelombang alpha dan theta otak berbeda antara orang depresi dan orang sehat?</h1>
-<p class="lead">Halaman ini menjawab pertanyaan itu langkah demi langkah memakai rekaman EEG asli dari dataset Mumtaz: 27 orang sehat dan 29 pasien depresi mayor (MDD), mata tertutup. Setiap langkah menjelaskan apa yang dilakukan, perumpamaannya, rumusnya, dan cara membaca hasilnya.</p>
+<h1 style="font-size:clamp(24px,2.8vw,34px);max-width:40ch">Perbandingan Aktivitas Gelombang Alpha dan Theta pada Sinyal Electroencephalography (EEG) antara Pasien Depresi dan Manusia Sehat</h1>
+<p class="lead">Apakah gelombang alpha dan theta otak berbeda antara orang depresi dan orang sehat? Halaman ini menjawab pertanyaan itu langkah demi langkah memakai rekaman EEG asli dari dataset Mumtaz: 27 orang sehat dan 29 pasien depresi mayor (MDD), mata tertutup. Setiap langkah menjelaskan apa yang dilakukan, perumpamaannya, rumusnya, dan cara membaca hasilnya.</p>
 <div class="ibarat"><b>Gambaran besarnya</b><p>Bayangkan dua kelas sekolah, kelas A (sehat) dan kelas B (depresi). Kita ingin tahu apakah <b>tinggi badan</b> siswanya berbeda. Caranya: ukur setiap siswa (satu angka per orang), hitung rata-rata tiap kelas, lalu cek apakah selisih rata-ratanya lebih besar daripada wajarnya perbedaan antar-siswa. Di sini “tinggi badan” diganti <b>kekuatan gelombang alpha dan theta</b> dari rekaman otak setiap orang.</p></div>
 <h2 style="font-size:24px;margin-top:28px">Tujuh langkah</h2>
 <div class="pipe">
@@ -388,7 +388,7 @@ tr.hl td{background:color-mix(in srgb,var(--h) 10%,transparent)}
   tabs.forEach(t=>t.classList.toggle('on',t.id===id));
   links.forEach(a=>a.getAttribute('href')==='#'+id?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
   const a=links.find(a=>a.getAttribute('href')==='#'+id),t=a?a.querySelector('.t').textContent:'';
-  document.title=(id==='l0'?'':'Langkah '+id.slice(1)+' · '+t+' · ')+'Pipeline Alpha & Theta EEG';q('#mtitle').textContent=id==='l0'?'Mulai':'Langkah '+id.slice(1)+' · '+t;menu(false);
+  document.title=(id==='l0'?'':'Langkah '+id.slice(1)+' · '+t+' · ')+'Perbandingan Aktivitas Gelombang Alpha dan Theta pada Sinyal Electroencephalography (EEG) antara Pasien Depresi dan Manusia Sehat';q('#mtitle').textContent=id==='l0'?'Mulai':'Langkah '+id.slice(1)+' · '+t;menu(false);
   window.scrollTo(0,0)};
  links.forEach(a=>a.addEventListener('click',()=>menu(false)));
  addEventListener('hashchange',show);show();addEventListener('load',()=>setTimeout(()=>scrollTo(0,0)));
