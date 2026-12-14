@@ -14,23 +14,38 @@
 <nav class="toc" aria-label="Isi poin 3"><b>Isi</b>
 <a href="#p3-1">3.1 Domain waktu dan domain frekuensi</a><a href="#p3-2">3.2 Transformasi Fourier diskret</a><a href="#p3-3">3.3 Resolusi frekuensi</a><a href="#p3-4">3.4 Kebocoran spektral dan jendela Hann</a><a href="#p3-5">3.5 Periodogram dan skala densitas</a><a href="#p3-6">3.6 Metode Welch</a><a href="#p3-7">3.7 Teorema Parseval</a><a href="#p3-8">3.8 Bentuk spektrum EEG</a><a href="#p3-9">3.9 Rata-rata kelompok dan indeks frekuensi rendah</a><a href="#p3-10">3.10 Spektrum pada data</a><a href="#p3-11">3.11 Pertanyaan penguji</a><a href="#p3-12">3.12 Butir kunci</a></nav>
 
+
+
+
+
+<!--pemula--><div class="easy" data-easy><p class="ek">Untuk pemula · mulai dari sini</p>
+<p><b>Pengibaratan.</b> Prisma memecah cahaya putih menjadi warna-warna. Transformasi Fourier memecah sinyal EEG menjadi “nada-nada” penyusunnya. Grafik hasilnya, yaitu spektrum, menunjukkan seberapa kuat setiap nada.</p>
+<p><b>Yang dikerjakan, dalam bahasa sehari-hari:</b></p><ol><li>Lunakkan kedua ujung setiap potongan 2 detik dengan jendela Hann.</li><li>Ubah setiap potongan menjadi spektrum dengan FFT.</li><li>Rata-ratakan ratusan spektrum potongan menjadi satu spektrum per kanal (metode Welch).</li><li>Periksa kebenaran hitungan: total daya spektrum harus sama dengan varians sinyal (Parseval).</li><li>Bandingkan bentuk spektrum rata-rata kedua kelompok.</li></ol>
+<p class="ilist"><b>Rumus inti di poin ini:</b> (3.3), (3.6). Rumus ini punya contoh hitung mini. Rumus lain bertanda <i>lanjutan</i>: cukup pahami gunanya dari baris “Singkatnya”.</p><p><b>Istilah penting</b></p><dl class="gl"><dt>Domain frekuensi</dt><dd>cara memandang sinyal sebagai campuran gelombang, bukan naik-turun menurut waktu</dd><dt>FFT</dt><dd>algoritma cepat untuk transformasi Fourier</dd><dt>Resolusi 0,5 Hz</dt><dd>jarak antartitik pada sumbu frekuensi spektrum</dd><dt>Jendela Hann</dt><dd>kurva lonceng pengali yang melunakkan ujung potongan agar tidak ada “bocoran”</dd><dt>PSD (µV²/Hz)</dt><dd><i>power spectral density</i>: daya per lebar 1 Hz</dd><dt>Skala log</dt><dd>sumbu yang setiap garisnya naik 10 kali lipat; memudahkan melihat nilai kecil dan besar sekaligus</dd></dl>
+</div><!--/pemula-->
+
 <h3 id="p3-1">3.1 Domain waktu dan domain frekuensi</h3>
+<p class="gist" data-easy><b>Singkatnya:</b> Sinyal bisa dilihat sebagai naik-turun tegangan menurut waktu, atau sebagai campuran gelombang berbagai frekuensi. Isinya sama, hanya cara pandangnya berbeda.</p>
 <p>Sinyal EEG di domain waktu adalah superposisi osilasi dengan frekuensi, amplitudo, dan fase berbeda ditambah komponen aperiodik. Analisis Fourier menyatakan sinyal sebagai jumlah sinusoid, sehingga daya dapat dipetakan sebagai fungsi frekuensi. Untuk sinyal acak stasioner lemah, besaran yang relevan adalah <b>rapat spektral daya</b> S(f), transformasi Fourier dari fungsi autokovarians (teorema Wiener–Khinchin):</p>
-<div class="eq"><span class="ex">S(f) = <span class="big-op">Σ</span><sub>m=−∞</sub><sup>∞</sup> R(m) · e<sup>−i2πfm/f<sub>s</sub></sup> / f<sub>s</sub>,&nbsp;&nbsp;&nbsp; R(m) = E[(x[n] − μ)(x[n+m] − μ)]</span><span class="no">(3.1)</span></div>
+<div class="eq" data-lv="lanjut"><span class="ex">S(f) = <span class="big-op">Σ</span><sub>m=−∞</sub><sup>∞</sup> R(m) · e<sup>−i2πfm/f<sub>s</sub></sup> / f<sub>s</sub>,&nbsp;&nbsp;&nbsp; R(m) = E[(x[n] − μ)(x[n+m] − μ)]</span><span class="lv">lanjutan · cukup tahu gunanya</span><span class="no">(3.1)</span></div>
 <p>S(f) tidak diketahui dan harus diestimasi dari rekaman berhingga. Seluruh Poin 3 adalah cara mengestimasinya dengan bias dan varians yang terkendali.</p>
 
 <h3 id="p3-2">3.2 Transformasi Fourier diskret</h3>
-<div class="eq"><span class="ex">X<sub>k</sub> = <span class="big-op">Σ</span><sub>n=0</sub><sup>L−1</sup> w[n] · (x[n] − x̄) · e<sup>−i 2π k n / L</sup>,&nbsp;&nbsp; k = 0, 1, …, L−1,&nbsp;&nbsp;&nbsp; f<sub>k</sub> = k · \frac{f<sub>s</sub>}{L}</span><span class="no">(3.2)</span></div>
+<p class="gist" data-easy><b>Singkatnya:</b> DFT mengukur seberapa mirip sinyal dengan gelombang sinus di setiap frekuensi. Makin mirip, makin besar nilainya.</p>
+<div class="eq" data-lv="lanjut"><span class="ex">X<sub>k</sub> = <span class="big-op">Σ</span><sub>n=0</sub><sup>L−1</sup> w[n] · (x[n] − x̄) · e<sup>−i 2π k n / L</sup>,&nbsp;&nbsp; k = 0, 1, …, L−1,&nbsp;&nbsp;&nbsp; f<sub>k</sub> = k · \frac{f<sub>s</sub>}{L}</span><span class="lv">lanjutan · cukup tahu gunanya</span><span class="no">(3.2)</span></div>
 <dl class="sym"><dt>X<sub>k</sub></dt><dd>koefisien Fourier kompleks bin ke-k; |X<sub>k</sub>| amplitudo, arg X<sub>k</sub> fase</dd><dt>w[n]</dt><dd>jendela (3.4)</dd><dt>x̄</dt><dd>rata-rata potongan (dikurangkan agar bin 0 tidak membocorkan daya DC)</dd><dt>e<sup>−iθ</sup></dt><dd>cos θ − i sin θ: korelasi potongan dengan kosinus dan sinus berfrekuensi f<sub>k</sub></dd></dl>
 <p>Untuk sinyal riil, X<sub>L−k</sub> = X<sub>k</sub>* (simetri konjugat), sehingga cukup bin k = 0 … L/2. <b>FFT</b> (Cooley–Tukey radix-2) menghitung (3.2) dalam O(L log<sub>2</sub> L) operasi, bukan O(L²); untuk L = 512 sekitar 4.600 lawan 262.000 perkalian kompleks. Implementasi di halaman ini adalah FFT radix-2 iteratif dengan permutasi bit-balik.</p>
 
 <h3 id="p3-3">3.3 Resolusi frekuensi</h3>
-<div class="eq"><span class="ex">Δf = \frac{f<sub>s</sub>}{L} = \frac{256}{512} = 0,5 Hz,&nbsp;&nbsp; F = \frac{L}{2} + 1 = 257 bin (0 … 128 Hz)</span><span class="no">(3.3)</span></div>
+<p class="gist" data-easy><b>Singkatnya:</b> Potongan 2 detik menghasilkan jarak antartitik 0,5 Hz, sehingga pita theta 4–8 Hz terwakili oleh 8 titik.</p>
+<div class="eq" data-lv="inti"><span class="ex">Δf = \frac{f<sub>s</sub>}{L} = \frac{256}{512} = 0,5 Hz,&nbsp;&nbsp; F = \frac{L}{2} + 1 = 257 bin (0 … 128 Hz)</span><span class="lv inti">inti · wajib paham</span><span class="no">(3.3)</span></div>
+<div class="mini" data-easy><b>Contoh hitung mini (3.3)</b> L = 512 → Δf = 256/512 = <b>0,5 Hz</b>, jadi titik spektrum berada di 0; 0,5; 1; …; 128 Hz (257 titik). Dengan potongan 1 detik (L = 256), Δf = 1 Hz dan pita theta [4, 8) hanya terwakili 4 titik (4, 5, 6, 7 Hz).</div><!--/mini-->
 <p>Δf adalah jarak antar-bin; resolusi efektif (kemampuan memisahkan dua puncak) dibatasi lebar lobus utama jendela, untuk Hann 4 bin = 2 Hz (lebar null-ke-null) atau ±1,44 bin pada −6 dB. Memperpanjang L memperhalus Δf tetapi mengurangi jumlah potongan yang dapat dirata-rata (3.6). Dengan L = 512, pita theta [4, 8) memuat 8 bin (4,0 … 7,5 Hz), alpha [8, 13) 10 bin (8,0 … 12,5 Hz), dan daya total [1, 40) 78 bin.</p>
 
 <h3 id="p3-4">3.4 Kebocoran spektral dan jendela Hann</h3>
+<p class="gist" data-easy><b>Singkatnya:</b> Memotong sinyal secara tiba-tiba menimbulkan “bocoran” ke frekuensi lain. Jendela Hann melunakkan kedua ujung potongan untuk mengurangi bocoran itu.</p>
 <p>DFT memperlakukan potongan sepanjang L sebagai satu periode sinyal periodik. Bila ujung-ujungnya tidak bersambung, terjadi diskontinuitas yang menyebarkan daya ke seluruh bin (<i>spectral leakage</i>). Mengalikan dengan jendela yang meruncing ke nol di tepi menekan diskontinuitas itu. Jendela Hann periodik:</p>
-<div class="eq"><span class="ex">w[n] = 0,5 − 0,5 · cos\left( \frac{2π n}{L} \right),&nbsp;&nbsp; n = 0 … L−1</span><span class="no">(3.4)</span></div>
+<div class="eq" data-lv="lanjut"><span class="ex">w[n] = 0,5 − 0,5 · cos\left( \frac{2π n}{L} \right),&nbsp;&nbsp; n = 0 … L−1</span><span class="lv">lanjutan · cukup tahu gunanya</span><span class="no">(3.4)</span></div>
 <div class="scroll"><table class="small"><thead><tr><th>Sifat</th><th>Jendela persegi (tanpa jendela)</th><th>Hann</th></tr></thead><tbody>
 <tr><td>Lebar lobus utama (null-ke-null)</td><td>2 bin</td><td>4 bin</td></tr>
 <tr><td>Lobus samping tertinggi</td><td>−13 dB</td><td>−31 dB</td></tr>
@@ -40,33 +55,40 @@
 <p>Spektrum EEG memiliki rentang dinamis besar (daya &lt; 4 Hz dapat ratusan kali daya beta). Tanpa jendela, kebocoran dari frekuensi rendah dapat mengangkat estimasi di pita theta–alpha; Hann menukar sedikit resolusi dengan penekanan kebocoran yang jauh lebih baik. Versi <i>periodik</i> (pembagi L, bukan L−1) dipakai karena sifatnya tepat untuk analisis DFT dan sama dengan bawaan SciPy dan MNE.</p>
 
 <h3 id="p3-5">3.5 Periodogram dan skala densitas</h3>
-<div class="eq"><span class="ex">P̂<sub>j</sub>(f<sub>k</sub>) = c<sub>k</sub> · \frac{|X<sub>k</sub>|<sup>2</sup>}{f<sub>s</sub> · U},&nbsp;&nbsp; U = <span class="big-op">Σ</span><sub>n</sub> w[n]<sup>2</sup>,&nbsp;&nbsp; c<sub>k</sub> = \begin2 untuk 0 &lt; k &lt; L/2;&nbsp; 1 untuk k = 0, L/2</span><span class="no">(3.5)</span></div>
+<p class="gist" data-easy><b>Singkatnya:</b> Periodogram adalah spektrum dari satu potongan. Satuannya dibuat µV²/Hz agar bisa dibandingkan walau panjang potongannya berbeda.</p>
+<div class="eq" data-lv="lanjut"><span class="ex">P̂<sub>j</sub>(f<sub>k</sub>) = c<sub>k</sub> · \frac{|X<sub>k</sub>|<sup>2</sup>}{f<sub>s</sub> · U},&nbsp;&nbsp; U = <span class="big-op">Σ</span><sub>n</sub> w[n]<sup>2</sup>,&nbsp;&nbsp; c<sub>k</sub> = \begin2 untuk 0 &lt; k &lt; L/2;&nbsp; 1 untuk k = 0, L/2</span><span class="lv">lanjutan · cukup tahu gunanya</span><span class="no">(3.5)</span></div>
 <dl class="sym"><dt>P̂<sub>j</sub></dt><dd>periodogram berjendela (<i>modified periodogram</i>) potongan ke-j, µV²/Hz</dd><dt>f<sub>s</sub> · U</dt><dd>normalisasi sehingga luas di bawah kurva sama dengan varians potongan, dan energi yang diredam jendela dikompensasi</dd><dt>c<sub>k</sub></dt><dd>faktor 2 menjumlahkan frekuensi negatif ke frekuensi positif (spektrum satu sisi); DC dan Nyquist tidak berpasangan</dd></dl>
 <p>Satuan densitas (µV²/Hz) tidak bergantung pada L, sehingga spektrum dari panjang potongan atau alat berbeda dapat dibandingkan. Daya dalam suatu pita diperoleh dengan mengintegrasikan densitas atas frekuensi (Poin 4).</p>
 
 <h3 id="p3-6">3.6 Metode Welch</h3>
+<p class="gist" data-easy><b>Singkatnya:</b> Spektrum satu potongan sangat bergerigi. Merata-ratakan ratusan potongan (metode Welch) menghasilkan kurva yang halus dan bisa dipercaya.</p>
 <p>Periodogram satu potongan adalah estimator yang <b>tidak konsisten</b>: untuk sinyal Gaussian, P̂(f)/S(f) berdistribusi kira-kira χ²<sub>2</sub>/2, sehingga simpangan bakunya sama dengan nilainya sendiri (koefisien variasi ≈ 1), dan tidak mengecil walau L diperbesar. Welch (1967) merata-ratakan periodogram dari K<sub>pakai</sub> potongan yang tumpang-tindih:</p>
-<div class="eq"><span class="ex">P(f<sub>k</sub>) = \frac{1}{K<sub>pakai</sub>} <span class="big-op">Σ</span><sub>j ∈ 𝒦</sub> P̂<sub>j</sub>(f<sub>k</sub>),&nbsp;&nbsp;&nbsp; \frac{SD[P(f)]}{S(f)} ≈ \frac{1}{<span class="sq">√<span class="rt">K<sub>ef</sub></span></span>}</span><span class="no">(3.6)</span></div>
+<div class="eq" data-lv="inti"><span class="ex">P(f<sub>k</sub>) = \frac{1}{K<sub>pakai</sub>} <span class="big-op">Σ</span><sub>j ∈ 𝒦</sub> P̂<sub>j</sub>(f<sub>k</sub>),&nbsp;&nbsp;&nbsp; \frac{SD[P(f)]}{S(f)} ≈ \frac{1}{<span class="sq">√<span class="rt">K<sub>ef</sub></span></span>}</span><span class="lv inti">inti · wajib paham</span><span class="no">(3.6)</span></div>
 <dl class="sym"><dt>𝒦</dt><dd>himpunan potongan yang diterima di Poin 2</dd><dt>K<sub>ef</sub></dt><dd>jumlah potongan independen ekuivalen; untuk Hann dengan tumpang-tindih 50%, K<sub>ef</sub> ≈ 0,95 K bila semua potongan berurutan dipakai</dd></dl>
+<div class="mini" data-easy><b>Contoh hitung mini (3.6)</b> Tiga potongan memberi daya di 10 Hz sebesar 6, 9, dan 3 µV²/Hz. Hasil Welch = (6 + 9 + 3)/3 = <b>6 µV²/Hz</b>. Pada data asli yang dirata-ratakan bukan 3, melainkan sekitar 280 potongan per rekaman.</div><!--/mini-->
 <p>Dengan ±280 potongan, koefisien variasi per bin turun dari ≈ 1 menjadi ≈ 0,06; daya pita yang menjumlahkan beberapa bin lebih stabil lagi. Harga yang dibayar adalah resolusi (ditentukan L, bukan panjang rekaman). Karena potongan yang ditolak dikeluarkan dari rata-rata, PSD hanya mewakili interval bersih rekaman.</p>
 <p><b>Validasi.</b> Untuk potongan yang sama, implementasi ini identik dengan <code>scipy.signal.welch</code> (selisih maksimum &lt; 10<sup>−14</sup> relatif).</p>
 
 <h3 id="p3-7">3.7 Teorema Parseval</h3>
-<div class="eq"><span class="ex"><span class="big-op">Σ</span><sub>k=0</sub><sup>L/2</sup> P(f<sub>k</sub>) · Δf ≈ \frac{1}{N} <span class="big-op">Σ</span><sub>n</sub> (x[n] − x̄)<sup>2</sup></span><span class="no">(3.7)</span></div>
+<p class="gist" data-easy><b>Singkatnya:</b> Pemeriksaan kebenaran: total daya di spektrum harus sama dengan varians sinyal di domain waktu.</p>
+<div class="eq" data-lv="lanjut"><span class="ex"><span class="big-op">Σ</span><sub>k=0</sub><sup>L/2</sup> P(f<sub>k</sub>) · Δf ≈ \frac{1}{N} <span class="big-op">Σ</span><sub>n</sub> (x[n] − x̄)<sup>2</sup></span><span class="lv">lanjutan · cukup tahu gunanya</span><span class="no">(3.7)</span></div>
 <p>Luas di bawah PSD sama dengan varians sinyal. Spektrum tidak menambah atau mengurangi daya, hanya mendistribusikannya ke frekuensi. Inilah dasar menghitung daya pita sebagai luas (penjumlahan bin × Δf) di Poin 4. Kesamaannya tidak eksak karena pengaruh jendela dan perataan potongan.</p>
 
 <h3 id="p3-8">3.8 Bentuk spektrum EEG</h3>
+<p class="gist" data-easy><b>Singkatnya:</b> Spektrum EEG menurun dari frekuensi rendah ke tinggi, dengan “bukit” alpha di sekitar 10 Hz saat mata tertutup.</p>
 <p>PSD EEG istirahat terdiri dari komponen <b>aperiodik</b> yang menurun kira-kira mengikuti 1/f<sup>χ</sup> (eksponen χ ≈ 1–2) dan komponen <b>periodik</b> berupa puncak di atasnya, terutama puncak alpha di sekitar 8–12 Hz pada kanal posterior saat mata tertutup. Implikasinya: (1) daya “theta” dan “alpha” yang dihitung sebagai luas pita memuat komponen aperiodik juga, sehingga perubahan kemiringan spektrum dapat terbaca sebagai perubahan daya pita; (2) daya relatif bergantung pada seluruh rentang penyebut, termasuk frekuensi rendah yang sensitif terhadap filter alat (3.9). Pemisahan periodik–aperiodik (misalnya FOOOF/specparam) tidak dilakukan di sini dan menjadi rekomendasi (Poin 7).</p>
 
 <h3 id="p3-9">3.9 Rata-rata kelompok dan indeks frekuensi rendah</h3>
+<p class="gist" data-easy><b>Singkatnya:</b> Spektrum dirata-ratakan per kelompok dalam skala log agar orang dengan sinyal sangat besar tidak mendominasi. Indeks LF memeriksa bagian di bawah 3 Hz yang dipengaruhi alat.</p>
 <p>Spektrum kelompok dirata-rata pada skala log<sub>10</sub>, karena daya antar-subjek berbeda hingga satu orde besaran dan berdistribusi miring:</p>
-<div class="eq"><span class="ex">m<sub>G</sub>(f) = \frac{1}{n<sub>G</sub>} <span class="big-op">Σ</span><sub>s∈G</sub> log<sub>10</sub> P̄<sub>s</sub>(f),&nbsp;&nbsp; SE<sub>G</sub>(f) = \frac{SD<sub>s∈G</sub>[log<sub>10</sub> P̄<sub>s</sub>(f)]}{<span class="sq">√<span class="rt">n<sub>G</sub></span></span>},&nbsp;&nbsp; rasio<sub>D/H</sub> = 10<sup>m<sub>D</sub> − m<sub>H</sub></sup></span><span class="no">(3.8)</span></div>
+<div class="eq" data-lv="lanjut"><span class="ex">m<sub>G</sub>(f) = \frac{1}{n<sub>G</sub>} <span class="big-op">Σ</span><sub>s∈G</sub> log<sub>10</sub> P̄<sub>s</sub>(f),&nbsp;&nbsp; SE<sub>G</sub>(f) = \frac{SD<sub>s∈G</sub>[log<sub>10</sub> P̄<sub>s</sub>(f)]}{<span class="sq">√<span class="rt">n<sub>G</sub></span></span>},&nbsp;&nbsp; rasio<sub>D/H</sub> = 10<sup>m<sub>D</sub> − m<sub>H</sub></sup></span><span class="lv">lanjutan · cukup tahu gunanya</span><span class="no">(3.8)</span></div>
 <dl class="sym"><dt>P̄<sub>s</sub>(f)</dt><dd>PSD subjek s dirata-rata atas 19 kanal</dd><dt>m<sub>G</sub></dt><dd>rerata log kelompok G (setara log rerata geometrik)</dd><dt>rasio<sub>D/H</sub></dt><dd>perbandingan rerata geometrik spektrum MDD terhadap sehat</dd></dl>
 <p>Untuk memeriksa perbedaan pengaturan alat, dihitung indeks bentuk spektrum frekuensi rendah per subjek:</p>
-<div class="eq"><span class="ex">LF<sub>s</sub> = log<sub>10</sub> \frac{P̄<sub>s</sub>(1 Hz)}{P̄<sub>s</sub>(3 Hz)}</span><span class="no">(3.9)</span></div>
+<div class="eq" data-lv="lanjut"><span class="ex">LF<sub>s</sub> = log<sub>10</sub> \frac{P̄<sub>s</sub>(1 Hz)}{P̄<sub>s</sub>(3 Hz)}</span><span class="lv">lanjutan · cukup tahu gunanya</span><span class="no">(3.9)</span></div>
 <p>Pada EEG dengan filter lolos-tinggi 0,1–0,5 Hz, daya di 1 Hz umumnya melebihi daya di 3 Hz (LF &gt; 0). Nilai negatif menunjukkan frekuensi rendah tertekan, misalnya karena konstanta waktu filter yang lebih pendek. Perbedaan LF yang sistematis antarkelompok (diuji Mann–Whitney) mengindikasikan perbedaan instrumen atau pengaturan, bukan fisiologi.</p>
 
 <h3 id="p3-10">3.10 Spektrum pada data</h3>
+<p class="gist" data-easy><b>Singkatnya:</b> Garis hijau-biru = sehat, magenta = depresi. Daerah berbayang menunjukkan ketidakpastian rata-ratanya.</p>
 <div class="live"><span class="lt">Hasil pada data</span><div id="o3"></div></div>
 
 <h3 id="p3-11">3.11 Pertanyaan penguji</h3>

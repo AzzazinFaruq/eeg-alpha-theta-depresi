@@ -18,12 +18,12 @@ deteksi sehat/depresi. Tidak ada data yang dikirim ke server.
 
 ## Tampilan (versi 9)
 
-Ringkasan penelitian (latar belakang, pertanyaan & hipotesis, desain, data, alur kerja teknis dengan dimensi data tiap tahap,
+Ringkasan penelitian (latar belakang, pertanyaan & hipotesis, desain, data, alur kerja penelitian: tahap 0 perencanaan, tahap 1–7 sama dengan Poin 1–7, masing-masing dengan kegiatan penelitian dan bagian aplikasi yang memperagakannya,
 hasil utama, pembagian tugas) lalu tujuh poin. Poin 1–6 dibagi ke enam anggota (nama diketik di Ringkasan R.7), Poin 7 dikerjakan bersama:
 **1 Dataset → 2 Pembersihan sinyal → 3 Spektrum → 4 Fitur → 5 Perbandingan → 6 Uji model → 7 Kesimpulan**.
 Setiap poin berisi spesifikasi (tujuan, masukan, proses, keluaran, parameter), teori dengan 53 rumus bernomor beserta arti
 setiap lambang, blok **Hasil pada data** yang menghitung rumus dengan rekaman yang dimuat, pertanyaan penguji, dan butir kunci.
-Tombol *Cetak / simpan PDF* pada setiap poin mencetak poin itu saja.
+Untuk pemula, setiap poin dibuka dengan kotak *Mulai dari sini* (pengibaratan, langkah dalam bahasa sehari-hari, istilah penting) dan setiap subjudul punya baris *Singkatnya*. Rumus diberi tanda *inti* (22 rumus, masing-masing dengan contoh hitung mini berangka kecil) atau *lanjutan* (cukup tahu gunanya); tombol *Bantuan pemula* di menu menampilkan atau menyembunyikannya. Tombol *Cetak / simpan PDF* pada setiap poin mencetak poin itu saja.
 
 ## Alur kerja
 

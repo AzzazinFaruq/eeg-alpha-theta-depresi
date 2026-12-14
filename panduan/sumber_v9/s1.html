@@ -14,12 +14,24 @@
 <nav class="toc" aria-label="Isi poin 1"><b>Isi</b>
 <a href="#p1-1">1.1 Asal sinyal EEG</a><a href="#p1-2">1.2 Sistem 10–20 dan referensi</a><a href="#p1-3">1.3 Pita frekuensi</a><a href="#p1-4">1.4 Digitalisasi: sampling dan kuantisasi</a><a href="#p1-5">1.5 Sumber dan protokol dataset</a><a href="#p1-6">1.6 Struktur file EDF</a><a href="#p1-7">1.7 Pelabelan dan kondisi</a><a href="#p1-8">1.8 Kontrol kualitas data</a><a href="#p1-9">1.9 Desain statistik dan ukuran sampel</a><a href="#p1-10">1.10 Memuat data</a><a href="#p1-11">1.11 Pertanyaan penguji</a><a href="#p1-12">1.12 Butir kunci</a></nav>
 
+
+
+
+
+<!--pemula--><div class="easy" data-easy><p class="ek">Untuk pemula · mulai dari sini</p>
+<p><b>Pengibaratan.</b> Seperti menyiapkan bahan sebelum memasak: memastikan bahannya benar, labelnya benar, dan tidak ada yang terhitung dua kali.</p>
+<p><b>Yang dikerjakan, dalam bahasa sehari-hari:</b></p><ol><li>Ambil 58 file rekaman mata tertutup dari figshare.</li><li>Baca bagian “kepala” setiap file (jumlah kanal, jumlah sampel per detik, skala), lalu ubah angka mentah menjadi mikrovolt.</li><li>Ambil 19 kanal EEG dan abaikan kanal lain.</li><li>Beri label dari nama file: <code>H</code> = sehat, <code>MDD</code> = depresi.</li><li>Cari file yang isinya kembar persis, lalu sisakan satu. Hasilnya 27 sehat + 29 depresi.</li></ol>
+<p class="ilist"><b>Rumus inti di poin ini:</b> (1.1), (1.2), (1.5). Rumus ini punya contoh hitung mini. Rumus lain bertanda <i>lanjutan</i>: cukup pahami gunanya dari baris “Singkatnya”.</p><p><b>Istilah penting</b></p><dl class="gl"><dt>EDF</dt><dd>format file standar untuk rekaman medis: kepala berisi keterangan, badan berisi angka sinyal</dd><dt>Sampling 256 Hz</dt><dd>tegangan dicatat 256 kali per detik di setiap kanal</dd><dt>Referensi</dt><dd>titik acuan pengukuran tegangan; di sini kedua telinga</dd><dt>Mata tertutup (EC)</dt><dd>kondisi istirahat dengan mata terpejam; alpha paling jelas pada kondisi ini</dd><dt>Duplikat</dt><dd>dua file berbeda nama tetapi isinya identik; harus disisihkan agar satu orang tidak terhitung dua kali</dd></dl>
+</div><!--/pemula-->
+
 <h3 id="p1-1">1.1 Asal sinyal EEG</h3>
+<p class="gist" data-easy><b>Singkatnya:</b> Jutaan neuron yang bekerja serempak menghasilkan arus kecil. EEG menangkap “paduan suara” mereka, bukan neuron satu per satu.</p>
 <p>EEG kulit kepala merekam selisih potensial listrik antara dua titik di permukaan kepala. Sumber utamanya bukan potensial aksi, melainkan <b>potensial pascasinaps</b> (eksitatori dan inhibitori) pada dendrit apikal <b>neuron piramidal</b> korteks. Neuron-neuron ini tersusun sejajar dan tegak lurus terhadap permukaan korteks, sehingga arus pascasinaps yang terjadi serentak membentuk dipol arus yang searah dan saling menjumlah (medan terbuka). Potensial aksi berlangsung terlalu singkat (±1 ms) dan arahnya tidak serempak, sehingga sumbangannya terhadap EEG kulit kepala dapat diabaikan.</p>
 <p>Sinyal harus melewati cairan serebrospinal, tulang tengkorak, dan kulit yang bersifat sebagai konduktor volume. Akibatnya amplitudo di kulit kepala hanya ±10–100 µV, dan setiap elektroda menangkap campuran aktivitas dari area korteks yang luas (beberapa cm²). Diperkirakan diperlukan aktivitas sinkron pada area korteks sekitar 6–10 cm² agar terlihat di kulit kepala.</p>
 <div class="def"><b>Konsekuensi untuk analisis.</b> (1) EEG mengukur derajat <i>sinkroni</i> populasi neuron, sehingga daya pita adalah ukuran sinkronisasi, bukan “jumlah aktivitas”. (2) Resolusi spasial rendah: perbedaan antarkanal yang bertetangga sangat berkorelasi. (3) Sinyal non-otak (mata, otot, jantung, alat) sering berorde sama atau lebih besar daripada sinyal otak, sehingga pembersihan (Poin 2) wajib. (4) Faktor non-neural (tebal tengkorak, impedansi kontak, penguatan alat) mengalikan seluruh spektrum, sehingga daya absolut antar-subjek sulit dibandingkan dan daya relatif diperlukan (Poin 4).</div>
 
 <h3 id="p1-2">1.2 Sistem 10–20 dan referensi</h3>
+<p class="gist" data-easy><b>Singkatnya:</b> Elektroda dipasang di posisi standar agar bisa dibandingkan antarorang. Setiap kanal adalah selisih tegangan elektroda itu terhadap telinga.</p>
 <div class="g2"><div>
 <div id="head1"></div>
 <div class="legend"><span><i class="sw" style="background:var(--rFp)"></i>Fp (prefrontal)</span><span><i class="sw" style="background:var(--rF)"></i>F (frontal)</span><span><i class="sw" style="background:var(--rC)"></i>C, T3, T4 (sentral)</span><span><i class="sw" style="background:var(--rP)"></i>P, T5, T6 (parietal)</span><span><i class="sw" style="background:var(--rO)"></i>O (oksipital)</span></div>
@@ -33,26 +45,31 @@
 </ul>
 <p><b>Referensi.</b> Potensial selalu diukur sebagai selisih terhadap elektroda referensi. Dataset ini memakai referensi <b>telinga terhubung</b> (<i>linked ears</i>, LE): label kanal <code>EEG Fp1-LE</code> berarti V<sub>Fp1</sub> − V<sub>LE</sub>. Pilihan referensi mengubah amplitudo dan topografi, tetapi tidak menghilangkan aktivitas yang sama di semua kanal kecuali dengan re-referensi (Poin 2).</p>
 </div></div>
-<div class="eq"><span class="ex">v<sub>c</sub>(t) = φ<sub>c</sub>(t) − φ<sub>ref</sub>(t)</span><span class="no">(1.1)</span></div>
+<div class="eq" data-lv="inti"><span class="ex">v<sub>c</sub>(t) = φ<sub>c</sub>(t) − φ<sub>ref</sub>(t)</span><span class="lv inti">inti · wajib paham</span><span class="no">(1.1)</span></div>
 <dl class="sym"><dt>v<sub>c</sub>(t)</dt><dd>tegangan yang terekam pada kanal c (µV)</dd><dt>φ<sub>c</sub>(t)</dt><dd>potensial pada elektroda c</dd><dt>φ<sub>ref</sub>(t)</dt><dd>potensial referensi; pada LE ≈ rata-rata potensial kedua mastoid/telinga</dd></dl>
+<div class="mini" data-easy><b>Contoh hitung mini (1.1)</b> Fp1 berpotensial 30 µV dan telinga 5 µV, maka yang terekam v = 30 − 5 = <b>25 µV</b>. Bila potensial telinga naik menjadi 15 µV, rekaman turun menjadi 15 µV walaupun otaknya sama. Itulah pengaruh referensi.</div><!--/mini-->
 
 <h3 id="p1-3">1.3 Pita frekuensi</h3>
+<p class="gist" data-easy><b>Singkatnya:</b> Gelombang EEG dinamai menurut kecepatannya: delta paling lambat, lalu theta, alpha, dan beta. Penelitian ini berfokus pada theta dan alpha.</p>
 <p>Ritme EEG dikelompokkan menurut frekuensinya. Batas pita adalah konvensi; literatur memakai variasi seperti alpha 8–12 Hz atau theta 4–7 Hz. Penelitian ini memakai theta [4, 8) Hz dan alpha [8, 13) Hz, dan menguji pengaruh batas lain di Poin 7.</p>
 <div class="bands" id="bands"></div>
 <p>Alpha istirahat dominan di area posterior (oksipital–parietal) saat terjaga dengan mata tertutup, dan tertekan ketika mata dibuka (reaktivitas alpha, efek Berger). Theta pada orang dewasa terjaga relatif kecil; theta tinggi saat istirahat dapat menandakan kantuk. Karena alpha sangat bergantung pada kondisi mata, <b>semua rekaman harus dari kondisi yang sama</b>.</p>
 
 <h3 id="p1-4">1.4 Digitalisasi: sampling dan kuantisasi</h3>
+<p class="gist" data-easy><b>Singkatnya:</b> Komputer mengambil 256 “cuplikan” tegangan per detik dan menyimpan masing-masing sebagai bilangan bulat. Rumus 1.4 mengubah bilangan itu kembali ke µV.</p>
 <p>Tegangan analog v(t) dicuplik setiap T<sub>s</sub> detik oleh konverter analog-ke-digital (ADC):</p>
-<div class="eq"><span class="ex">x[n] = v(n·T<sub>s</sub>),&nbsp;&nbsp; T<sub>s</sub> = \frac{1}{f<sub>s</sub>},&nbsp;&nbsp; N = f<sub>s</sub> · T</span><span class="no">(1.2)</span></div>
+<div class="eq" data-lv="inti"><span class="ex">x[n] = v(n·T<sub>s</sub>),&nbsp;&nbsp; T<sub>s</sub> = \frac{1}{f<sub>s</sub>},&nbsp;&nbsp; N = f<sub>s</sub> · T</span><span class="lv inti">inti · wajib paham</span><span class="no">(1.2)</span></div>
 <dl class="sym"><dt>x[n]</dt><dd>sampel ke-n (n = 0, 1, …, N−1)</dd><dt>f<sub>s</sub></dt><dd>frekuensi sampling, 256 Hz pada dataset ini</dd><dt>T<sub>s</sub></dt><dd>periode sampling, 1/256 = 3,906 ms</dd><dt>T</dt><dd>durasi rekaman (detik); N = jumlah sampel per kanal</dd></dl>
+<div class="mini" data-easy><b>Contoh hitung mini (1.2)</b> f<sub>s</sub> = 256 Hz berarti satu cuplikan setiap T<sub>s</sub> = 1/256 ≈ 0,0039 detik (3,9 ms). Rekaman 300 detik berisi N = 256 × 300 = <b>76.800</b> cuplikan per kanal.</div><!--/mini-->
 <p><b>Teorema sampling Nyquist–Shannon.</b> Sinyal yang tidak memiliki komponen di atas f<sub>s</sub>/2 dapat direkonstruksi sempurna dari sampelnya. Komponen di atas batas ini tidak hilang, tetapi muncul sebagai frekuensi semu (<i>aliasing</i>):</p>
-<div class="eq"><span class="ex">f<sub>N</sub> = \frac{f<sub>s</sub>}{2} = 128 Hz,&nbsp;&nbsp;&nbsp; f<sub>alias</sub> = | f − k · f<sub>s</sub> |,&nbsp; k = bilangan bulat yang membuat f<sub>alias</sub> ≤ f<sub>N</sub></span><span class="no">(1.3)</span></div>
+<div class="eq" data-lv="lanjut"><span class="ex">f<sub>N</sub> = \frac{f<sub>s</sub>}{2} = 128 Hz,&nbsp;&nbsp;&nbsp; f<sub>alias</sub> = | f − k · f<sub>s</sub> |,&nbsp; k = bilangan bulat yang membuat f<sub>alias</sub> ≤ f<sub>N</sub></span><span class="lv">lanjutan · cukup tahu gunanya</span><span class="no">(1.3)</span></div>
 <p>Karena itu amplifier memasang filter lolos-rendah analog (<i>anti-aliasing</i>) sebelum ADC. Makalah asli menyebut filter 0,1–70 Hz dan filter takik 50 Hz; header EDF menuliskan <code>HP:0.5Hz LP:80Hz</code>. Keduanya jauh di bawah f<sub>N</sub>, dan pita theta–alpha (4–13 Hz) berada di daerah lolos filter.</p>
 <p><b>Kuantisasi.</b> EDF menyimpan setiap sampel sebagai bilangan bulat bertanda 16-bit. Resolusi amplitudo ditentukan oleh rentang fisik dibagi jumlah tingkat digital:</p>
-<div class="eq"><span class="ex">q = \frac{p<sub>max</sub> − p<sub>min</sub>}{d<sub>max</sub> − d<sub>min</sub>} = \frac{3.277 − (−3.277)}{32.767 − (−32.768)} = 0,10001 µV per tingkat</span><span class="no">(1.4)</span></div>
+<div class="eq" data-lv="lanjut"><span class="ex">q = \frac{p<sub>max</sub> − p<sub>min</sub>}{d<sub>max</sub> − d<sub>min</sub>} = \frac{3.277 − (−3.277)}{32.767 − (−32.768)} = 0,10001 µV per tingkat</span><span class="lv">lanjutan · cukup tahu gunanya</span><span class="no">(1.4)</span></div>
 <p>Galat kuantisasi seragam ±q/2 memiliki varians q²/12 ≈ 8,3·10<sup>−4</sup> µV², dapat diabaikan dibanding daya EEG (puluhan µV²).</p>
 
 <h3 id="p1-5">1.5 Sumber dan protokol dataset</h3>
+<p class="gist" data-easy><b>Singkatnya:</b> Data berasal dari penelitian Mumtaz dkk. di Malaysia yang dibagikan terbuka. Kita hanya memakai rekaman mata tertutup.</p>
 <div class="scroll"><table class="small"><tbody>
 <tr><th style="width:26%">Nama</th><td>MDD Patients and Healthy Controls EEG Data (New)</td></tr>
 <tr><th>Penyusun dan tahun</th><td>Wajid Mumtaz dkk. (Universiti Teknologi PETRONAS; Universiti Sains Malaysia), 2016</td></tr>
@@ -82,6 +99,7 @@
 <p class="note small"><b>Label tidak berasal dari EEG.</b> Status MDD atau sehat ditetapkan oleh pemeriksaan klinis tim peneliti asli. Bila EEG dipakai untuk menentukan label lalu diuji terhadap label itu, penalaran menjadi melingkar.</p>
 
 <h3 id="p1-6">1.6 Struktur file EDF</h3>
+<p class="gist" data-easy><b>Singkatnya:</b> File EDF terdiri atas kepala (keterangan) dan badan (angka sinyal). Membaca kepala dengan benar menjadi syarat semua langkah berikutnya.</p>
 <p><i>European Data Format</i> (Kemp dkk., 1992) terdiri dari header ASCII dan blok data biner. Header umum berukuran 256 byte, diikuti 256 byte untuk setiap sinyal (disusun per field, bukan per sinyal). Blok data berisi <i>data record</i> berurutan; tiap record memuat sampel semua sinyal secara berurutan, masing-masing bilangan bulat 16-bit <i>little-endian</i> komplemen dua.</p>
 <div class="g2"><div><h4>Header umum (256 byte)</h4>
 <table class="small"><thead><tr><th class="n">Byte</th><th>Isi</th></tr></thead><tbody>
@@ -90,12 +108,14 @@
 <table class="small"><thead><tr><th class="n">Byte</th><th>Isi</th><th>Nilai pada dataset</th></tr></thead><tbody>
 <tr><td class="n">16</td><td>label</td><td><code>EEG Fp1-LE</code> …</td></tr><tr><td class="n">80</td><td>jenis transduser</td><td>kosong</td></tr><tr><td class="n">8</td><td>satuan fisik</td><td>uV</td></tr><tr><td class="n">8 + 8</td><td>p<sub>min</sub>, p<sub>max</sub></td><td>−3277, 3277</td></tr><tr><td class="n">8 + 8</td><td>d<sub>min</sub>, d<sub>max</sub></td><td>−32768, 32767</td></tr><tr><td class="n">80</td><td>pra-filter</td><td>HP:0.5Hz LP:80Hz</td></tr><tr><td class="n">8</td><td>sampel per record</td><td>256</td></tr><tr><td class="n">32</td><td>cadangan</td><td></td></tr></tbody></table></div></div>
 <p>Konversi nilai digital d ke nilai fisik adalah pemetaan linear dua titik:</p>
-<div class="eq"><span class="ex">x = (d − d<sub>min</sub>) · \frac{p<sub>max</sub> − p<sub>min</sub>}{d<sub>max</sub> − d<sub>min</sub>} + p<sub>min</sub></span><span class="no">(1.5)</span></div>
-<div class="eq"><span class="ex">f<sub>s</sub> = \frac{n<sub>samp</sub>}{d<sub>r</sub>},&nbsp;&nbsp; T = n<sub>r</sub> · d<sub>r</sub>,&nbsp;&nbsp; ukuran file = 256 · (1 + n<sub>s</sub>) + 2 · n<sub>r</sub> · <span class="big-op">Σ</span><sub>i</sub> n<sub>samp,i</sub>&nbsp; byte</span><span class="no">(1.6)</span></div>
+<div class="eq" data-lv="inti"><span class="ex">x = (d − d<sub>min</sub>) · \frac{p<sub>max</sub> − p<sub>min</sub>}{d<sub>max</sub> − d<sub>min</sub>} + p<sub>min</sub></span><span class="lv inti">inti · wajib paham</span><span class="no">(1.5)</span></div>
+<div class="eq" data-lv="lanjut"><span class="ex">f<sub>s</sub> = \frac{n<sub>samp</sub>}{d<sub>r</sub>},&nbsp;&nbsp; T = n<sub>r</sub> · d<sub>r</sub>,&nbsp;&nbsp; ukuran file = 256 · (1 + n<sub>s</sub>) + 2 · n<sub>r</sub> · <span class="big-op">Σ</span><sub>i</sub> n<sub>samp,i</sub>&nbsp; byte</span><span class="lv">lanjutan · cukup tahu gunanya</span><span class="no">(1.6)</span></div>
 <dl class="sym"><dt>n<sub>samp,i</sub></dt><dd>jumlah sampel sinyal i dalam satu record (256 untuk semua sinyal di dataset ini)</dd><dt>n<sub>r</sub>, d<sub>r</sub></dt><dd>jumlah record dan durasi satu record (1 detik)</dd><dt>n<sub>s</sub></dt><dd>jumlah sinyal termasuk non-EEG: 21 (35 file) atau 23 (23 file)</dd></dl>
+<div class="mini" data-easy><b>Contoh hitung mini (1.5)</b> Bilangan tersimpan d = 500. x = (500 − (−32.768)) × 6.554 / 65.535 + (−3.277) = 33.268 × 0,10001 − 3.277 ≈ <b>50,05 µV</b>.</div><!--/mini-->
 <p>Setiap file memuat 19 kanal EEG, kanal <code>EEG A2-A1</code> (selisih kedua telinga), pada 23 file dua kanal cadangan <code>23A-23R</code> dan <code>24A-24R</code>, serta kanal <code>EDF Annotations</code>. Parser memilih kanal yang frekuensi samplingnya paling umum, membuang anotasi, lalu menyimpan hanya kanal yang namanya (setelah awalan <code>EEG</code> dan akhiran <code>-LE</code> dibuang) termasuk daftar baku 10–20. Satuan dinormalkan ke µV (V × 10<sup>6</sup>, mV × 10<sup>3</sup>).</p>
 
 <h3 id="p1-7">1.7 Pelabelan dan kondisi</h3>
+<p class="gist" data-easy><b>Singkatnya:</b> Label sehat atau depresi diambil dari nama file. Semua rekaman harus dalam kondisi yang sama (mata tertutup) agar perbandingannya adil.</p>
 <p>Nama file berpola <code>&lt;kelompok&gt; S&lt;nomor&gt; &lt;kondisi&gt;.edf</code>, misalnya <code>MDD S7 EC.edf</code>. Beberapa nama mengandung spasi ganda (<code>MDD S11  EC.edf</code>), sehingga pencocokan memakai ekspresi reguler yang toleran spasi.</p>
 <div class="scroll"><table class="small"><thead><tr><th>Pola pada nama file (huruf kecil)</th><th>Hasil</th></tr></thead><tbody>
 <tr><td><code>/depres|mdd|pasien|patient/</code></td><td>Kelompok = Depresi (y = 1)</td></tr>
@@ -105,8 +125,9 @@
 <p>Label dapat dikoreksi manual pada tabel di 1.10. Bila kondisi tercampur, halaman memberi peringatan dan tombol untuk menyaring hanya EC.</p>
 
 <h3 id="p1-8">1.8 Kontrol kualitas data</h3>
+<p class="gist" data-easy><b>Singkatnya:</b> Sebelum analisis, data diperiksa: adakah file yang hilang, file kembar, atau durasi yang janggal.</p>
 <p><b>Sidik jari isi sinyal.</b> Dua file dianggap duplikat bila isi sinyalnya identik, terlepas dari namanya. Dari kanal pertama diambil ±4.096 sampel berjarak sama, dibulatkan ke nV, lalu di-<i>hash</i> dengan FNV-1a 32-bit:</p>
-<div class="eq"><span class="ex">h<sub>0</sub> = 2.166.136.261;&nbsp;&nbsp; h ← (h ⊕ b) · 16.777.619&nbsp; mod 2<sup>32</sup>&nbsp;&nbsp; untuk setiap potongan 16-bit b</span><span class="no">(1.7)</span></div>
+<div class="eq" data-lv="lanjut"><span class="ex">h<sub>0</sub> = 2.166.136.261;&nbsp;&nbsp; h ← (h ⊕ b) · 16.777.619&nbsp; mod 2<sup>32</sup>&nbsp;&nbsp; untuk setiap potongan 16-bit b</span><span class="lv">lanjutan · cukup tahu gunanya</span><span class="no">(1.7)</span></div>
 <p>Sidik jari akhir = (jumlah kanal : jumlah sampel : h). Probabilitas dua rekaman berbeda menghasilkan sidik jari sama dapat diabaikan (≈ 2<sup>−32</sup> per pasangan, ditambah syarat jumlah kanal dan sampel sama).</p>
 <div class="scroll"><table class="small"><thead><tr><th>Temuan</th><th>Rincian</th><th>Akibat bila diabaikan</th><th>Tindakan</th></tr></thead><tbody>
 <tr><td><b>File tidak tersedia</b></td><td>6 dari 64 file EC tidak ada di figshare: H S12, H S18, MDD S4, MDD S8, MDD S12, MDD S16</td><td>–</td><td>Tersedia 28 H + 30 MDD</td></tr>
@@ -118,12 +139,14 @@
 </tbody></table></div>
 
 <h3 id="p1-9">1.9 Desain statistik dan ukuran sampel</h3>
+<p class="gist" data-easy><b>Singkatnya:</b> Dengan sekitar 28 orang per kelompok, hanya perbedaan yang cukup besar yang bisa terdeteksi. Ini menentukan seberapa yakin kesimpulan kita nanti.</p>
 <p>Setiap subjek diringkas menjadi satu vektor fitur, sehingga data statistik akhir adalah matriks <b>X</b> ∈ ℝ<sup>S×p</sup> dengan S = 56 baris (subjek) dan vektor label <b>y</b> ∈ {0, 1}<sup>S</sup>. Potongan 2 detik tidak pernah diperlakukan sebagai observasi independen, karena potongan dari subjek yang sama berkorelasi kuat (pseudoreplikasi).</p>
 <p><b>Daya uji.</b> Untuk uji dua sisi dua kelompok berukuran n per kelompok, efek terkecil yang dapat dideteksi dengan daya 1 − β mendekati:</p>
-<div class="eq"><span class="ex">d<sub>min</sub> ≈ (z<sub>1−α/2</sub> + z<sub>1−β</sub>) · <span class="sq">√<span class="rt">2/n</span></span></span><span class="no">(1.8)</span></div>
+<div class="eq" data-lv="lanjut"><span class="ex">d<sub>min</sub> ≈ (z<sub>1−α/2</sub> + z<sub>1−β</sub>) · <span class="sq">√<span class="rt">2/n</span></span></span><span class="lv">lanjutan · cukup tahu gunanya</span><span class="no">(1.8)</span></div>
 <p>Dengan α = 0,05, daya 80% (z = 1,960 dan 0,842), dan n ≈ 28: d<sub>min</sub> ≈ 2,802 × √(2/28) ≈ <b>0,75</b> (sedikit lebih besar bila memakai distribusi t). Penelitian ini memadai untuk mendeteksi efek besar, tetapi tidak untuk efek kecil–sedang (d ≈ 0,2–0,5) yang dilaporkan sebagian literatur. Setelah koreksi FDR, ambang efektif lebih ketat lagi.</p>
 
 <h3 id="p1-10">1.10 Memuat data</h3>
+<p class="gist" data-easy><b>Singkatnya:</b> Seret file EDF ke kotak di bawah. Halaman akan membaca, memberi label, dan menunjukkan duplikat.</p>
 <div class="live"><span class="lt">Hasil pada data</span>
 <div class="drop noprint" id="drop">
  <p><b>Seret semua file <code>… EC.edf</code> ke sini</b> (EDF, BDF, atau CSV)</p><p class="mute small">atau</p>

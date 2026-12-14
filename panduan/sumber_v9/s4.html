@@ -14,18 +14,34 @@
 <nav class="toc" aria-label="Isi poin 4"><b>Isi</b>
 <a href="#p4-1">4.1 Daya pita absolut</a><a href="#p4-2">4.2 Daya relatif</a><a href="#p4-3">4.3 Agregasi kanal dan area</a><a href="#p4-4">4.4 Rasio theta/alpha</a><a href="#p4-5">4.5 Asimetri alpha frontal</a><a href="#p4-6">4.6 Frekuensi puncak alpha</a><a href="#p4-7">4.7 Frekuensi pusat alpha</a><a href="#p4-8">4.8 Transformasi logaritma</a><a href="#p4-9">4.9 Ringkasan fitur dan hipotesis</a><a href="#p4-10">4.10 Fitur pada data</a><a href="#p4-11">4.11 Pertanyaan penguji</a><a href="#p4-12">4.12 Butir kunci</a></nav>
 
+
+
+
+
+<!--pemula--><div class="easy" data-easy><p class="ek">Untuk pemula · mulai dari sini</p>
+<p><b>Pengibaratan.</b> Dari rapor lengkap, kita hanya mencatat beberapa angka ringkas: rata-rata, nilai tertinggi, selisih dua mata pelajaran. Dari spektrum lengkap pun kita hanya mencatat beberapa angka ringkas yang disebut fitur.</p>
+<p><b>Yang dikerjakan, dalam bahasa sehari-hari:</b></p><ol><li>Jumlahkan daya di pita theta (4–8 Hz) dan alpha (8–13 Hz): daya absolut.</li><li>Bagi dengan daya total 1–40 Hz: daya relatif (persen).</li><li>Rata-ratakan kanal per area kepala: frontal, sentral, parietal, oksipital.</li><li>Hitung rasio theta/alpha dan beda alpha kanan–kiri dahi (FAA).</li><li>Cari letak puncak alpha (PAF) dan titik beratnya (CoG).</li></ol>
+<p class="ilist"><b>Rumus inti di poin ini:</b> (4.1), (4.2), (4.3), (4.4), (4.5). Rumus ini punya contoh hitung mini. Rumus lain bertanda <i>lanjutan</i>: cukup pahami gunanya dari baris “Singkatnya”.</p><p><b>Istilah penting</b></p><dl class="gl"><dt>Daya absolut</dt><dd>luas di bawah kurva spektrum pada satu pita (µV²)</dd><dt>Daya relatif</dt><dd>daya pita sebagai persen dari daya total</dd><dt>FAA</dt><dd><i>frontal alpha asymmetry</i>: ln alpha F4 − ln alpha F3</dd><dt>PAF</dt><dd><i>peak alpha frequency</i>: frekuensi tempat alpha paling kuat (sekitar 10 Hz)</dd><dt>CoG</dt><dd><i>center of gravity</i>: frekuensi rata-rata berbobot di pita alpha</dd><dt>ln / log</dt><dd>logaritma; mengubah perkalian menjadi penjumlahan dan meratakan data yang sangat miring</dd></dl>
+</div><!--/pemula-->
+
 <h3 id="p4-1">4.1 Daya pita absolut</h3>
+<p class="gist" data-easy><b>Singkatnya:</b> Daya pita adalah luas di bawah kurva spektrum pada rentang pita itu, misalnya 8–13 Hz untuk alpha.</p>
 <p>Daya dalam pita [a, b) adalah integral PSD atas pita tersebut, diaproksimasi dengan jumlah Riemann:</p>
-<div class="eq"><span class="ex">D<sub>c</sub>[a, b) = <span class="big-op">∫</span><sub>a</sub><sup>b</sup> S<sub>c</sub>(f) df ≈ <span class="big-op">Σ</span><sub>k : a ≤ f<sub>k</sub> &lt; b</sub> P<sub>c</sub>(f<sub>k</sub>) · Δf&nbsp;&nbsp;&nbsp; [µV²]</span><span class="no">(4.1)</span></div>
+<div class="eq" data-lv="inti"><span class="ex">D<sub>c</sub>[a, b) = <span class="big-op">∫</span><sub>a</sub><sup>b</sup> S<sub>c</sub>(f) df ≈ <span class="big-op">Σ</span><sub>k : a ≤ f<sub>k</sub> &lt; b</sub> P<sub>c</sub>(f<sub>k</sub>) · Δf&nbsp;&nbsp;&nbsp; [µV²]</span><span class="lv inti">inti · wajib paham</span><span class="no">(4.1)</span></div>
 <dl class="sym"><dt>D<sub>c</sub>[a, b)</dt><dd>daya absolut kanal c pada pita [a, b)</dd><dt>[a, b)</dt><dd>selang setengah terbuka: f = a termasuk, f = b tidak, sehingga bin batas 8 Hz hanya dihitung sekali (masuk alpha)</dd></dl>
+<div class="mini" data-easy><b>Contoh hitung mini (4.1)</b> Spektrum di 10 titik alpha (8; 8,5; …; 12,5 Hz) bernilai 2, 3, 5, 8, 10, 8, 5, 3, 2, 2 µV²/Hz. Jumlahnya 48, dikali Δf = 0,5 Hz: D = <b>24 µV²</b>.</div><!--/mini-->
 <p>Dengan Δf = 0,5 Hz, theta = Σ 8 bin (4,0…7,5 Hz), alpha = Σ 10 bin (8,0…12,5 Hz), total = Σ 78 bin (1,0…39,5 Hz). Karena tiap bin dengan jendela Hann mewakili energi dari ±1 bin di sekitarnya, batas pita efektif sedikit lebih lebar daripada batas nominal; ini berlaku sama untuk semua subjek.</p>
 
 <h3 id="p4-2">4.2 Daya relatif</h3>
-<div class="eq"><span class="ex">D<sup>rel</sup><sub>c</sub>[a, b) = 100 · \frac{D<sub>c</sub>[a, b)}{D<sub>c</sub>[1, 40)}&nbsp;&nbsp;&nbsp; [%]</span><span class="no">(4.2)</span></div>
+<p class="gist" data-easy><b>Singkatnya:</b> Daya relatif adalah persentase daya pita terhadap daya total 1–40 Hz. Cara ini menghilangkan perbedaan “volume” antarorang, misalnya akibat tebal tengkorak.</p>
+<div class="eq" data-lv="inti"><span class="ex">D<sup>rel</sup><sub>c</sub>[a, b) = 100 · \frac{D<sub>c</sub>[a, b)}{D<sub>c</sub>[1, 40)}&nbsp;&nbsp;&nbsp; [%]</span><span class="lv inti">inti · wajib paham</span><span class="no">(4.2)</span></div>
+<div class="mini" data-easy><b>Contoh hitung mini (4.2)</b> Bila daya total 1–40 Hz = 80 µV² dan daya alpha 24 µV², alpha relatif = 100 × 24/80 = <b>30%</b>.</div><!--/mini-->
 <p>Bila seluruh spektrum subjek dikalikan faktor g (impedansi, ketebalan tengkorak, penguatan), D<sup>rel</sup> tidak berubah karena g saling meniadakan. Daya relatif karenanya lebih sebanding antar-subjek dan antar-alat. Kelemahannya: daya relatif bersifat <b>komposisional</b>; kenaikan daya di pita lain (misalnya beta atau &lt; 4 Hz) menurunkan persentase theta dan alpha walaupun daya keduanya tetap. Rentang penyebut [1, 40) Hz dipilih untuk menghindari hanyutan &lt; 1 Hz dan EMG serta derau 50 Hz di atas 40 Hz.</p>
 
 <h3 id="p4-3">4.3 Agregasi kanal dan area</h3>
-<div class="eq"><span class="ex">F<sub>s</sub> = \frac{1}{|𝒞|} <span class="big-op">Σ</span><sub>c∈𝒞</sub> F<sub>s,c</sub>,&nbsp;&nbsp;&nbsp; 𝒞 = semua kanal kecuali Fp1, Fp2&nbsp; (|𝒞| = 17)</span><span class="no">(4.3)</span></div>
+<p class="gist" data-easy><b>Singkatnya:</b> Kanal yang berdekatan digabung per area agar jumlah angka tidak terlalu banyak. Fp1 dan Fp2 tidak dipakai karena paling terganggu kedipan.</p>
+<div class="eq" data-lv="inti"><span class="ex">F<sub>s</sub> = \frac{1}{|𝒞|} <span class="big-op">Σ</span><sub>c∈𝒞</sub> F<sub>s,c</sub>,&nbsp;&nbsp;&nbsp; 𝒞 = semua kanal kecuali Fp1, Fp2&nbsp; (|𝒞| = 17)</span><span class="lv inti">inti · wajib paham</span><span class="no">(4.3)</span></div>
+<div class="mini" data-easy><b>Contoh hitung mini (4.3)</b> Alpha relatif O1 = 40% dan O2 = 44%, sehingga area oksipital = (40 + 44)/2 = <b>42%</b>.</div><!--/mini-->
 <p>Fp1 dan Fp2 terletak tepat di atas orbita dan paling terkontaminasi sisa artefak okular yang lolos ambang, sehingga dikecualikan dari rata-rata global dan rata-rata area. Rata-rata per area memakai himpunan kanal berikut:</p>
 <div class="scroll"><table class="small"><thead><tr><th>Area</th><th>Kanal</th><th>Catatan</th></tr></thead><tbody>
 <tr><td>Frontal (F)</td><td>F7, F3, Fz, F4, F8</td><td>Fp dikecualikan</td></tr>
@@ -34,28 +50,36 @@
 <tr><td>Oksipital (O)</td><td>O1, O2</td><td>lokasi alpha istirahat terbesar</td></tr></tbody></table></div>
 
 <h3 id="p4-4">4.4 Rasio theta/alpha</h3>
-<div class="eq"><span class="ex">TAR<sub>s</sub> = \frac{\frac{1}{|𝒞|}<span class="big-op">Σ</span><sub>c</sub> D<sub>s,c</sub>[4, 8)}{\frac{1}{|𝒞|}<span class="big-op">Σ</span><sub>c</sub> D<sub>s,c</sub>[8, 13)}</span><span class="no">(4.4)</span></div>
+<p class="gist" data-easy><b>Singkatnya:</b> Rasio theta/alpha membandingkan gelombang lambat dengan alpha dalam satu angka.</p>
+<div class="eq" data-lv="inti"><span class="ex">TAR<sub>s</sub> = \frac{\frac{1}{|𝒞|}<span class="big-op">Σ</span><sub>c</sub> D<sub>s,c</sub>[4, 8)}{\frac{1}{|𝒞|}<span class="big-op">Σ</span><sub>c</sub> D<sub>s,c</sub>[8, 13)}</span><span class="lv inti">inti · wajib paham</span><span class="no">(4.4)</span></div>
+<div class="mini" data-easy><b>Contoh hitung mini (4.4)</b> Rerata theta 12 µV² dan rerata alpha 24 µV², sehingga TAR = 12/24 = <b>0,5</b>: daya theta separuh daya alpha.</div><!--/mini-->
 <p>Rasio dari rata-rata (bukan rata-rata rasio per kanal), sehingga kanal berdaya besar tidak didominasi oleh kanal yang penyebutnya kecil. TAR invarian terhadap faktor penguatan dan menggambarkan pergeseran distribusi daya ke frekuensi lambat; peningkatannya dikaitkan dengan kantuk dan perlambatan kortikal.</p>
 
 <h3 id="p4-5">4.5 Asimetri alpha frontal (FAA)</h3>
-<div class="eq"><span class="ex">FAA<sub>s</sub> = ln D<sub>s,F4</sub>[8, 13) − ln D<sub>s,F3</sub>[8, 13) = ln \frac{α<sub>F4</sub>}{α<sub>F3</sub>}</span><span class="no">(4.5)</span></div>
+<p class="gist" data-easy><b>Singkatnya:</b> FAA adalah beda alpha dahi kanan dan kiri (F4 dan F3) dalam skala log. Hipotesis lama menyebut pasien depresi punya pola asimetri tertentu.</p>
+<div class="eq" data-lv="inti"><span class="ex">FAA<sub>s</sub> = ln D<sub>s,F4</sub>[8, 13) − ln D<sub>s,F3</sub>[8, 13) = ln \frac{α<sub>F4</sub>}{α<sub>F3</sub>}</span><span class="lv inti">inti · wajib paham</span><span class="no">(4.5)</span></div>
+<div class="mini" data-easy><b>Contoh hitung mini (4.5)</b> α<sub>F4</sub> = 6 µV², α<sub>F3</sub> = 5 µV², sehingga FAA = ln(6/5) = ln 1,2 ≈ <b>0,18</b>. Positif berarti alpha kanan lebih besar daripada kiri; nol berarti seimbang.</div><!--/mini-->
 <p>Alpha dianggap berbanding terbalik dengan aktivitas kortikal. FAA &gt; 0 berarti alpha kanan lebih besar, yaitu aktivitas frontal <b>kiri</b> relatif lebih tinggi. Model Davidson memprediksi MDD memiliki aktivitas frontal kiri relatif rendah, sehingga FAA lebih kecil atau negatif. Logaritma membuat ukuran ini simetris (pertukaran kiri–kanan hanya mengubah tanda) dan invarian terhadap penguatan bersama. FAA dihitung dengan referensi yang dipilih; referensi telinga terhubung adalah salah satu referensi yang paling umum dalam literatur FAA.</p>
 
 <h3 id="p4-6">4.6 Frekuensi puncak alpha (PAF)</h3>
+<p class="gist" data-easy><b>Singkatnya:</b> PAF adalah frekuensi tempat bukit alpha paling tinggi. Letaknya dihitung lebih halus dari 0,5 Hz dengan mencocokkan sebuah parabola.</p>
 <p>PAF dicari pada spektrum rata-rata kanal posterior P̄<sub>post</sub>(f) (O1, O2, P3, P4, Pz) dalam [7, 13] Hz. Bin maksimum k* hanya diterima bila merupakan puncak sejati (bukan di tepi rentang). Posisinya diperhalus dengan interpolasi parabola melalui tiga titik:</p>
-<div class="eq"><span class="ex">δ = \frac{1}{2} · \frac{P<sub>k*−1</sub> − P<sub>k*+1</sub>}{P<sub>k*−1</sub> − 2P<sub>k*</sub> + P<sub>k*+1</sub>},&nbsp;&nbsp;&nbsp; PAF = (k* + δ) · Δf,&nbsp;&nbsp; |δ| ≤ ½</span><span class="no">(4.6)</span></div>
+<div class="eq" data-lv="lanjut"><span class="ex">δ = \frac{1}{2} · \frac{P<sub>k*−1</sub> − P<sub>k*+1</sub>}{P<sub>k*−1</sub> − 2P<sub>k*</sub> + P<sub>k*+1</sub>},&nbsp;&nbsp;&nbsp; PAF = (k* + δ) · Δf,&nbsp;&nbsp; |δ| ≤ ½</span><span class="lv">lanjutan · cukup tahu gunanya</span><span class="no">(4.6)</span></div>
 <p>Turunan: parabola p(u) = A u² + B u + C melalui (−1, P<sub>k*−1</sub>), (0, P<sub>k*</sub>), (1, P<sub>k*+1</sub>) memberi A = (P<sub>k*−1</sub> − 2P<sub>k*</sub> + P<sub>k*+1</sub>)/2 dan B = (P<sub>k*+1</sub> − P<sub>k*−1</sub>)/2; puncaknya di u = −B/(2A) = δ. Tanpa interpolasi PAF terkuantisasi ke kelipatan 0,5 Hz, kasar dibanding perbedaan antar-subjek (±0,5–1 Hz). Bila maksimum berada di tepi rentang, PAF tidak terdefinisi (dikosongkan).</p>
 
 <h3 id="p4-7">4.7 Frekuensi pusat alpha (CoG)</h3>
-<div class="eq"><span class="ex">CoG = \frac{<span class="big-op">Σ</span><sub>7 ≤ f<sub>k</sub> ≤ 13</sub> f<sub>k</sub> · P̄<sub>post</sub>(f<sub>k</sub>)}{<span class="big-op">Σ</span><sub>7 ≤ f<sub>k</sub> ≤ 13</sub> P̄<sub>post</sub>(f<sub>k</sub>)}</span><span class="no">(4.7)</span></div>
+<p class="gist" data-easy><b>Singkatnya:</b> CoG adalah “titik berat” bukit alpha. Nilainya lebih stabil daripada PAF karena memakai seluruh pita, bukan satu titik puncak.</p>
+<div class="eq" data-lv="lanjut"><span class="ex">CoG = \frac{<span class="big-op">Σ</span><sub>7 ≤ f<sub>k</sub> ≤ 13</sub> f<sub>k</sub> · P̄<sub>post</sub>(f<sub>k</sub>)}{<span class="big-op">Σ</span><sub>7 ≤ f<sub>k</sub> ≤ 13</sub> P̄<sub>post</sub>(f<sub>k</sub>)}</span><span class="lv">lanjutan · cukup tahu gunanya</span><span class="no">(4.7)</span></div>
 <p>Rerata frekuensi berbobot daya (momen pertama spektrum dalam rentang). Lebih stabil daripada PAF pada spektrum tanpa puncak jelas atau dengan puncak ganda, tetapi dipengaruhi kemiringan komponen aperiodik di dalam rentang.</p>
 
 <h3 id="p4-8">4.8 Transformasi logaritma</h3>
+<p class="gist" data-easy><b>Singkatnya:</b> Daya antarorang bisa berbeda puluhan kali lipat. Logaritma membuat sebarannya lebih simetris sehingga cocok untuk uji statistik.</p>
 <p>Daya absolut dan TAR bernilai positif dengan distribusi miring kanan (kira-kira log-normal). Untuk inferensi parametrik keduanya ditransformasi:</p>
-<div class="eq"><span class="ex">y = ln x,&nbsp;&nbsp; ȳ<sub>D</sub> − ȳ<sub>H</sub> = ln \frac{GM<sub>D</sub>}{GM<sub>H</sub>},&nbsp;&nbsp; GM = exp(ȳ)</span><span class="no">(4.8)</span></div>
+<div class="eq" data-lv="lanjut"><span class="ex">y = ln x,&nbsp;&nbsp; ȳ<sub>D</sub> − ȳ<sub>H</sub> = ln \frac{GM<sub>D</sub>}{GM<sub>H</sub>},&nbsp;&nbsp; GM = exp(ȳ)</span><span class="lv">lanjutan · cukup tahu gunanya</span><span class="no">(4.8)</span></div>
 <p>Selisih rata-rata pada skala ln sama dengan log rasio rerata geometrik, sehingga efek dilaporkan sebagai rasio (misalnya ×1,12 berarti MDD 12% lebih tinggi). Daya relatif (%) dan FAA, PAF, CoG mendekati simetris dan dianalisis pada skala asli.</p>
 
 <h3 id="p4-9">4.9 Ringkasan fitur dan hipotesis</h3>
+<p class="gist" data-easy><b>Singkatnya:</b> Tabel ini merangkum semua fitur dan arah perbedaan yang diduga literatur.</p>
 <div class="scroll"><table class="small"><thead><tr><th>Fitur</th><th>Definisi</th><th>Satuan</th><th>Skala uji</th><th>Arah dugaan pada MDD</th></tr></thead><tbody>
 <tr><td>Theta relatif</td><td>(4.2) pita [4, 8), rata-rata 17 kanal</td><td>%</td><td>asli</td><td>lebih tinggi (theta frontal)</td></tr>
 <tr><td>Alpha relatif</td><td>(4.2) pita [8, 13), rata-rata 17 kanal</td><td>%</td><td>asli</td><td>lebih tinggi (hipoaktivasi)</td></tr>
@@ -68,6 +92,7 @@
 <p><b>Fitur untuk model (16):</b> theta dan alpha relatif global, ln TAR, FAA, PAF, CoG, ln theta absolut, ln alpha absolut, dan theta serta alpha relatif pada keempat area. Fitur yang kosong pada lebih dari 20% subjek otomatis dikeluarkan dari model.</p>
 
 <h3 id="p4-10">4.10 Fitur pada data</h3>
+<p class="gist" data-easy><b>Singkatnya:</b> Pilih satu rekaman untuk melihat hitungan fiturnya langkah demi langkah. Tabel di bawahnya berisi semua fitur semua subjek dan bisa diunduh sebagai CSV.</p>
 <div class="live"><span class="lt">Hasil pada data</span>
 <div class="ctl noprint">
  <label>Theta mulai (Hz)<input id="t1" type="number" step="0.5" value="4"></label>

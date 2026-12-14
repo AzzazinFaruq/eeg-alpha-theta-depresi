@@ -13,14 +13,27 @@
 <nav class="toc" aria-label="Isi poin 7"><b>Isi</b>
 <a href="#p7-1">7.1 Jawaban pertanyaan penelitian</a><a href="#p7-2">7.2 Lima kriteria</a><a href="#p7-3">7.3 Analisis sensitivitas</a><a href="#p7-4">7.4 Perancu instrumen</a><a href="#p7-5">7.5 Perbandingan dengan literatur</a><a href="#p7-6">7.6 Keterbatasan</a><a href="#p7-7">7.7 Rekomendasi</a><a href="#p7-8">7.8 Rumusan kesimpulan</a><a href="#p7-9">7.9 Pertanyaan penguji</a><a href="#p7-10">7.10 Daftar pustaka</a><a href="#p7-11">7.11 Lampiran: daftar rumus</a></nav>
 
+
+
+
+
+<!--pemula--><div class="easy" data-easy><p class="ek">Untuk pemula · mulai dari sini</p>
+<p><b>Pengibaratan.</b> Seperti hakim yang menimbang semua bukti dari Poin 1–6, memeriksa apakah bukti itu tetap sama bila cara mengukurnya diubah, dan mencari penjelasan lain sebelum memutuskan.</p>
+<p><b>Yang dikerjakan, dalam bahasa sehari-hari:</b></p><ol><li>Jawab kedua pertanyaan penelitian.</li><li>Periksa lima kriteria “ada beda yang berguna”.</li><li>Ulangi seluruh analisis dengan 19 pengaturan berbeda.</li><li>Cari perancu, yaitu penjelasan lain selain depresi.</li><li>Bandingkan dengan literatur, lalu tulis keterbatasan dan rekomendasi.</li></ol>
+<p><b>Istilah penting</b></p><dl class="gl"><dt>Analisis sensitivitas</dt><dd>mengulang analisis dengan pilihan teknis lain untuk melihat apakah hasil berubah</dd><dt>Perancu</dt><dd>faktor lain yang bisa menimbulkan perbedaan, misal pengaturan alat</dd><dt>Eksploratif</dt><dd>temuan dari mencoba-coba setelah melihat data; harus dikonfirmasi pada data baru</dd><dt>Keterbatasan</dt><dd>hal yang membatasi seberapa jauh kesimpulan boleh ditarik</dd></dl>
+</div><!--/pemula-->
+
 <h3 id="p7-1">7.1 Jawaban pertanyaan penelitian</h3>
+<p class="gist" data-easy><b>Singkatnya:</b> Jawaban singkat untuk kedua pertanyaan penelitian, beserta buktinya.</p>
 <div class="live"><span class="lt">Hasil pada data</span><div id="o7a"></div></div>
 
 <h3 id="p7-2">7.2 Lima kriteria</h3>
+<p class="gist" data-easy><b>Singkatnya:</b> Lima pertanyaan sederhana yang harus terjawab “ya” sebelum kita berani menyebut ada perbedaan yang berguna.</p>
 <p>Sebuah fitur layak disebut <b>berbeda antara kelompok</b> bila kriteria 1, 2, 3, dan 5 terpenuhi; layak disebut <b>berguna untuk klasifikasi individu</b> bila kriteria 4 juga terpenuhi.</p>
 <div class="live"><span class="lt">Hasil pada data</span><div id="o7b"></div></div>
 
 <h3 id="p7-3">7.3 Analisis sensitivitas</h3>
+<p class="gist" data-easy><b>Singkatnya:</b> Seluruh analisis diulang dengan 19 pengaturan. Kesimpulan yang kokoh tidak boleh berubah hanya karena satu pilihan teknis.</p>
 <p>Kesimpulan yang bergantung pada satu pilihan pra-pemrosesan atau batas pita tidak kokoh. Seluruh pipeline dijalankan ulang untuk 19 konfigurasi dengan mesin hitung halaman ini pada 27 + 29 rekaman. Setiap baris mengubah satu atau dua parameter dari bawaan (D). Sel berwarna menandai q &lt; 0,05 atau akurasi dengan batas bawah CI di atas 52%.</p>
 <div class="scroll"><table class="small exp" id="sensTab"></table></div>
 <p class="cap">Tabel 7.1. θ% dan α% = daya relatif rata-rata 17 kanal (sehat → MDD); q = FDR atas 8 fitur; akurasi dan AUC dari LOO bersarang; p<sub>perm</sub> dihitung (B = 100) untuk konfigurasi yang akurasinya di atas peluang.</p>
@@ -32,6 +45,7 @@
 </ol>
 
 <h3 id="p7-4">7.4 Perancu instrumen</h3>
+<p class="gist" data-easy><b>Singkatnya:</b> Perancu adalah penjelasan lain selain depresi. Di sini kedua kelompok tampaknya direkam dengan pengaturan alat berbeda, sehingga “perbedaan” bisa berasal dari alat.</p>
 <p>Dua tanda menunjukkan bahwa rekaman kedua kelompok tidak sepenuhnya diperoleh dengan kondisi teknis yang sama:</p>
 <div class="scroll"><table class="small"><thead><tr><th>Tanda</th><th class="H">Sehat</th><th class="D">MDD</th><th>Bukti asal instrumen</th></tr></thead><tbody>
 <tr><td><b>Derau pita sempit di pita theta</b></td><td>12 dari 27 rekaman</td><td>1 dari 29 (pada 6,0 Hz); 2 lainnya hanya pada 44 Hz</td><td>FWHM ≤ 0,4 Hz, tinggi 50–280× lantai, ada di semua kanal, disertai harmonik dan garis 39–45 Hz</td></tr>
@@ -40,6 +54,7 @@
 <p>Kemungkinan penjelasan: kedua kelompok direkam pada sesi, konfigurasi perangkat lunak, atau pengaturan filter yang berbeda. Akibatnya, setiap fitur yang memuat informasi &lt; 3 Hz (termasuk penyebut daya relatif bila dimulai dari 1 Hz) atau frekuensi derau dapat “membedakan” kelompok tanpa melibatkan otak. Inilah mekanisme yang paling mungkin di balik akurasi tinggi yang dilaporkan dengan validasi longgar pada dataset ini. Pada konfigurasi bawaan, kedua perancu telah ditekan (derau diinterpolasi; penyebut dimulai dari 1 Hz dan pengaruhnya diuji pada 2–40 Hz) dan hasilnya nol.</p>
 
 <h3 id="p7-5">7.5 Perbandingan dengan literatur</h3>
+<p class="gist" data-easy><b>Singkatnya:</b> Hasil kita dibandingkan dengan penelitian lain, termasuk meta-analisis yang juga tidak menemukan efek yang konsisten.</p>
 <div class="scroll"><table class="small"><thead><tr><th>Hipotesis</th><th>Literatur</th><th>Penelitian ini</th></tr></thead><tbody>
 <tr><td>FAA lebih rendah pada MDD</td><td>Meta-analisis van der Vinne dkk. (2017): 1.883 MDD vs 2.161 kontrol, d = −0,007, tidak bermakna; efek kecil hanya pada subkelompok perempuan dan usia lanjut</td><td>d = −0,48 [CI memuat 0], q = 0,26: tidak ada bukti; arah sesuai Davidson tetapi tidak meyakinkan</td></tr>
 <tr><td>Alpha lebih tinggi pada MDD</td><td>Temuan tidak konsisten; Newson &amp; Thiagarajan (2019): perubahan kecil dan heterogen</td><td>Alpha relatif sedikit lebih rendah pada MDD (d = −0,21), tidak bermakna</td></tr>
@@ -49,6 +64,7 @@
 </tbody></table></div>
 
 <h3 id="p7-6">7.6 Keterbatasan</h3>
+<p class="gist" data-easy><b>Singkatnya:</b> Hal-hal yang membatasi seberapa jauh kesimpulan boleh ditarik.</p>
 <ol>
 <li><b>Ukuran sampel</b>: 27 + 29 subjek; daya ≈ 46% untuk d = 0,5. Efek kecil–sedang tidak dapat disingkirkan.</li>
 <li><b>Kovariat tidak tersedia</b> per subjek: usia, jenis kelamin (proporsi laki-laki 70% vs 50%), keparahan, riwayat dan status obat, waktu perekaman.</li>
@@ -60,6 +76,7 @@
 </ol>
 
 <h3 id="p7-7">7.7 Rekomendasi</h3>
+<p class="gist" data-easy><b>Singkatnya:</b> Saran untuk penelitian berikutnya.</p>
 <ol>
 <li>Laporkan selalu ukuran efek dan CI bersama p; gunakan koreksi berganda yang ditetapkan sebelumnya.</li>
 <li>Validasi model selalu pada tingkat subjek dengan seluruh pra-pemrosesan di dalam lipatan; sertakan uji permutasi.</li>
@@ -69,6 +86,7 @@
 </ol>
 
 <h3 id="p7-8">7.8 Rumusan kesimpulan</h3>
+<p class="gist" data-easy><b>Singkatnya:</b> Rumusan kesimpulan yang siap dipakai di laporan atau presentasi.</p>
 <div class="blk" id="o7c"></div>
 
 <h3 id="p7-9">7.9 Pertanyaan penguji</h3>
@@ -103,6 +121,7 @@
 </ol>
 
 <h3 id="p7-11">7.11 Lampiran: daftar rumus</h3>
+<p class="small">★ = rumus inti (perlu dipahami, ada contoh hitung mini); tanpa tanda = rumus lanjutan.</p>
 <div class="scroll"><table class="small"><thead><tr><th>No.</th><th>Rumus</th><th>No.</th><th>Rumus</th></tr></thead><tbody id="eqIndex"></tbody></table></div>
 <div class="navb"><a class="btn ghost" href="#p6">← Poin 6</a><a class="btn ghost" href="#p0">Kembali ke ringkasan</a></div>
 </div></section>

@@ -7,9 +7,21 @@
 <button class="btn ghost prbtn noprint" type="button" data-print>Cetak / simpan PDF ringkasan ini</button>
 
 <nav class="toc" aria-label="Isi ringkasan"><b>Isi</b>
-<a href="#p0-1">R.1 Latar belakang</a><a href="#p0-2">R.2 Pertanyaan penelitian dan hipotesis</a><a href="#p0-3">R.3 Desain penelitian</a><a href="#p0-4">R.4 Data</a><a href="#p0-5">R.5 Alur kerja teknis</a><a href="#p0-6">R.6 Hasil utama</a><a href="#p0-7">R.7 Pembagian tugas</a><a href="#p0-8">R.8 Cara memakai halaman ini</a></nav>
+<a href="#p0-1">R.1 Latar belakang</a><a href="#p0-2">R.2 Pertanyaan penelitian dan hipotesis</a><a href="#p0-3">R.3 Desain penelitian</a><a href="#p0-4">R.4 Data</a><a href="#p0-5">R.5 Alur kerja penelitian</a><a href="#p0-6">R.6 Hasil utama</a><a href="#p0-7">R.7 Pembagian tugas</a><a href="#p0-8">R.8 Cara memakai halaman ini</a></nav>
+
+
+
+
+
+<!--pemula--><div class="easy" data-easy><p class="ek">Untuk pemula · mulai dari sini</p>
+<p><b>Ceritanya singkat.</b> Otak menghasilkan listrik yang sangat kecil dan bisa direkam dari kulit kepala; rekamannya disebut <b>EEG</b>. Listrik itu bergelombang. Gelombang yang naik-turun 4–8 kali per detik disebut <b>theta</b>, yang 8–13 kali per detik disebut <b>alpha</b>. Sejumlah penelitian menduga pola alpha dan theta pasien depresi berbeda dari orang sehat. Kita menguji dugaan itu pada 56 rekaman terbuka dengan dua pertanyaan: (1) apakah rata-rata kedua kelompok berbeda, dan (2) apakah komputer bisa menebak seseorang sehat atau depresi dari satu rekaman. Jawaban singkatnya: tidak ada perbedaan yang meyakinkan, dan tebakan komputer setara menebak acak.</p>
+<p><b>Pengibaratan.</b> Bayangkan menganalisis rekaman suara dua kelompok orkestra. (1) Kumpulkan rekamannya. (2) Buang bagian yang rusak: batuk, ketukan mikrofon, dengung listrik. (3) Pisahkan suara menurut nada. (4) Ukur seberapa keras nada-nada tertentu. (5) Bandingkan kedua kelompok. (6) Latih komputer menebak sebuah rekaman berasal dari kelompok mana. (7) Simpulkan. Tujuh poin di halaman ini mengikuti urutan yang sama.</p>
+<p><b>Istilah penting</b></p><dl class="gl"><dt>EEG</dt><dd>electroencephalography: rekaman tegangan listrik otak dari elektroda di kulit kepala</dd><dt>Kanal / elektroda</dt><dd>satu titik rekam di kepala; dataset ini punya 19 kanal</dd><dt>Hz (hertz)</dt><dd>jumlah getaran per detik; 10 Hz = 10 kali naik-turun per detik</dd><dt>µV (mikrovolt)</dt><dd>sepersejuta volt; amplitudo EEG sekitar 10–100 µV</dd><dt>Spektrum / daya</dt><dd>grafik seberapa kuat setiap frekuensi di dalam sinyal</dd><dt>Pita</dt><dd>rentang frekuensi bernama, misal theta 4–8 Hz, alpha 8–13 Hz</dd><dt>Fitur</dt><dd>satu angka ringkasan dari rekaman, misal “persentase daya alpha”</dd><dt>MDD</dt><dd><i>major depressive disorder</i>, gangguan depresi mayor</dd><dt>p dan q</dt><dd>ukuran seberapa mungkin perbedaan muncul karena kebetulan; q adalah p yang sudah dikoreksi karena banyak uji. Bermakna bila &lt; 0,05</dd><dt>d (Cohen)</dt><dd>besar perbedaan dalam satuan simpangan baku: 0,2 kecil, 0,5 sedang, 0,8 besar</dd><dt>Akurasi, AUC</dt><dd>seberapa sering tebakan model benar; AUC 0,5 = setara lempar koin, 1 = sempurna</dd></dl>
+<p><b>Cara membaca rumus.</b> Rumus tidak perlu dihafal; cukup pahami <i>apa yang dihitung</i>. Di bawah setiap rumus ada daftar arti setiap lambang. Beberapa tanda yang sering muncul: <b>Σ</b> = jumlahkan semua; <b>x̄</b> (garis di atas) = rata-rata; huruf kecil di bawah seperti x<sub>c</sub> = “untuk kanal c”; <b>|x|</b> = nilai mutlak (tanpa tanda minus); <b>ln</b> dan <b>log<sub>10</sub></b> = logaritma; <b>[a, b)</b> = dari a sampai sebelum b. Setiap rumus diberi tanda: <b>inti</b> = perlu dipahami, disertai contoh hitung mini dengan angka kecil yang bisa dihitung pakai kalkulator; <b>lanjutan</b> = cukup tahu gunanya. Dari 53 rumus, 22 tergolong inti. Setiap blok “Hasil pada data” menunjukkan rumus yang sama diisi dengan angka sungguhan.</p>
+</div><!--/pemula-->
 
 <h3 id="p0-1">R.1 Latar belakang</h3>
+<p class="gist" data-easy><b>Singkatnya:</b> Depresi didiagnosis lewat wawancara; para peneliti mencari penanda yang lebih objektif dari EEG, dan alpha serta theta sering disebut sebagai kandidatnya.</p>
 <p>Gangguan depresi mayor (<i>major depressive disorder</i>, MDD) ditegakkan secara klinis melalui wawancara terstruktur dan kriteria baku (DSM atau ICD). Sampai sekarang belum ada penanda biologis yang diterima untuk diagnosis. Elektroensefalografi (EEG) istirahat banyak diteliti sebagai calon penanda karena murah, non-invasif, dan beresolusi waktu milidetik. Empat hipotesis yang paling sering diuji pada pita alpha dan theta adalah:</p>
 <ol>
 <li><b>Hipoaktivasi kortikal</b>: daya alpha lebih tinggi pada MDD, karena alpha dianggap berbanding terbalik dengan aktivitas korteks di bawah elektroda.</li>
@@ -20,6 +32,7 @@
 <p>Bukti empirisnya tidak konsisten. Meta-analisis van der Vinne dkk. (2017) atas 1.883 pasien dan 2.161 kontrol menemukan FAA praktis tidak berbeda (d = −0,007). Tinjauan Newson &amp; Thiagarajan (2019) menyimpulkan bahwa perubahan daya pita EEG pada depresi kecil, heterogen, dan tidak spesifik. Di sisi lain, banyak studi pembelajaran mesin melaporkan akurasi di atas 90% pada dataset yang sama dengan yang dipakai di sini, umumnya dengan validasi pada tingkat potongan (epoch) sehingga potongan dari subjek yang sama berada di data latih dan data uji sekaligus. Penelitian ini menguji ulang hipotesis tersebut dengan pra-pemrosesan yang terdokumentasi, statistik tingkat subjek, dan validasi tanpa kebocoran.</p>
 
 <h3 id="p0-2">R.2 Pertanyaan penelitian dan hipotesis</h3>
+<p class="gist" data-easy><b>Singkatnya:</b> Dua pertanyaan: apakah rata-rata kedua kelompok berbeda (RQ1), dan apakah kelompok satu orang bisa ditebak dari rekamannya (RQ2).</p>
 <div class="scroll"><table><thead><tr><th style="width:18%">Tingkat</th><th>Pertanyaan</th><th>Hipotesis statistik</th><th style="width:16%">Dijawab di</th></tr></thead><tbody>
 <tr><td><b>Kelompok</b></td><td>Apakah rata-rata fitur theta dan alpha berbeda antara kelompok MDD dan kontrol sehat?</td><td>Untuk setiap fitur j: H<sub>0</sub>: μ<sub>D,j</sub> = μ<sub>H,j</sub>; H<sub>1</sub>: μ<sub>D,j</sub> ≠ μ<sub>H,j</sub> (dua sisi). Tingkat signifikansi 0,05 setelah koreksi <i>false discovery rate</i> (FDR) Benjamini–Hochberg atas 8 fitur.</td><td><a href="#p5">Poin 5</a></td></tr>
 <tr><td><b>Individu</b></td><td>Apakah kombinasi fitur dapat mengklasifikasikan seorang subjek baru sebagai MDD atau sehat lebih baik daripada peluang?</td><td>H<sub>0</sub>: label kelompok dapat dipertukarkan terhadap fitur (kinerja klasifikasi = tingkat peluang). Diuji dengan uji permutasi pada akurasi seimbang hasil validasi <i>leave-one-out</i> bersarang.</td><td><a href="#p6">Poin 6</a></td></tr>
@@ -27,6 +40,7 @@
 <p class="small mute">Kedua pertanyaan berbeda. Rata-rata dua kelompok dapat berbeda bermakna walaupun sebaran individunya hampir seluruhnya tumpang-tindih; sebaliknya klasifikasi individu menuntut pemisahan yang jauh lebih besar.</p>
 
 <h3 id="p0-3">R.3 Desain penelitian</h3>
+<p class="gist" data-easy><b>Singkatnya:</b> Kita membandingkan dua kelompok yang sudah ada dari satu kali rekaman; tidak ada perlakuan yang diberikan, jadi hasilnya hubungan, bukan sebab-akibat.</p>
 <div class="scroll"><table class="small"><tbody>
 <tr><th style="width:26%">Jenis</th><td>Analisis sekunder data terbuka; observasional, potong lintang, kasus–kontrol, dua kelompok independen</td></tr>
 <tr><th>Unit analisis</th><td>Subjek (satu rekaman EEG mata tertutup per subjek). Ukuran sampel = jumlah subjek, bukan jumlah potongan atau sampel tegangan.</td></tr>
@@ -37,54 +51,70 @@
 </tbody></table></div>
 
 <h3 id="p0-4">R.4 Data</h3>
+<p class="gist" data-easy><b>Singkatnya:</b> Data: 56 rekaman EEG mata tertutup sekitar 5 menit dari dataset publik.</p>
 <p>Dataset <b>“MDD Patients and Healthy Controls EEG Data (New)”</b> (Mumtaz, 2016; figshare, doi:10.6084/m9.figshare.4244171.v2; CC BY 4.0), dikumpulkan di Hospital Universiti Sains Malaysia (HUSM). Rekaman 19 kanal sistem 10–20, referensi telinga terhubung (<i>linked ears</i>), frekuensi sampling 256 Hz, kondisi istirahat mata tertutup (EC) ±5 menit. Dari 64 subjek pada penelitian asli (34 MDD, 30 sehat), 58 file EC tersedia di figshare dan dua pasang di antaranya identik byte demi byte. Setelah duplikat disisihkan, dianalisis <b class="H">27 subjek sehat</b> dan <b class="D">29 subjek MDD</b>. Rincian di <a href="#p1">Poin 1</a>.</p>
 
-<h3 id="p0-5">R.5 Alur kerja teknis</h3>
-<p>Keluaran setiap tahap adalah masukan tahap berikutnya. Notasi dimensi: S = jumlah subjek, C = jumlah kanal, N = jumlah sampel per kanal, K = jumlah potongan, F = jumlah titik frekuensi. Tanda ✓ pada nomor muncul ketika tahap itu sudah selesai dihitung pada data yang dimuat.</p>
+<h3 id="p0-5">R.5 Alur kerja penelitian</h3>
+<p class="gist" data-easy><b>Singkatnya:</b> Tahap 0 adalah perencanaan; tahap 1–7 sama dengan Poin 1–7 di menu. Setiap tahap menjelaskan apa yang dikerjakan dalam penelitian dan di bagian mana aplikasi memperagakannya.</p>
+<p>Alur penelitian dipetakan langsung ke susunan halaman ini: <b>tahap 0 = Ringkasan</b> dan <b>tahap 1–7 = Poin 1–7</b>. Setiap tahap memuat dua hal: apa yang dikerjakan dalam penelitian sungguhan, dan di bagian mana halaman ini memperagakannya pada data asli (kotak <b>Di aplikasi</b>). Tanda ✓ pada nomor muncul setelah tahap itu dihitung pada data yang dimuat.</p>
 <div class="flow" id="flow">
-<div class="fst io"><span class="fn">IN</span><div class="fb"><b>Masukan</b><ul><li>58 file <code>… EC.edf</code> (16-bit, little-endian), 21 atau 23 sinyal per file, 180–376 detik</li></ul><span class="dim">58 file × 19 kanal EEG × N sampel, N = 46.080–96.256</span></div></div>
-<div class="fst" data-st="p1"><a class="fn" href="#p1">1</a><div class="fb"><b><a href="#p1">Dataset: pembacaan, pelabelan, kontrol kualitas</a></b><ul>
- <li>Parsing header EDF; konversi digital → µV: x = (d − d<sub>min</sub>)(p<sub>max</sub> − p<sub>min</sub>)/(d<sub>max</sub> − d<sub>min</sub>) + p<sub>min</sub></li>
- <li>Seleksi 19 kanal bernama baku 10–20; buang <code>A2-A1</code>, kanal cadangan, dan anotasi</li>
- <li>Label dari nama file (<code>H</code> = sehat, <code>MDD</code> = depresi), kondisi dari <code>EC</code></li>
- <li>Deteksi duplikat dengan sidik jari FNV-1a atas isi sinyal → sisihkan 2 file</li></ul>
- <span class="dim">S = 56 (27 H + 29 D) · x<sub>s,c</sub>[n] dalam µV, C = 19</span></div></div>
-<div class="fst" data-st="p2"><a class="fn" href="#p2">2</a><div class="fb"><b><a href="#p2">Pembersihan sinyal</a></b><ul>
- <li>(Opsional) re-referensi rata-rata kanal (CAR)</li>
- <li>Segmentasi L = 512 sampel (2 detik), geseran 256 sampel (tumpang-tindih 50%)</li>
- <li>Detrending linear per potongan; tolak potongan bila max |x̃| &gt; 100 µV pada kanal mana pun</li>
- <li>Deteksi derau pita sempit pada spektrum resolusi 0,125 Hz: rasio puncak/median sekitar ≥ 8 dan lebar setengah daya ≤ 0,4 Hz</li></ul>
- <span class="dim">per subjek: K = 179–375 potongan → K<sub>pakai</sub>; daftar frekuensi derau f<sub>0</sub></span></div></div>
-<div class="fst" data-st="p3"><a class="fn" href="#p3">3</a><div class="fb"><b><a href="#p3">Spektrum daya (Welch)</a></b><ul>
- <li>Tiap potongan lolos: kurangi rata-rata, kalikan jendela Hann periodik, FFT 512 titik</li>
- <li>Periodogram satu sisi, skala densitas (µV²/Hz), dirata-rata atas K<sub>pakai</sub> potongan</li>
- <li>Interpolasi spektrum log-linear pada f<sub>0</sub> ± 1 Hz untuk setiap derau pita sempit</li></ul>
- <span class="dim">P<sub>s,c</sub>(f<sub>k</sub>), Δf = 0,5 Hz, F = 257 (0–128 Hz) → tensor 56 × 19 × 257</span></div></div>
-<div class="fst" data-st="p4"><a class="fn" href="#p4">4</a><div class="fb"><b><a href="#p4">Ekstraksi fitur</a></b><ul>
- <li>Daya pita: Σ P(f<sub>k</sub>)Δf pada theta [4, 8), alpha [8, 13), total [1, 40) Hz</li>
- <li>Daya relatif (%), rata-rata 17 kanal (Fp1/Fp2 dikecualikan), rasio θ/α</li>
- <li>FAA = ln α<sub>F4</sub> − ln α<sub>F3</sub>; PAF (interpolasi parabola) dan CoG pada 7–13 Hz kanal posterior</li>
- <li>Daya relatif per area F, C, P, O</li></ul>
- <span class="dim">matriks 56 × 8 fitur utama (+ 8 fitur area) → 56 × 16 untuk model</span></div></div>
-<div class="fst" data-st="p5"><a class="fn" href="#p5">5</a><div class="fb"><b><a href="#p5">Perbandingan kelompok</a></b><ul>
- <li>Per fitur: uji-t Welch (ln untuk daya absolut dan rasio), df Welch–Satterthwaite, 95% CI, Cohen's d</li>
- <li>Uji pembanding Mann–Whitney U (koreksi ties dan kontinuitas), korelasi rank-biserial</li>
- <li>Koreksi FDR Benjamini–Hochberg per keluarga uji: 8 fitur; 4 area × 2 pita; 19 kanal × 2 pita</li></ul>
- <span class="dim">per fitur: (selisih, CI, t, df, p, q, d, U, p<sub>MW</sub>)</span></div></div>
-<div class="fst" data-st="p6"><a class="fn" href="#p6">6</a><div class="fb"><b><a href="#p6">Uji model klasifikasi</a></b><ul>
- <li>Standardisasi z-score (parameter dari data latih); regresi logistik dengan penalti L2, dioptimasi Newton–Raphson (IRLS)</li>
- <li>λ ∈ {0,3; 1; 3; 10; 30; 100} dipilih dengan validasi silang 5-lipat berstrata (log-loss)</li>
- <li>Evaluasi <i>leave-one-out</i> bersarang (56 lipatan luar; seluruh prosedur diulang tanpa subjek uji)</li>
- <li>Akurasi, sensitivitas, spesifisitas, akurasi seimbang, AUC; CI Wilson dan Hanley–McNeil; uji permutasi B = 100</li></ul>
- <span class="dim">p̂<sub>s</sub> = P(MDD | x<sub>s</sub>) untuk 56 subjek → metrik ± CI, p<sub>perm</sub></span></div></div>
-<div class="fst" data-st="p7"><a class="fn" href="#p7">7</a><div class="fb"><b><a href="#p7">Kesimpulan</a></b><ul>
- <li>Evaluasi lima kriteria: ada beda, besar efek, kekokohan, kemampuan klasifikasi individu, kemungkinan artefak</li>
- <li>Analisis sensitivitas atas 19 konfigurasi pra-pemrosesan dan batas pita</li>
- <li>Interpretasi terhadap literatur, keterbatasan, rekomendasi</li></ul>
- <span class="dim">jawaban RQ1 dan RQ2 beserta batas keberlakuannya</span></div></div>
+
+<div class="fst io"><a class="fn" href="#p0-1">0</a><div class="fb"><b><a href="#p0-1">Perencanaan penelitian</a></b> <span class="pill no">sebelum menyentuh data</span><ul>
+ <li>Studi literatur: hipotesis hipoaktivasi kortikal (alpha), asimetri alpha frontal (FAA), theta frontal, perlambatan alpha (PAF); hasil antarstudi tidak konsisten.</li>
+ <li>Merumuskan RQ1 (beda kelompok) dan RQ2 (klasifikasi individu) beserta hipotesis.</li>
+ <li>Desain kasus–kontrol potong lintang dengan data sekunder; menetapkan pita, fitur, ambang artefak, uji statistik, dan cara validasi <i>sebelum</i> melihat hasil; analisis daya (n ≈ 28 per kelompok → daya 46% untuk d = 0,5).</li></ul>
+ <div class="inapp"><b>Di aplikasi</b> R.1 latar belakang · R.2 pertanyaan dan hipotesis · R.3 desain · <a href="#p1-9">1.9</a> ukuran sampel · <a href="#p5-8">5.8</a> daya uji</div>
+ <span class="dim">luaran: proposal / protokol analisis</span></div></div>
+
+<div class="fst" data-st="p1"><a class="fn" href="#p1">1</a><div class="fb"><b><a href="#p1">Dataset: pengadaan dan kurasi data</a></b><ul>
+ <li>Memilih dataset Mumtaz (2016) dengan kriteria inklusi: istirahat mata tertutup, 19 kanal 10–20, 256 Hz, referensi telinga.</li>
+ <li>Membaca file EDF dan mengonversi angka mentah ke µV.</li>
+ <li>Memeriksa kelengkapan (6 rekaman tidak tersedia) dan duplikat (2 pasang identik), lalu memberi label kelompok.</li></ul>
+ <div class="inapp"><b>Di aplikasi</b> <a href="#p1-10">1.10</a>: muat 58 file → tabel rekaman, tombol sisihkan duplikat, hitungan header file (rumus 1.4–1.6)</div>
+ <span class="dim">luaran: tabel karakteristik sampel, 27 sehat + 29 MDD</span></div></div>
+
+<div class="fst" data-st="p2"><a class="fn" href="#p2">2</a><div class="fb"><b><a href="#p2">Pembersihan sinyal: pra-pemrosesan</a></b><ul>
+ <li>Segmentasi 2 detik, detrending, penolakan potongan &gt; 100 µV.</li>
+ <li>Deteksi dan interpolasi derau pita sempit (dengung alat).</li>
+ <li>Kendali mutu antarkelompok: laju penolakan dan jumlah rekaman berdengung per kelompok.</li></ul>
+ <div class="inapp"><b>Di aplikasi</b> <a href="#p2-10">2.10</a>: pilih referensi, ambang, dan penanganan derau → <i>Jalankan pembersihan</i>; lihat sinyal mentah dengan potongan yang ditolak, spektrum resolusi tinggi, dan tabel per rekaman</div>
+ <span class="dim">luaran: data bersih + laporan kendali mutu</span></div></div>
+
+<div class="fst" data-st="p3"><a class="fn" href="#p3">3</a><div class="fb"><b><a href="#p3">Spektrum: analisis spektral</a></b><ul>
+ <li>Estimasi PSD metode Welch (Hann 2 detik, Δf = 0,5 Hz), diperiksa dengan teorema Parseval.</li>
+ <li>Membandingkan bentuk spektrum kedua kelompok dan memeriksa frekuensi rendah (indeks LF) untuk tanda perbedaan alat.</li></ul>
+ <div class="inapp"><b>Di aplikasi</b> <a href="#p3-10">3.10</a>: spektrum rata-rata kelompok, Welch dari dekat (satu potongan vs rata-rata), spektrum satu subjek, indeks LF</div>
+ <span class="dim">luaran: gambar spektrum kelompok</span></div></div>
+
+<div class="fst" data-st="p4"><a class="fn" href="#p4">4</a><div class="fb"><b><a href="#p4">Fitur: ekstraksi fitur</a></b><ul>
+ <li>Menghitung daya absolut dan relatif theta/alpha, rasio θ/α, FAA, PAF, CoG, dan daya per area.</li>
+ <li>Transformasi ln untuk fitur yang sebarannya miring.</li></ul>
+ <div class="inapp"><b>Di aplikasi</b> <a href="#p4-10">4.10</a>: hitungan fitur satu rekaman langkah demi langkah, matriks fitur semua subjek, unduh CSV</div>
+ <span class="dim">luaran: matriks fitur 56 × 16 + statistik deskriptif</span></div></div>
+
+<div class="fst" data-st="p5"><a class="fn" href="#p5">5</a><div class="fb"><b><a href="#p5">Perbandingan: uji hipotesis (menjawab RQ1)</a></b><ul>
+ <li>Uji-t Welch, 95% CI, Cohen's d; dikonfirmasi Mann–Whitney U.</li>
+ <li>Koreksi FDR Benjamini–Hochberg karena banyak fitur diuji sekaligus.</li></ul>
+ <div class="inapp"><b>Di aplikasi</b> <a href="#p5-10">5.10</a>: tabel 8 fitur (t, p, q, d), sebaran tiap orang, tabel FDR, perbandingan per area dan peta kepala · <a href="#p5-9">5.9</a> simulasi p, d, n</div>
+ <span class="dim">luaran: tabel hasil uji + gambar sebaran</span></div></div>
+
+<div class="fst" data-st="p6"><a class="fn" href="#p6">6</a><div class="fb"><b><a href="#p6">Uji model: klasifikasi (menjawab RQ2)</a></b><ul>
+ <li>Regresi logistik L2; λ dipilih dengan validasi silang 5-lipat di dalam data latih.</li>
+ <li>Evaluasi leave-one-out bersarang; akurasi, sensitivitas, spesifisitas, AUC dengan CI; uji permutasi.</li></ul>
+ <div class="inapp"><b>Di aplikasi</b> <a href="#p6-12">6.12</a>: tabel pemilihan λ, putaran Newton–Raphson, bobot model, matriks konfusi, kurva ROC dengan ambang yang bisa digeser, tombol uji permutasi</div>
+ <span class="dim">luaran: tabel kinerja model, kurva ROC, p permutasi</span></div></div>
+
+<div class="fst" data-st="p7"><a class="fn" href="#p7">7</a><div class="fb"><b><a href="#p7">Kesimpulan dan pelaporan</a></b><ul>
+ <li>Uji kekokohan: analisis diulang dengan 19 konfigurasi; pemeriksaan perancu (pengaturan alat).</li>
+ <li>Menilai lima kriteria, membandingkan dengan literatur, menulis keterbatasan dan rekomendasi.</li>
+ <li>Menyusun laporan yang memuat semua hasil (termasuk yang tidak bermakna) dan semua parameter agar dapat diulang.</li></ul>
+ <div class="inapp"><b>Di aplikasi</b> <a href="#p7-1">7.1–7.8</a>: jawaban RQ, lima kriteria, tabel 19 konfigurasi, perancu, kesimpulan · tombol <i>Cetak / simpan PDF</i> di setiap poin untuk bahan laporan</div>
+ <span class="dim">luaran: jawaban RQ1 dan RQ2, laporan, presentasi</span></div></div>
 </div>
+<p class="note small"><b>Alur tidak selalu lurus.</b> Temuan di tahap 7 (dengung alat lebih sering pada rekaman sehat) bisa membuat kita kembali ke tahap 2. Di aplikasi, coba ubah pengaturan di Poin 2 dan lihat Poin 5–7 ikut berubah. Kaidahnya: aturan yang ditetapkan di tahap 0 tidak diganti setelah melihat hasil; setiap variasi dilaporkan sebagai analisis sensitivitas.</p>
 
 <h3 id="p0-6">R.6 Hasil utama</h3>
+<p class="gist" data-easy><b>Singkatnya:</b> Tidak ada perbedaan bermakna antarkelompok, dan model menebak setara acak.</p>
 <p class="small mute">Angka di bawah dihitung dengan mesin hitung halaman ini pada 27 + 29 rekaman dengan pengaturan bawaan (ambang 100 µV, derau pita sempit dihapus, daya total 1–40 Hz). Bila data dimuat, angka hidup di setiap poin akan sama.</p>
 <div class="scroll"><table class="small"><thead><tr><th>Fitur</th><th class="n H">Sehat</th><th class="n D">MDD</th><th class="n">Efek [95% CI]</th><th class="n">d</th><th class="n">p</th><th class="n">q (FDR)</th></tr></thead><tbody id="r6tab"></tbody></table></div>
 <ul>
@@ -95,6 +125,7 @@
 </ul>
 
 <h3 id="p0-7">R.7 Pembagian tugas</h3>
+<p class="gist" data-easy><b>Singkatnya:</b> Setiap anggota memegang satu poin; Poin 7 dikerjakan bersama.</p>
 <p>Poin 1–6 dibagi kepada enam anggota, satu poin per orang; Poin 7 dikerjakan bersama. Setiap anggota bertanggung jawab memahami teori, rumus, hitungan dengan data, dan menjawab pertanyaan penguji pada poinnya, serta menyerahkan keluarannya kepada anggota berikutnya. Nama yang diketik di sini tersimpan di browser ini dan tampil di kepala setiap poin.</p>
 <div class="scroll"><table class="small"><thead><tr><th>Poin</th><th>Anggota</th><th>Cakupan</th><th>Diserahkan ke poin berikutnya</th></tr></thead><tbody>
 <tr><td><b>1</b> <a href="#p1">Dataset</a></td><td><input class="nm" data-nm="1" type="text" placeholder="Anggota 1" aria-label="Nama anggota poin 1"></td><td>Dasar EEG, akuisisi dan digitalisasi, sumber dan protokol dataset, format EDF, pelabelan, kontrol kualitas, desain studi</td><td>Sinyal µV 19 kanal per subjek berlabel, tanpa duplikat (56 subjek)</td></tr>
@@ -107,6 +138,7 @@
 </tbody></table></div>
 
 <h3 id="p0-8">R.8 Cara memakai halaman ini</h3>
+<p class="gist" data-easy><b>Singkatnya:</b> Muat data di Poin 1, jalankan pembersihan di Poin 2; poin-poin lain akan terisi otomatis.</p>
 <ol>
 <li>Unduh file <code>… EC.edf</code> dari figshare lalu muat di <a href="#p1">Poin 1</a>; sisihkan duplikat.</li>
 <li>Jalankan pembersihan di <a href="#p2">Poin 2</a>. Spektrum, fitur, statistik, dan model (Poin 3–7) dihitung otomatis.</li>

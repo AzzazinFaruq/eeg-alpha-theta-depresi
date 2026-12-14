@@ -228,6 +228,33 @@ textarea{width:100%;min-height:140px;font:13px/1.4 ui-monospace,monospace;border
 .phdr b{color:var(--ink)}
 .fst.done .fn{background:var(--h);border-color:var(--h);color:#fff}
 .fst.done .fb{border-color:color-mix(in srgb,var(--h) 45%,var(--line))}
+/* lapisan ramah pemula */
+.easy{border:1px solid color-mix(in srgb,var(--h) 40%,var(--line));border-radius:12px;padding:14px 20px;background:color-mix(in srgb,var(--h) 6%,var(--paper));margin:20px 0 26px;max-width:92ch}
+.easy .ek{font:600 11px/1.2 var(--mono,monospace);letter-spacing:.08em;text-transform:uppercase;color:var(--h);margin:0 0 8px}
+.easy p{margin:8px 0}.easy ol{margin:4px 0 8px;padding-left:22px}.easy li{margin:3px 0}
+.gl{display:grid;grid-template-columns:minmax(120px,max-content) 1fr;gap:4px 16px;margin:6px 0 4px;font-size:.94em}
+.gl dt{font-weight:600}.gl dd{margin:0;color:var(--mute,inherit)}
+.gist{margin:-2px 0 12px;padding:6px 12px;border-radius:8px;background:color-mix(in srgb,var(--h) 8%,transparent);max-width:86ch;font-size:.95em}
+.gist b{color:var(--h)}
+body.nob [data-easy]{display:none!important}
+@media (max-width:640px){.gl{grid-template-columns:1fr}.gl dd{margin-bottom:6px}}
+@media print{.easy,.gist{break-inside:avoid}}
+.eq>.lv{flex:none;margin-left:auto;font:600 10.5px/1.3 "IBM Plex Sans",sans-serif;letter-spacing:.04em;text-transform:uppercase;padding:2px 8px;border-radius:999px;border:1px solid var(--line);color:var(--mute);white-space:nowrap}
+.eq>.lv.inti{border-color:var(--h);color:var(--h);background:color-mix(in srgb,var(--h) 10%,transparent)}
+.eq[data-lv="inti"]{border-left-color:var(--h)}
+
+.mini{margin:6px 0 16px;padding:8px 14px;border:1px dashed color-mix(in srgb,var(--h) 55%,var(--line));border-radius:8px;max-width:86ch;font-size:.95em;background:color-mix(in srgb,var(--h) 4%,transparent)}
+.mini>b:first-child{display:block;color:var(--h);font-size:.86em;letter-spacing:.03em;margin-bottom:2px}
+@media print{.mini{break-inside:avoid}.eq>.lv{font-size:7.5pt}}
+@media (max-width:640px){.eq{flex-wrap:wrap}.eq>.lv{order:3}}
+.fph{font:600 12px/1.3 "IBM Plex Sans",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--h);margin:14px 0 10px;padding-left:58px}
+.fph:first-child{margin-top:0}
+.fst .fb>.pill{margin-left:6px;font-size:11.5px;vertical-align:2px;text-decoration:none}
+.fst .fn{font-size:16px}
+@media print{.fph{break-after:avoid}}
+.fst .fb>.pill{margin-left:6px;font-size:11.5px;vertical-align:2px}
+.inapp{margin:8px 0 6px;padding:6px 10px;border-radius:8px;background:color-mix(in srgb,var(--acc) 8%,transparent);font-size:13.5px;line-height:1.55}
+.inapp>b{display:inline-block;margin-right:6px;font:600 10.5px/1 "IBM Plex Sans",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--acc)}
 
 </style>
 </head>
@@ -244,9 +271,21 @@ textarea{width:100%;min-height:140px;font:13px/1.4 ui-monospace,monospace;border
 <button class="btn ghost prbtn noprint" type="button" data-print>Cetak / simpan PDF ringkasan ini</button>
 
 <nav class="toc" aria-label="Isi ringkasan"><b>Isi</b>
-<a href="#p0-1">R.1 Latar belakang</a><a href="#p0-2">R.2 Pertanyaan penelitian dan hipotesis</a><a href="#p0-3">R.3 Desain penelitian</a><a href="#p0-4">R.4 Data</a><a href="#p0-5">R.5 Alur kerja teknis</a><a href="#p0-6">R.6 Hasil utama</a><a href="#p0-7">R.7 Pembagian tugas</a><a href="#p0-8">R.8 Cara memakai halaman ini</a></nav>
+<a href="#p0-1">R.1 Latar belakang</a><a href="#p0-2">R.2 Pertanyaan penelitian dan hipotesis</a><a href="#p0-3">R.3 Desain penelitian</a><a href="#p0-4">R.4 Data</a><a href="#p0-5">R.5 Alur kerja penelitian</a><a href="#p0-6">R.6 Hasil utama</a><a href="#p0-7">R.7 Pembagian tugas</a><a href="#p0-8">R.8 Cara memakai halaman ini</a></nav>
+
+
+
+
+
+<!--pemula--><div class="easy" data-easy><p class="ek">Untuk pemula · mulai dari sini</p>
+<p><b>Ceritanya singkat.</b> Otak menghasilkan listrik yang sangat kecil dan bisa direkam dari kulit kepala; rekamannya disebut <b>EEG</b>. Listrik itu bergelombang. Gelombang yang naik-turun 4–8 kali per detik disebut <b>theta</b>, yang 8–13 kali per detik disebut <b>alpha</b>. Sejumlah penelitian menduga pola alpha dan theta pasien depresi berbeda dari orang sehat. Kita menguji dugaan itu pada 56 rekaman terbuka dengan dua pertanyaan: (1) apakah rata-rata kedua kelompok berbeda, dan (2) apakah komputer bisa menebak seseorang sehat atau depresi dari satu rekaman. Jawaban singkatnya: tidak ada perbedaan yang meyakinkan, dan tebakan komputer setara menebak acak.</p>
+<p><b>Pengibaratan.</b> Bayangkan menganalisis rekaman suara dua kelompok orkestra. (1) Kumpulkan rekamannya. (2) Buang bagian yang rusak: batuk, ketukan mikrofon, dengung listrik. (3) Pisahkan suara menurut nada. (4) Ukur seberapa keras nada-nada tertentu. (5) Bandingkan kedua kelompok. (6) Latih komputer menebak sebuah rekaman berasal dari kelompok mana. (7) Simpulkan. Tujuh poin di halaman ini mengikuti urutan yang sama.</p>
+<p><b>Istilah penting</b></p><dl class="gl"><dt>EEG</dt><dd>electroencephalography: rekaman tegangan listrik otak dari elektroda di kulit kepala</dd><dt>Kanal / elektroda</dt><dd>satu titik rekam di kepala; dataset ini punya 19 kanal</dd><dt>Hz (hertz)</dt><dd>jumlah getaran per detik; 10 Hz = 10 kali naik-turun per detik</dd><dt>µV (mikrovolt)</dt><dd>sepersejuta volt; amplitudo EEG sekitar 10–100 µV</dd><dt>Spektrum / daya</dt><dd>grafik seberapa kuat setiap frekuensi di dalam sinyal</dd><dt>Pita</dt><dd>rentang frekuensi bernama, misal theta 4–8 Hz, alpha 8–13 Hz</dd><dt>Fitur</dt><dd>satu angka ringkasan dari rekaman, misal “persentase daya alpha”</dd><dt>MDD</dt><dd><i>major depressive disorder</i>, gangguan depresi mayor</dd><dt>p dan q</dt><dd>ukuran seberapa mungkin perbedaan muncul karena kebetulan; q adalah p yang sudah dikoreksi karena banyak uji. Bermakna bila &lt; 0,05</dd><dt>d (Cohen)</dt><dd>besar perbedaan dalam satuan simpangan baku: 0,2 kecil, 0,5 sedang, 0,8 besar</dd><dt>Akurasi, AUC</dt><dd>seberapa sering tebakan model benar; AUC 0,5 = setara lempar koin, 1 = sempurna</dd></dl>
+<p><b>Cara membaca rumus.</b> Rumus tidak perlu dihafal; cukup pahami <i>apa yang dihitung</i>. Di bawah setiap rumus ada daftar arti setiap lambang. Beberapa tanda yang sering muncul: <b>Σ</b> = jumlahkan semua; <b>x̄</b> (garis di atas) = rata-rata; huruf kecil di bawah seperti x<sub>c</sub> = “untuk kanal c”; <b>|x|</b> = nilai mutlak (tanpa tanda minus); <b>ln</b> dan <b>log<sub>10</sub></b> = logaritma; <b>[a, b)</b> = dari a sampai sebelum b. Setiap rumus diberi tanda: <b>inti</b> = perlu dipahami, disertai contoh hitung mini dengan angka kecil yang bisa dihitung pakai kalkulator; <b>lanjutan</b> = cukup tahu gunanya. Dari 53 rumus, 22 tergolong inti. Setiap blok “Hasil pada data” menunjukkan rumus yang sama diisi dengan angka sungguhan.</p>
+</div><!--/pemula-->
 
 <h3 id="p0-1">R.1 Latar belakang</h3>
+<p class="gist" data-easy><b>Singkatnya:</b> Depresi didiagnosis lewat wawancara; para peneliti mencari penanda yang lebih objektif dari EEG, dan alpha serta theta sering disebut sebagai kandidatnya.</p>
 <p>Gangguan depresi mayor (<i>major depressive disorder</i>, MDD) ditegakkan secara klinis melalui wawancara terstruktur dan kriteria baku (DSM atau ICD). Sampai sekarang belum ada penanda biologis yang diterima untuk diagnosis. Elektroensefalografi (EEG) istirahat banyak diteliti sebagai calon penanda karena murah, non-invasif, dan beresolusi waktu milidetik. Empat hipotesis yang paling sering diuji pada pita alpha dan theta adalah:</p>
 <ol>
 <li><b>Hipoaktivasi kortikal</b>: daya alpha lebih tinggi pada MDD, karena alpha dianggap berbanding terbalik dengan aktivitas korteks di bawah elektroda.</li>
@@ -257,6 +296,7 @@ textarea{width:100%;min-height:140px;font:13px/1.4 ui-monospace,monospace;border
 <p>Bukti empirisnya tidak konsisten. Meta-analisis van der Vinne dkk. (2017) atas 1.883 pasien dan 2.161 kontrol menemukan FAA praktis tidak berbeda (d = −0,007). Tinjauan Newson &amp; Thiagarajan (2019) menyimpulkan bahwa perubahan daya pita EEG pada depresi kecil, heterogen, dan tidak spesifik. Di sisi lain, banyak studi pembelajaran mesin melaporkan akurasi di atas 90% pada dataset yang sama dengan yang dipakai di sini, umumnya dengan validasi pada tingkat potongan (epoch) sehingga potongan dari subjek yang sama berada di data latih dan data uji sekaligus. Penelitian ini menguji ulang hipotesis tersebut dengan pra-pemrosesan yang terdokumentasi, statistik tingkat subjek, dan validasi tanpa kebocoran.</p>
 
 <h3 id="p0-2">R.2 Pertanyaan penelitian dan hipotesis</h3>
+<p class="gist" data-easy><b>Singkatnya:</b> Dua pertanyaan: apakah rata-rata kedua kelompok berbeda (RQ1), dan apakah kelompok satu orang bisa ditebak dari rekamannya (RQ2).</p>
 <div class="scroll"><table><thead><tr><th style="width:18%">Tingkat</th><th>Pertanyaan</th><th>Hipotesis statistik</th><th style="width:16%">Dijawab di</th></tr></thead><tbody>
 <tr><td><b>Kelompok</b></td><td>Apakah rata-rata fitur theta dan alpha berbeda antara kelompok MDD dan kontrol sehat?</td><td>Untuk setiap fitur j: H<sub>0</sub>: μ<sub>D,j</sub> = μ<sub>H,j</sub>; H<sub>1</sub>: μ<sub>D,j</sub> ≠ μ<sub>H,j</sub> (dua sisi). Tingkat signifikansi 0,05 setelah koreksi <i>false discovery rate</i> (FDR) Benjamini–Hochberg atas 8 fitur.</td><td><a href="#p5">Poin 5</a></td></tr>
 <tr><td><b>Individu</b></td><td>Apakah kombinasi fitur dapat mengklasifikasikan seorang subjek baru sebagai MDD atau sehat lebih baik daripada peluang?</td><td>H<sub>0</sub>: label kelompok dapat dipertukarkan terhadap fitur (kinerja klasifikasi = tingkat peluang). Diuji dengan uji permutasi pada akurasi seimbang hasil validasi <i>leave-one-out</i> bersarang.</td><td><a href="#p6">Poin 6</a></td></tr>
@@ -264,6 +304,7 @@ textarea{width:100%;min-height:140px;font:13px/1.4 ui-monospace,monospace;border
 <p class="small mute">Kedua pertanyaan berbeda. Rata-rata dua kelompok dapat berbeda bermakna walaupun sebaran individunya hampir seluruhnya tumpang-tindih; sebaliknya klasifikasi individu menuntut pemisahan yang jauh lebih besar.</p>
 
 <h3 id="p0-3">R.3 Desain penelitian</h3>
+<p class="gist" data-easy><b>Singkatnya:</b> Kita membandingkan dua kelompok yang sudah ada dari satu kali rekaman; tidak ada perlakuan yang diberikan, jadi hasilnya hubungan, bukan sebab-akibat.</p>
 <div class="scroll"><table class="small"><tbody>
 <tr><th style="width:26%">Jenis</th><td>Analisis sekunder data terbuka; observasional, potong lintang, kasus–kontrol, dua kelompok independen</td></tr>
 <tr><th>Unit analisis</th><td>Subjek (satu rekaman EEG mata tertutup per subjek). Ukuran sampel = jumlah subjek, bukan jumlah potongan atau sampel tegangan.</td></tr>
@@ -274,54 +315,70 @@ textarea{width:100%;min-height:140px;font:13px/1.4 ui-monospace,monospace;border
 </tbody></table></div>
 
 <h3 id="p0-4">R.4 Data</h3>
+<p class="gist" data-easy><b>Singkatnya:</b> Data: 56 rekaman EEG mata tertutup sekitar 5 menit dari dataset publik.</p>
 <p>Dataset <b>“MDD Patients and Healthy Controls EEG Data (New)”</b> (Mumtaz, 2016; figshare, doi:10.6084/m9.figshare.4244171.v2; CC BY 4.0), dikumpulkan di Hospital Universiti Sains Malaysia (HUSM). Rekaman 19 kanal sistem 10–20, referensi telinga terhubung (<i>linked ears</i>), frekuensi sampling 256 Hz, kondisi istirahat mata tertutup (EC) ±5 menit. Dari 64 subjek pada penelitian asli (34 MDD, 30 sehat), 58 file EC tersedia di figshare dan dua pasang di antaranya identik byte demi byte. Setelah duplikat disisihkan, dianalisis <b class="H">27 subjek sehat</b> dan <b class="D">29 subjek MDD</b>. Rincian di <a href="#p1">Poin 1</a>.</p>
 
-<h3 id="p0-5">R.5 Alur kerja teknis</h3>
-<p>Keluaran setiap tahap adalah masukan tahap berikutnya. Notasi dimensi: S = jumlah subjek, C = jumlah kanal, N = jumlah sampel per kanal, K = jumlah potongan, F = jumlah titik frekuensi. Tanda ✓ pada nomor muncul ketika tahap itu sudah selesai dihitung pada data yang dimuat.</p>
+<h3 id="p0-5">R.5 Alur kerja penelitian</h3>
+<p class="gist" data-easy><b>Singkatnya:</b> Tahap 0 adalah perencanaan; tahap 1–7 sama dengan Poin 1–7 di menu. Setiap tahap menjelaskan apa yang dikerjakan dalam penelitian dan di bagian mana aplikasi memperagakannya.</p>
+<p>Alur penelitian dipetakan langsung ke susunan halaman ini: <b>tahap 0 = Ringkasan</b> dan <b>tahap 1–7 = Poin 1–7</b>. Setiap tahap memuat dua hal: apa yang dikerjakan dalam penelitian sungguhan, dan di bagian mana halaman ini memperagakannya pada data asli (kotak <b>Di aplikasi</b>). Tanda ✓ pada nomor muncul setelah tahap itu dihitung pada data yang dimuat.</p>
 <div class="flow" id="flow">
-<div class="fst io"><span class="fn">IN</span><div class="fb"><b>Masukan</b><ul><li>58 file <code>… EC.edf</code> (16-bit, little-endian), 21 atau 23 sinyal per file, 180–376 detik</li></ul><span class="dim">58 file × 19 kanal EEG × N sampel, N = 46.080–96.256</span></div></div>
-<div class="fst" data-st="p1"><a class="fn" href="#p1">1</a><div class="fb"><b><a href="#p1">Dataset: pembacaan, pelabelan, kontrol kualitas</a></b><ul>
- <li>Parsing header EDF; konversi digital → µV: x = (d − d<sub>min</sub>)(p<sub>max</sub> − p<sub>min</sub>)/(d<sub>max</sub> − d<sub>min</sub>) + p<sub>min</sub></li>
- <li>Seleksi 19 kanal bernama baku 10–20; buang <code>A2-A1</code>, kanal cadangan, dan anotasi</li>
- <li>Label dari nama file (<code>H</code> = sehat, <code>MDD</code> = depresi), kondisi dari <code>EC</code></li>
- <li>Deteksi duplikat dengan sidik jari FNV-1a atas isi sinyal → sisihkan 2 file</li></ul>
- <span class="dim">S = 56 (27 H + 29 D) · x<sub>s,c</sub>[n] dalam µV, C = 19</span></div></div>
-<div class="fst" data-st="p2"><a class="fn" href="#p2">2</a><div class="fb"><b><a href="#p2">Pembersihan sinyal</a></b><ul>
- <li>(Opsional) re-referensi rata-rata kanal (CAR)</li>
- <li>Segmentasi L = 512 sampel (2 detik), geseran 256 sampel (tumpang-tindih 50%)</li>
- <li>Detrending linear per potongan; tolak potongan bila max |x̃| &gt; 100 µV pada kanal mana pun</li>
- <li>Deteksi derau pita sempit pada spektrum resolusi 0,125 Hz: rasio puncak/median sekitar ≥ 8 dan lebar setengah daya ≤ 0,4 Hz</li></ul>
- <span class="dim">per subjek: K = 179–375 potongan → K<sub>pakai</sub>; daftar frekuensi derau f<sub>0</sub></span></div></div>
-<div class="fst" data-st="p3"><a class="fn" href="#p3">3</a><div class="fb"><b><a href="#p3">Spektrum daya (Welch)</a></b><ul>
- <li>Tiap potongan lolos: kurangi rata-rata, kalikan jendela Hann periodik, FFT 512 titik</li>
- <li>Periodogram satu sisi, skala densitas (µV²/Hz), dirata-rata atas K<sub>pakai</sub> potongan</li>
- <li>Interpolasi spektrum log-linear pada f<sub>0</sub> ± 1 Hz untuk setiap derau pita sempit</li></ul>
- <span class="dim">P<sub>s,c</sub>(f<sub>k</sub>), Δf = 0,5 Hz, F = 257 (0–128 Hz) → tensor 56 × 19 × 257</span></div></div>
-<div class="fst" data-st="p4"><a class="fn" href="#p4">4</a><div class="fb"><b><a href="#p4">Ekstraksi fitur</a></b><ul>
- <li>Daya pita: Σ P(f<sub>k</sub>)Δf pada theta [4, 8), alpha [8, 13), total [1, 40) Hz</li>
- <li>Daya relatif (%), rata-rata 17 kanal (Fp1/Fp2 dikecualikan), rasio θ/α</li>
- <li>FAA = ln α<sub>F4</sub> − ln α<sub>F3</sub>; PAF (interpolasi parabola) dan CoG pada 7–13 Hz kanal posterior</li>
- <li>Daya relatif per area F, C, P, O</li></ul>
- <span class="dim">matriks 56 × 8 fitur utama (+ 8 fitur area) → 56 × 16 untuk model</span></div></div>
-<div class="fst" data-st="p5"><a class="fn" href="#p5">5</a><div class="fb"><b><a href="#p5">Perbandingan kelompok</a></b><ul>
- <li>Per fitur: uji-t Welch (ln untuk daya absolut dan rasio), df Welch–Satterthwaite, 95% CI, Cohen's d</li>
- <li>Uji pembanding Mann–Whitney U (koreksi ties dan kontinuitas), korelasi rank-biserial</li>
- <li>Koreksi FDR Benjamini–Hochberg per keluarga uji: 8 fitur; 4 area × 2 pita; 19 kanal × 2 pita</li></ul>
- <span class="dim">per fitur: (selisih, CI, t, df, p, q, d, U, p<sub>MW</sub>)</span></div></div>
-<div class="fst" data-st="p6"><a class="fn" href="#p6">6</a><div class="fb"><b><a href="#p6">Uji model klasifikasi</a></b><ul>
- <li>Standardisasi z-score (parameter dari data latih); regresi logistik dengan penalti L2, dioptimasi Newton–Raphson (IRLS)</li>
- <li>λ ∈ {0,3; 1; 3; 10; 30; 100} dipilih dengan validasi silang 5-lipat berstrata (log-loss)</li>
- <li>Evaluasi <i>leave-one-out</i> bersarang (56 lipatan luar; seluruh prosedur diulang tanpa subjek uji)</li>
- <li>Akurasi, sensitivitas, spesifisitas, akurasi seimbang, AUC; CI Wilson dan Hanley–McNeil; uji permutasi B = 100</li></ul>
- <span class="dim">p̂<sub>s</sub> = P(MDD | x<sub>s</sub>) untuk 56 subjek → metrik ± CI, p<sub>perm</sub></span></div></div>
-<div class="fst" data-st="p7"><a class="fn" href="#p7">7</a><div class="fb"><b><a href="#p7">Kesimpulan</a></b><ul>
- <li>Evaluasi lima kriteria: ada beda, besar efek, kekokohan, kemampuan klasifikasi individu, kemungkinan artefak</li>
- <li>Analisis sensitivitas atas 19 konfigurasi pra-pemrosesan dan batas pita</li>
- <li>Interpretasi terhadap literatur, keterbatasan, rekomendasi</li></ul>
- <span class="dim">jawaban RQ1 dan RQ2 beserta batas keberlakuannya</span></div></div>
+
+<div class="fst io"><a class="fn" href="#p0-1">0</a><div class="fb"><b><a href="#p0-1">Perencanaan penelitian</a></b> <span class="pill no">sebelum menyentuh data</span><ul>
+ <li>Studi literatur: hipotesis hipoaktivasi kortikal (alpha), asimetri alpha frontal (FAA), theta frontal, perlambatan alpha (PAF); hasil antarstudi tidak konsisten.</li>
+ <li>Merumuskan RQ1 (beda kelompok) dan RQ2 (klasifikasi individu) beserta hipotesis.</li>
+ <li>Desain kasus–kontrol potong lintang dengan data sekunder; menetapkan pita, fitur, ambang artefak, uji statistik, dan cara validasi <i>sebelum</i> melihat hasil; analisis daya (n ≈ 28 per kelompok → daya 46% untuk d = 0,5).</li></ul>
+ <div class="inapp"><b>Di aplikasi</b> R.1 latar belakang · R.2 pertanyaan dan hipotesis · R.3 desain · <a href="#p1-9">1.9</a> ukuran sampel · <a href="#p5-8">5.8</a> daya uji</div>
+ <span class="dim">luaran: proposal / protokol analisis</span></div></div>
+
+<div class="fst" data-st="p1"><a class="fn" href="#p1">1</a><div class="fb"><b><a href="#p1">Dataset: pengadaan dan kurasi data</a></b><ul>
+ <li>Memilih dataset Mumtaz (2016) dengan kriteria inklusi: istirahat mata tertutup, 19 kanal 10–20, 256 Hz, referensi telinga.</li>
+ <li>Membaca file EDF dan mengonversi angka mentah ke µV.</li>
+ <li>Memeriksa kelengkapan (6 rekaman tidak tersedia) dan duplikat (2 pasang identik), lalu memberi label kelompok.</li></ul>
+ <div class="inapp"><b>Di aplikasi</b> <a href="#p1-10">1.10</a>: muat 58 file → tabel rekaman, tombol sisihkan duplikat, hitungan header file (rumus 1.4–1.6)</div>
+ <span class="dim">luaran: tabel karakteristik sampel, 27 sehat + 29 MDD</span></div></div>
+
+<div class="fst" data-st="p2"><a class="fn" href="#p2">2</a><div class="fb"><b><a href="#p2">Pembersihan sinyal: pra-pemrosesan</a></b><ul>
+ <li>Segmentasi 2 detik, detrending, penolakan potongan &gt; 100 µV.</li>
+ <li>Deteksi dan interpolasi derau pita sempit (dengung alat).</li>
+ <li>Kendali mutu antarkelompok: laju penolakan dan jumlah rekaman berdengung per kelompok.</li></ul>
+ <div class="inapp"><b>Di aplikasi</b> <a href="#p2-10">2.10</a>: pilih referensi, ambang, dan penanganan derau → <i>Jalankan pembersihan</i>; lihat sinyal mentah dengan potongan yang ditolak, spektrum resolusi tinggi, dan tabel per rekaman</div>
+ <span class="dim">luaran: data bersih + laporan kendali mutu</span></div></div>
+
+<div class="fst" data-st="p3"><a class="fn" href="#p3">3</a><div class="fb"><b><a href="#p3">Spektrum: analisis spektral</a></b><ul>
+ <li>Estimasi PSD metode Welch (Hann 2 detik, Δf = 0,5 Hz), diperiksa dengan teorema Parseval.</li>
+ <li>Membandingkan bentuk spektrum kedua kelompok dan memeriksa frekuensi rendah (indeks LF) untuk tanda perbedaan alat.</li></ul>
+ <div class="inapp"><b>Di aplikasi</b> <a href="#p3-10">3.10</a>: spektrum rata-rata kelompok, Welch dari dekat (satu potongan vs rata-rata), spektrum satu subjek, indeks LF</div>
+ <span class="dim">luaran: gambar spektrum kelompok</span></div></div>
+
+<div class="fst" data-st="p4"><a class="fn" href="#p4">4</a><div class="fb"><b><a href="#p4">Fitur: ekstraksi fitur</a></b><ul>
+ <li>Menghitung daya absolut dan relatif theta/alpha, rasio θ/α, FAA, PAF, CoG, dan daya per area.</li>
+ <li>Transformasi ln untuk fitur yang sebarannya miring.</li></ul>
+ <div class="inapp"><b>Di aplikasi</b> <a href="#p4-10">4.10</a>: hitungan fitur satu rekaman langkah demi langkah, matriks fitur semua subjek, unduh CSV</div>
+ <span class="dim">luaran: matriks fitur 56 × 16 + statistik deskriptif</span></div></div>
+
+<div class="fst" data-st="p5"><a class="fn" href="#p5">5</a><div class="fb"><b><a href="#p5">Perbandingan: uji hipotesis (menjawab RQ1)</a></b><ul>
+ <li>Uji-t Welch, 95% CI, Cohen's d; dikonfirmasi Mann–Whitney U.</li>
+ <li>Koreksi FDR Benjamini–Hochberg karena banyak fitur diuji sekaligus.</li></ul>
+ <div class="inapp"><b>Di aplikasi</b> <a href="#p5-10">5.10</a>: tabel 8 fitur (t, p, q, d), sebaran tiap orang, tabel FDR, perbandingan per area dan peta kepala · <a href="#p5-9">5.9</a> simulasi p, d, n</div>
+ <span class="dim">luaran: tabel hasil uji + gambar sebaran</span></div></div>
+
+<div class="fst" data-st="p6"><a class="fn" href="#p6">6</a><div class="fb"><b><a href="#p6">Uji model: klasifikasi (menjawab RQ2)</a></b><ul>
+ <li>Regresi logistik L2; λ dipilih dengan validasi silang 5-lipat di dalam data latih.</li>
+ <li>Evaluasi leave-one-out bersarang; akurasi, sensitivitas, spesifisitas, AUC dengan CI; uji permutasi.</li></ul>
+ <div class="inapp"><b>Di aplikasi</b> <a href="#p6-12">6.12</a>: tabel pemilihan λ, putaran Newton–Raphson, bobot model, matriks konfusi, kurva ROC dengan ambang yang bisa digeser, tombol uji permutasi</div>
+ <span class="dim">luaran: tabel kinerja model, kurva ROC, p permutasi</span></div></div>
+
+<div class="fst" data-st="p7"><a class="fn" href="#p7">7</a><div class="fb"><b><a href="#p7">Kesimpulan dan pelaporan</a></b><ul>
+ <li>Uji kekokohan: analisis diulang dengan 19 konfigurasi; pemeriksaan perancu (pengaturan alat).</li>
+ <li>Menilai lima kriteria, membandingkan dengan literatur, menulis keterbatasan dan rekomendasi.</li>
+ <li>Menyusun laporan yang memuat semua hasil (termasuk yang tidak bermakna) dan semua parameter agar dapat diulang.</li></ul>
+ <div class="inapp"><b>Di aplikasi</b> <a href="#p7-1">7.1–7.8</a>: jawaban RQ, lima kriteria, tabel 19 konfigurasi, perancu, kesimpulan · tombol <i>Cetak / simpan PDF</i> di setiap poin untuk bahan laporan</div>
+ <span class="dim">luaran: jawaban RQ1 dan RQ2, laporan, presentasi</span></div></div>
 </div>
+<p class="note small"><b>Alur tidak selalu lurus.</b> Temuan di tahap 7 (dengung alat lebih sering pada rekaman sehat) bisa membuat kita kembali ke tahap 2. Di aplikasi, coba ubah pengaturan di Poin 2 dan lihat Poin 5–7 ikut berubah. Kaidahnya: aturan yang ditetapkan di tahap 0 tidak diganti setelah melihat hasil; setiap variasi dilaporkan sebagai analisis sensitivitas.</p>
 
 <h3 id="p0-6">R.6 Hasil utama</h3>
+<p class="gist" data-easy><b>Singkatnya:</b> Tidak ada perbedaan bermakna antarkelompok, dan model menebak setara acak.</p>
 <p class="small mute">Angka di bawah dihitung dengan mesin hitung halaman ini pada 27 + 29 rekaman dengan pengaturan bawaan (ambang 100 µV, derau pita sempit dihapus, daya total 1–40 Hz). Bila data dimuat, angka hidup di setiap poin akan sama.</p>
 <div class="scroll"><table class="small"><thead><tr><th>Fitur</th><th class="n H">Sehat</th><th class="n D">MDD</th><th class="n">Efek [95% CI]</th><th class="n">d</th><th class="n">p</th><th class="n">q (FDR)</th></tr></thead><tbody id="r6tab"></tbody></table></div>
 <ul>
@@ -332,6 +389,7 @@ textarea{width:100%;min-height:140px;font:13px/1.4 ui-monospace,monospace;border
 </ul>
 
 <h3 id="p0-7">R.7 Pembagian tugas</h3>
+<p class="gist" data-easy><b>Singkatnya:</b> Setiap anggota memegang satu poin; Poin 7 dikerjakan bersama.</p>
 <p>Poin 1–6 dibagi kepada enam anggota, satu poin per orang; Poin 7 dikerjakan bersama. Setiap anggota bertanggung jawab memahami teori, rumus, hitungan dengan data, dan menjawab pertanyaan penguji pada poinnya, serta menyerahkan keluarannya kepada anggota berikutnya. Nama yang diketik di sini tersimpan di browser ini dan tampil di kepala setiap poin.</p>
 <div class="scroll"><table class="small"><thead><tr><th>Poin</th><th>Anggota</th><th>Cakupan</th><th>Diserahkan ke poin berikutnya</th></tr></thead><tbody>
 <tr><td><b>1</b> <a href="#p1">Dataset</a></td><td><input class="nm" data-nm="1" type="text" placeholder="Anggota 1" aria-label="Nama anggota poin 1"></td><td>Dasar EEG, akuisisi dan digitalisasi, sumber dan protokol dataset, format EDF, pelabelan, kontrol kualitas, desain studi</td><td>Sinyal µV 19 kanal per subjek berlabel, tanpa duplikat (56 subjek)</td></tr>
@@ -344,6 +402,7 @@ textarea{width:100%;min-height:140px;font:13px/1.4 ui-monospace,monospace;border
 </tbody></table></div>
 
 <h3 id="p0-8">R.8 Cara memakai halaman ini</h3>
+<p class="gist" data-easy><b>Singkatnya:</b> Muat data di Poin 1, jalankan pembersihan di Poin 2; poin-poin lain akan terisi otomatis.</p>
 <ol>
 <li>Unduh file <code>… EC.edf</code> dari figshare lalu muat di <a href="#p1">Poin 1</a>; sisihkan duplikat.</li>
 <li>Jalankan pembersihan di <a href="#p2">Poin 2</a>. Spektrum, fitur, statistik, dan model (Poin 3–7) dihitung otomatis.</li>
@@ -370,12 +429,24 @@ textarea{width:100%;min-height:140px;font:13px/1.4 ui-monospace,monospace;border
 <nav class="toc" aria-label="Isi poin 1"><b>Isi</b>
 <a href="#p1-1">1.1 Asal sinyal EEG</a><a href="#p1-2">1.2 Sistem 10–20 dan referensi</a><a href="#p1-3">1.3 Pita frekuensi</a><a href="#p1-4">1.4 Digitalisasi: sampling dan kuantisasi</a><a href="#p1-5">1.5 Sumber dan protokol dataset</a><a href="#p1-6">1.6 Struktur file EDF</a><a href="#p1-7">1.7 Pelabelan dan kondisi</a><a href="#p1-8">1.8 Kontrol kualitas data</a><a href="#p1-9">1.9 Desain statistik dan ukuran sampel</a><a href="#p1-10">1.10 Memuat data</a><a href="#p1-11">1.11 Pertanyaan penguji</a><a href="#p1-12">1.12 Butir kunci</a></nav>
 
+
+
+
+
+<!--pemula--><div class="easy" data-easy><p class="ek">Untuk pemula · mulai dari sini</p>
+<p><b>Pengibaratan.</b> Seperti menyiapkan bahan sebelum memasak: memastikan bahannya benar, labelnya benar, dan tidak ada yang terhitung dua kali.</p>
+<p><b>Yang dikerjakan, dalam bahasa sehari-hari:</b></p><ol><li>Ambil 58 file rekaman mata tertutup dari figshare.</li><li>Baca bagian “kepala” setiap file (jumlah kanal, jumlah sampel per detik, skala), lalu ubah angka mentah menjadi mikrovolt.</li><li>Ambil 19 kanal EEG dan abaikan kanal lain.</li><li>Beri label dari nama file: <code>H</code> = sehat, <code>MDD</code> = depresi.</li><li>Cari file yang isinya kembar persis, lalu sisakan satu. Hasilnya 27 sehat + 29 depresi.</li></ol>
+<p class="ilist"><b>Rumus inti di poin ini:</b> (1.1), (1.2), (1.5). Rumus ini punya contoh hitung mini. Rumus lain bertanda <i>lanjutan</i>: cukup pahami gunanya dari baris “Singkatnya”.</p><p><b>Istilah penting</b></p><dl class="gl"><dt>EDF</dt><dd>format file standar untuk rekaman medis: kepala berisi keterangan, badan berisi angka sinyal</dd><dt>Sampling 256 Hz</dt><dd>tegangan dicatat 256 kali per detik di setiap kanal</dd><dt>Referensi</dt><dd>titik acuan pengukuran tegangan; di sini kedua telinga</dd><dt>Mata tertutup (EC)</dt><dd>kondisi istirahat dengan mata terpejam; alpha paling jelas pada kondisi ini</dd><dt>Duplikat</dt><dd>dua file berbeda nama tetapi isinya identik; harus disisihkan agar satu orang tidak terhitung dua kali</dd></dl>
+</div><!--/pemula-->
+
 <h3 id="p1-1">1.1 Asal sinyal EEG</h3>
+<p class="gist" data-easy><b>Singkatnya:</b> Jutaan neuron yang bekerja serempak menghasilkan arus kecil. EEG menangkap “paduan suara” mereka, bukan neuron satu per satu.</p>
 <p>EEG kulit kepala merekam selisih potensial listrik antara dua titik di permukaan kepala. Sumber utamanya bukan potensial aksi, melainkan <b>potensial pascasinaps</b> (eksitatori dan inhibitori) pada dendrit apikal <b>neuron piramidal</b> korteks. Neuron-neuron ini tersusun sejajar dan tegak lurus terhadap permukaan korteks, sehingga arus pascasinaps yang terjadi serentak membentuk dipol arus yang searah dan saling menjumlah (medan terbuka). Potensial aksi berlangsung terlalu singkat (±1 ms) dan arahnya tidak serempak, sehingga sumbangannya terhadap EEG kulit kepala dapat diabaikan.</p>
 <p>Sinyal harus melewati cairan serebrospinal, tulang tengkorak, dan kulit yang bersifat sebagai konduktor volume. Akibatnya amplitudo di kulit kepala hanya ±10–100 µV, dan setiap elektroda menangkap campuran aktivitas dari area korteks yang luas (beberapa cm²). Diperkirakan diperlukan aktivitas sinkron pada area korteks sekitar 6–10 cm² agar terlihat di kulit kepala.</p>
 <div class="def"><b>Konsekuensi untuk analisis.</b> (1) EEG mengukur derajat <i>sinkroni</i> populasi neuron, sehingga daya pita adalah ukuran sinkronisasi, bukan “jumlah aktivitas”. (2) Resolusi spasial rendah: perbedaan antarkanal yang bertetangga sangat berkorelasi. (3) Sinyal non-otak (mata, otot, jantung, alat) sering berorde sama atau lebih besar daripada sinyal otak, sehingga pembersihan (Poin 2) wajib. (4) Faktor non-neural (tebal tengkorak, impedansi kontak, penguatan alat) mengalikan seluruh spektrum, sehingga daya absolut antar-subjek sulit dibandingkan dan daya relatif diperlukan (Poin 4).</div>
 
 <h3 id="p1-2">1.2 Sistem 10–20 dan referensi</h3>
+<p class="gist" data-easy><b>Singkatnya:</b> Elektroda dipasang di posisi standar agar bisa dibandingkan antarorang. Setiap kanal adalah selisih tegangan elektroda itu terhadap telinga.</p>
 <div class="g2"><div>
 <div id="head1"></div>
 <div class="legend"><span><i class="sw" style="background:var(--rFp)"></i>Fp (prefrontal)</span><span><i class="sw" style="background:var(--rF)"></i>F (frontal)</span><span><i class="sw" style="background:var(--rC)"></i>C, T3, T4 (sentral)</span><span><i class="sw" style="background:var(--rP)"></i>P, T5, T6 (parietal)</span><span><i class="sw" style="background:var(--rO)"></i>O (oksipital)</span></div>
@@ -389,26 +460,31 @@ textarea{width:100%;min-height:140px;font:13px/1.4 ui-monospace,monospace;border
 </ul>
 <p><b>Referensi.</b> Potensial selalu diukur sebagai selisih terhadap elektroda referensi. Dataset ini memakai referensi <b>telinga terhubung</b> (<i>linked ears</i>, LE): label kanal <code>EEG Fp1-LE</code> berarti V<sub>Fp1</sub> − V<sub>LE</sub>. Pilihan referensi mengubah amplitudo dan topografi, tetapi tidak menghilangkan aktivitas yang sama di semua kanal kecuali dengan re-referensi (Poin 2).</p>
 </div></div>
-<div class="eq"><span class="ex">v<sub>c</sub>(t) = φ<sub>c</sub>(t) − φ<sub>ref</sub>(t)</span><span class="no">(1.1)</span></div>
+<div class="eq" data-lv="inti"><span class="ex">v<sub>c</sub>(t) = φ<sub>c</sub>(t) − φ<sub>ref</sub>(t)</span><span class="lv inti">inti · wajib paham</span><span class="no">(1.1)</span></div>
 <dl class="sym"><dt>v<sub>c</sub>(t)</dt><dd>tegangan yang terekam pada kanal c (µV)</dd><dt>φ<sub>c</sub>(t)</dt><dd>potensial pada elektroda c</dd><dt>φ<sub>ref</sub>(t)</dt><dd>potensial referensi; pada LE ≈ rata-rata potensial kedua mastoid/telinga</dd></dl>
+<div class="mini" data-easy><b>Contoh hitung mini (1.1)</b> Fp1 berpotensial 30 µV dan telinga 5 µV, maka yang terekam v = 30 − 5 = <b>25 µV</b>. Bila potensial telinga naik menjadi 15 µV, rekaman turun menjadi 15 µV walaupun otaknya sama. Itulah pengaruh referensi.</div><!--/mini-->
 
 <h3 id="p1-3">1.3 Pita frekuensi</h3>
+<p class="gist" data-easy><b>Singkatnya:</b> Gelombang EEG dinamai menurut kecepatannya: delta paling lambat, lalu theta, alpha, dan beta. Penelitian ini berfokus pada theta dan alpha.</p>
 <p>Ritme EEG dikelompokkan menurut frekuensinya. Batas pita adalah konvensi; literatur memakai variasi seperti alpha 8–12 Hz atau theta 4–7 Hz. Penelitian ini memakai theta [4, 8) Hz dan alpha [8, 13) Hz, dan menguji pengaruh batas lain di Poin 7.</p>
 <div class="bands" id="bands"></div>
 <p>Alpha istirahat dominan di area posterior (oksipital–parietal) saat terjaga dengan mata tertutup, dan tertekan ketika mata dibuka (reaktivitas alpha, efek Berger). Theta pada orang dewasa terjaga relatif kecil; theta tinggi saat istirahat dapat menandakan kantuk. Karena alpha sangat bergantung pada kondisi mata, <b>semua rekaman harus dari kondisi yang sama</b>.</p>
 
 <h3 id="p1-4">1.4 Digitalisasi: sampling dan kuantisasi</h3>
+<p class="gist" data-easy><b>Singkatnya:</b> Komputer mengambil 256 “cuplikan” tegangan per detik dan menyimpan masing-masing sebagai bilangan bulat. Rumus 1.4 mengubah bilangan itu kembali ke µV.</p>
 <p>Tegangan analog v(t) dicuplik setiap T<sub>s</sub> detik oleh konverter analog-ke-digital (ADC):</p>
-<div class="eq"><span class="ex">x[n] = v(n·T<sub>s</sub>),&nbsp;&nbsp; T<sub>s</sub> = <span class="fr"><span>1</span><span>f<sub>s</sub></span></span>,&nbsp;&nbsp; N = f<sub>s</sub> · T</span><span class="no">(1.2)</span></div>
+<div class="eq" data-lv="inti"><span class="ex">x[n] = v(n·T<sub>s</sub>),&nbsp;&nbsp; T<sub>s</sub> = <span class="fr"><span>1</span><span>f<sub>s</sub></span></span>,&nbsp;&nbsp; N = f<sub>s</sub> · T</span><span class="lv inti">inti · wajib paham</span><span class="no">(1.2)</span></div>
 <dl class="sym"><dt>x[n]</dt><dd>sampel ke-n (n = 0, 1, …, N−1)</dd><dt>f<sub>s</sub></dt><dd>frekuensi sampling, 256 Hz pada dataset ini</dd><dt>T<sub>s</sub></dt><dd>periode sampling, 1/256 = 3,906 ms</dd><dt>T</dt><dd>durasi rekaman (detik); N = jumlah sampel per kanal</dd></dl>
+<div class="mini" data-easy><b>Contoh hitung mini (1.2)</b> f<sub>s</sub> = 256 Hz berarti satu cuplikan setiap T<sub>s</sub> = 1/256 ≈ 0,0039 detik (3,9 ms). Rekaman 300 detik berisi N = 256 × 300 = <b>76.800</b> cuplikan per kanal.</div><!--/mini-->
 <p><b>Teorema sampling Nyquist–Shannon.</b> Sinyal yang tidak memiliki komponen di atas f<sub>s</sub>/2 dapat direkonstruksi sempurna dari sampelnya. Komponen di atas batas ini tidak hilang, tetapi muncul sebagai frekuensi semu (<i>aliasing</i>):</p>
-<div class="eq"><span class="ex">f<sub>N</sub> = <span class="fr"><span>f<sub>s</sub></span><span>2</span></span> = 128 Hz,&nbsp;&nbsp;&nbsp; f<sub>alias</sub> = | f − k · f<sub>s</sub> |,&nbsp; k = bilangan bulat yang membuat f<sub>alias</sub> ≤ f<sub>N</sub></span><span class="no">(1.3)</span></div>
+<div class="eq" data-lv="lanjut"><span class="ex">f<sub>N</sub> = <span class="fr"><span>f<sub>s</sub></span><span>2</span></span> = 128 Hz,&nbsp;&nbsp;&nbsp; f<sub>alias</sub> = | f − k · f<sub>s</sub> |,&nbsp; k = bilangan bulat yang membuat f<sub>alias</sub> ≤ f<sub>N</sub></span><span class="lv">lanjutan · cukup tahu gunanya</span><span class="no">(1.3)</span></div>
 <p>Karena itu amplifier memasang filter lolos-rendah analog (<i>anti-aliasing</i>) sebelum ADC. Makalah asli menyebut filter 0,1–70 Hz dan filter takik 50 Hz; header EDF menuliskan <code>HP:0.5Hz LP:80Hz</code>. Keduanya jauh di bawah f<sub>N</sub>, dan pita theta–alpha (4–13 Hz) berada di daerah lolos filter.</p>
 <p><b>Kuantisasi.</b> EDF menyimpan setiap sampel sebagai bilangan bulat bertanda 16-bit. Resolusi amplitudo ditentukan oleh rentang fisik dibagi jumlah tingkat digital:</p>
-<div class="eq"><span class="ex">q = <span class="fr"><span>p<sub>max</sub> − p<sub>min</sub></span><span>d<sub>max</sub> − d<sub>min</sub></span></span> = <span class="fr"><span>3.277 − (−3.277)</span><span>32.767 − (−32.768)</span></span> = 0,10001 µV per tingkat</span><span class="no">(1.4)</span></div>
+<div class="eq" data-lv="lanjut"><span class="ex">q = <span class="fr"><span>p<sub>max</sub> − p<sub>min</sub></span><span>d<sub>max</sub> − d<sub>min</sub></span></span> = <span class="fr"><span>3.277 − (−3.277)</span><span>32.767 − (−32.768)</span></span> = 0,10001 µV per tingkat</span><span class="lv">lanjutan · cukup tahu gunanya</span><span class="no">(1.4)</span></div>
 <p>Galat kuantisasi seragam ±q/2 memiliki varians q²/12 ≈ 8,3·10<sup>−4</sup> µV², dapat diabaikan dibanding daya EEG (puluhan µV²).</p>
 
 <h3 id="p1-5">1.5 Sumber dan protokol dataset</h3>
+<p class="gist" data-easy><b>Singkatnya:</b> Data berasal dari penelitian Mumtaz dkk. di Malaysia yang dibagikan terbuka. Kita hanya memakai rekaman mata tertutup.</p>
 <div class="scroll"><table class="small"><tbody>
 <tr><th style="width:26%">Nama</th><td>MDD Patients and Healthy Controls EEG Data (New)</td></tr>
 <tr><th>Penyusun dan tahun</th><td>Wajid Mumtaz dkk. (Universiti Teknologi PETRONAS; Universiti Sains Malaysia), 2016</td></tr>
@@ -438,6 +514,7 @@ textarea{width:100%;min-height:140px;font:13px/1.4 ui-monospace,monospace;border
 <p class="note small"><b>Label tidak berasal dari EEG.</b> Status MDD atau sehat ditetapkan oleh pemeriksaan klinis tim peneliti asli. Bila EEG dipakai untuk menentukan label lalu diuji terhadap label itu, penalaran menjadi melingkar.</p>
 
 <h3 id="p1-6">1.6 Struktur file EDF</h3>
+<p class="gist" data-easy><b>Singkatnya:</b> File EDF terdiri atas kepala (keterangan) dan badan (angka sinyal). Membaca kepala dengan benar menjadi syarat semua langkah berikutnya.</p>
 <p><i>European Data Format</i> (Kemp dkk., 1992) terdiri dari header ASCII dan blok data biner. Header umum berukuran 256 byte, diikuti 256 byte untuk setiap sinyal (disusun per field, bukan per sinyal). Blok data berisi <i>data record</i> berurutan; tiap record memuat sampel semua sinyal secara berurutan, masing-masing bilangan bulat 16-bit <i>little-endian</i> komplemen dua.</p>
 <div class="g2"><div><h4>Header umum (256 byte)</h4>
 <table class="small"><thead><tr><th class="n">Byte</th><th>Isi</th></tr></thead><tbody>
@@ -446,12 +523,14 @@ textarea{width:100%;min-height:140px;font:13px/1.4 ui-monospace,monospace;border
 <table class="small"><thead><tr><th class="n">Byte</th><th>Isi</th><th>Nilai pada dataset</th></tr></thead><tbody>
 <tr><td class="n">16</td><td>label</td><td><code>EEG Fp1-LE</code> …</td></tr><tr><td class="n">80</td><td>jenis transduser</td><td>kosong</td></tr><tr><td class="n">8</td><td>satuan fisik</td><td>uV</td></tr><tr><td class="n">8 + 8</td><td>p<sub>min</sub>, p<sub>max</sub></td><td>−3277, 3277</td></tr><tr><td class="n">8 + 8</td><td>d<sub>min</sub>, d<sub>max</sub></td><td>−32768, 32767</td></tr><tr><td class="n">80</td><td>pra-filter</td><td>HP:0.5Hz LP:80Hz</td></tr><tr><td class="n">8</td><td>sampel per record</td><td>256</td></tr><tr><td class="n">32</td><td>cadangan</td><td></td></tr></tbody></table></div></div>
 <p>Konversi nilai digital d ke nilai fisik adalah pemetaan linear dua titik:</p>
-<div class="eq"><span class="ex">x = (d − d<sub>min</sub>) · <span class="fr"><span>p<sub>max</sub> − p<sub>min</sub></span><span>d<sub>max</sub> − d<sub>min</sub></span></span> + p<sub>min</sub></span><span class="no">(1.5)</span></div>
-<div class="eq"><span class="ex">f<sub>s</sub> = <span class="fr"><span>n<sub>samp</sub></span><span>d<sub>r</sub></span></span>,&nbsp;&nbsp; T = n<sub>r</sub> · d<sub>r</sub>,&nbsp;&nbsp; ukuran file = 256 · (1 + n<sub>s</sub>) + 2 · n<sub>r</sub> · <span class="big-op">Σ</span><sub>i</sub> n<sub>samp,i</sub>&nbsp; byte</span><span class="no">(1.6)</span></div>
+<div class="eq" data-lv="inti"><span class="ex">x = (d − d<sub>min</sub>) · <span class="fr"><span>p<sub>max</sub> − p<sub>min</sub></span><span>d<sub>max</sub> − d<sub>min</sub></span></span> + p<sub>min</sub></span><span class="lv inti">inti · wajib paham</span><span class="no">(1.5)</span></div>
+<div class="eq" data-lv="lanjut"><span class="ex">f<sub>s</sub> = <span class="fr"><span>n<sub>samp</sub></span><span>d<sub>r</sub></span></span>,&nbsp;&nbsp; T = n<sub>r</sub> · d<sub>r</sub>,&nbsp;&nbsp; ukuran file = 256 · (1 + n<sub>s</sub>) + 2 · n<sub>r</sub> · <span class="big-op">Σ</span><sub>i</sub> n<sub>samp,i</sub>&nbsp; byte</span><span class="lv">lanjutan · cukup tahu gunanya</span><span class="no">(1.6)</span></div>
 <dl class="sym"><dt>n<sub>samp,i</sub></dt><dd>jumlah sampel sinyal i dalam satu record (256 untuk semua sinyal di dataset ini)</dd><dt>n<sub>r</sub>, d<sub>r</sub></dt><dd>jumlah record dan durasi satu record (1 detik)</dd><dt>n<sub>s</sub></dt><dd>jumlah sinyal termasuk non-EEG: 21 (35 file) atau 23 (23 file)</dd></dl>
+<div class="mini" data-easy><b>Contoh hitung mini (1.5)</b> Bilangan tersimpan d = 500. x = (500 − (−32.768)) × 6.554 / 65.535 + (−3.277) = 33.268 × 0,10001 − 3.277 ≈ <b>50,05 µV</b>.</div><!--/mini-->
 <p>Setiap file memuat 19 kanal EEG, kanal <code>EEG A2-A1</code> (selisih kedua telinga), pada 23 file dua kanal cadangan <code>23A-23R</code> dan <code>24A-24R</code>, serta kanal <code>EDF Annotations</code>. Parser memilih kanal yang frekuensi samplingnya paling umum, membuang anotasi, lalu menyimpan hanya kanal yang namanya (setelah awalan <code>EEG</code> dan akhiran <code>-LE</code> dibuang) termasuk daftar baku 10–20. Satuan dinormalkan ke µV (V × 10<sup>6</sup>, mV × 10<sup>3</sup>).</p>
 
 <h3 id="p1-7">1.7 Pelabelan dan kondisi</h3>
+<p class="gist" data-easy><b>Singkatnya:</b> Label sehat atau depresi diambil dari nama file. Semua rekaman harus dalam kondisi yang sama (mata tertutup) agar perbandingannya adil.</p>
 <p>Nama file berpola <code>&lt;kelompok&gt; S&lt;nomor&gt; &lt;kondisi&gt;.edf</code>, misalnya <code>MDD S7 EC.edf</code>. Beberapa nama mengandung spasi ganda (<code>MDD S11  EC.edf</code>), sehingga pencocokan memakai ekspresi reguler yang toleran spasi.</p>
 <div class="scroll"><table class="small"><thead><tr><th>Pola pada nama file (huruf kecil)</th><th>Hasil</th></tr></thead><tbody>
 <tr><td><code>/depres|mdd|pasien|patient/</code></td><td>Kelompok = Depresi (y = 1)</td></tr>
@@ -461,8 +540,9 @@ textarea{width:100%;min-height:140px;font:13px/1.4 ui-monospace,monospace;border
 <p>Label dapat dikoreksi manual pada tabel di 1.10. Bila kondisi tercampur, halaman memberi peringatan dan tombol untuk menyaring hanya EC.</p>
 
 <h3 id="p1-8">1.8 Kontrol kualitas data</h3>
+<p class="gist" data-easy><b>Singkatnya:</b> Sebelum analisis, data diperiksa: adakah file yang hilang, file kembar, atau durasi yang janggal.</p>
 <p><b>Sidik jari isi sinyal.</b> Dua file dianggap duplikat bila isi sinyalnya identik, terlepas dari namanya. Dari kanal pertama diambil ±4.096 sampel berjarak sama, dibulatkan ke nV, lalu di-<i>hash</i> dengan FNV-1a 32-bit:</p>
-<div class="eq"><span class="ex">h<sub>0</sub> = 2.166.136.261;&nbsp;&nbsp; h ← (h ⊕ b) · 16.777.619&nbsp; mod 2<sup>32</sup>&nbsp;&nbsp; untuk setiap potongan 16-bit b</span><span class="no">(1.7)</span></div>
+<div class="eq" data-lv="lanjut"><span class="ex">h<sub>0</sub> = 2.166.136.261;&nbsp;&nbsp; h ← (h ⊕ b) · 16.777.619&nbsp; mod 2<sup>32</sup>&nbsp;&nbsp; untuk setiap potongan 16-bit b</span><span class="lv">lanjutan · cukup tahu gunanya</span><span class="no">(1.7)</span></div>
 <p>Sidik jari akhir = (jumlah kanal : jumlah sampel : h). Probabilitas dua rekaman berbeda menghasilkan sidik jari sama dapat diabaikan (≈ 2<sup>−32</sup> per pasangan, ditambah syarat jumlah kanal dan sampel sama).</p>
 <div class="scroll"><table class="small"><thead><tr><th>Temuan</th><th>Rincian</th><th>Akibat bila diabaikan</th><th>Tindakan</th></tr></thead><tbody>
 <tr><td><b>File tidak tersedia</b></td><td>6 dari 64 file EC tidak ada di figshare: H S12, H S18, MDD S4, MDD S8, MDD S12, MDD S16</td><td>–</td><td>Tersedia 28 H + 30 MDD</td></tr>
@@ -474,12 +554,14 @@ textarea{width:100%;min-height:140px;font:13px/1.4 ui-monospace,monospace;border
 </tbody></table></div>
 
 <h3 id="p1-9">1.9 Desain statistik dan ukuran sampel</h3>
+<p class="gist" data-easy><b>Singkatnya:</b> Dengan sekitar 28 orang per kelompok, hanya perbedaan yang cukup besar yang bisa terdeteksi. Ini menentukan seberapa yakin kesimpulan kita nanti.</p>
 <p>Setiap subjek diringkas menjadi satu vektor fitur, sehingga data statistik akhir adalah matriks <b>X</b> ∈ ℝ<sup>S×p</sup> dengan S = 56 baris (subjek) dan vektor label <b>y</b> ∈ {0, 1}<sup>S</sup>. Potongan 2 detik tidak pernah diperlakukan sebagai observasi independen, karena potongan dari subjek yang sama berkorelasi kuat (pseudoreplikasi).</p>
 <p><b>Daya uji.</b> Untuk uji dua sisi dua kelompok berukuran n per kelompok, efek terkecil yang dapat dideteksi dengan daya 1 − β mendekati:</p>
-<div class="eq"><span class="ex">d<sub>min</sub> ≈ (z<sub>1−α/2</sub> + z<sub>1−β</sub>) · <span class="sq">√<span class="rt">2/n</span></span></span><span class="no">(1.8)</span></div>
+<div class="eq" data-lv="lanjut"><span class="ex">d<sub>min</sub> ≈ (z<sub>1−α/2</sub> + z<sub>1−β</sub>) · <span class="sq">√<span class="rt">2/n</span></span></span><span class="lv">lanjutan · cukup tahu gunanya</span><span class="no">(1.8)</span></div>
 <p>Dengan α = 0,05, daya 80% (z = 1,960 dan 0,842), dan n ≈ 28: d<sub>min</sub> ≈ 2,802 × √(2/28) ≈ <b>0,75</b> (sedikit lebih besar bila memakai distribusi t). Penelitian ini memadai untuk mendeteksi efek besar, tetapi tidak untuk efek kecil–sedang (d ≈ 0,2–0,5) yang dilaporkan sebagian literatur. Setelah koreksi FDR, ambang efektif lebih ketat lagi.</p>
 
 <h3 id="p1-10">1.10 Memuat data</h3>
+<p class="gist" data-easy><b>Singkatnya:</b> Seret file EDF ke kotak di bawah. Halaman akan membaca, memberi label, dan menunjukkan duplikat.</p>
 <div class="live"><span class="lt">Hasil pada data</span>
 <div class="drop noprint" id="drop">
  <p><b>Seret semua file <code>… EC.edf</code> ke sini</b> (EDF, BDF, atau CSV)</p><p class="mute small">atau</p>
@@ -526,7 +608,18 @@ textarea{width:100%;min-height:140px;font:13px/1.4 ui-monospace,monospace;border
 <nav class="toc" aria-label="Isi poin 2"><b>Isi</b>
 <a href="#p2-1">2.1 Sumber artefak dan tanda spektralnya</a><a href="#p2-2">2.2 Strategi pembersihan</a><a href="#p2-3">2.3 Re-referensi rata-rata (CAR)</a><a href="#p2-4">2.4 Segmentasi</a><a href="#p2-5">2.5 Detrending linear</a><a href="#p2-6">2.6 Penolakan berbasis amplitudo</a><a href="#p2-7">2.7 Deteksi derau pita sempit</a><a href="#p2-8">2.8 Interpolasi spektrum</a><a href="#p2-9">2.9 Kendali mutu antarkelompok</a><a href="#p2-10">2.10 Menjalankan pembersihan</a><a href="#p2-11">2.11 Pertanyaan penguji</a><a href="#p2-12">2.12 Butir kunci</a></nav>
 
+
+
+
+
+<!--pemula--><div class="easy" data-easy><p class="ek">Untuk pemula · mulai dari sini</p>
+<p><b>Pengibaratan.</b> Seperti membersihkan rekaman suara dari batuk, ketukan mikrofon, dan dengung listrik sebelum didengarkan. Bagian yang rusak dibuang dan dengungnya ditambal.</p>
+<p><b>Yang dikerjakan, dalam bahasa sehari-hari:</b></p><ol><li>Potong rekaman 5 menit menjadi potongan 2 detik yang saling tumpang separuh.</li><li>Luruskan setiap potongan dengan mengurangi garis kemiringannya.</li><li>Buang potongan yang memuat lonjakan besar (kedipan, gerakan) di atas 100 µV.</li><li>Cari dengung alat, yaitu jarum sangat tajam di satu frekuensi, lalu tambal di spektrum.</li><li>Bandingkan banyaknya potongan yang dibuang di kedua kelompok.</li></ol>
+<p class="ilist"><b>Rumus inti di poin ini:</b> (2.2), (2.4). Rumus ini punya contoh hitung mini. Rumus lain bertanda <i>lanjutan</i>: cukup pahami gunanya dari baris “Singkatnya”.</p><p><b>Istilah penting</b></p><dl class="gl"><dt>Artefak</dt><dd>sinyal yang bukan berasal dari otak: kedipan, otot, gerak kabel, listrik PLN</dd><dt>Potongan (segmen)</dt><dd>sepenggal rekaman 2 detik = 512 sampel</dd><dt>Ambang θ</dt><dd>batas amplitudo; potongan yang melampauinya dibuang</dd><dt>Derau pita sempit</dt><dd>dengung alat pada satu frekuensi yang sangat stabil</dd><dt>Interpolasi</dt><dd>menambal celah dengan garis yang menghubungkan kedua sisinya</dd><dt>CAR</dt><dd>referensi rata-rata: titik acuan diganti rata-rata semua elektroda</dd></dl>
+</div><!--/pemula-->
+
 <h3 id="p2-1">2.1 Sumber artefak dan tanda spektralnya</h3>
+<p class="gist" data-easy><b>Singkatnya:</b> Tidak semua yang terekam berasal dari otak. Kedipan, otot rahang, gerak kabel, dan listrik PLN ikut masuk, dan masing-masing punya “sidik jari” sendiri di spektrum.</p>
 <div class="scroll"><table class="small"><thead><tr><th>Sumber</th><th>Mekanisme</th><th>Bentuk di domain waktu</th><th>Tanda spektral</th><th>Topografi</th></tr></thead><tbody>
 <tr><td><b>Kedipan dan gerak mata</b></td><td>Bola mata adalah dipol (kornea positif terhadap retina); kelopak yang bergerak mengubah medan</td><td>Defleksi lambat 100–300 µV, 200–400 ms</td><td>Daya besar &lt; 4 Hz, merembes ke theta</td><td>Fp1, Fp2 &gt; F &gt; C</td></tr>
 <tr><td><b>Otot (EMG)</b></td><td>Potensial aksi unit motorik otot temporalis, frontalis, leher</td><td>Aktivitas cepat tidak beraturan</td><td>Pita lebar, dominan &gt; 20 Hz, merembes ke beta</td><td>Temporal (T3–T6), frontal</td></tr>
@@ -538,50 +631,61 @@ textarea{width:100%;min-height:140px;font:13px/1.4 ui-monospace,monospace;border
 <p>Dua kategori ini ditangani dengan cara berbeda. Artefak <b>transien</b> (mata, gerak, otot besar) terlokalisasi dalam waktu, sehingga ditangani dengan membuang potongan waktu yang terkontaminasi. Derau <b>stasioner bernada tetap</b> ada di sepanjang rekaman, sehingga membuang potongan tidak membantu; ia ditangani di domain frekuensi.</p>
 
 <h3 id="p2-2">2.2 Strategi pembersihan</h3>
+<p class="gist" data-easy><b>Singkatnya:</b> Strateginya sederhana dan transparan: buang yang jelas rusak, tambal dengung alat, lalu periksa apakah hasil berubah bila aturannya diganti.</p>
 <p>Pipeline ini sengaja memakai aturan sederhana, deterministik, dan sama untuk semua subjek tanpa melihat label kelompok. Metode berbasis dekomposisi seperti <i>independent component analysis</i> (ICA) dapat memisahkan artefak mata dari sinyal otak tanpa membuang potongan, tetapi membutuhkan keputusan per komponen (manual atau dengan klasifikator), sulit direproduksi di browser, dan dengan 19 kanal pemisahannya terbatas. Konsekuensinya: sebagian data dibuang, dan artefak berlevel rendah (misalnya EMG ringan) dapat lolos. Hal ini dinyatakan sebagai keterbatasan, dan pengaruh ambang diuji di Poin 7.</p>
 <div class="def">Prinsip yang dijaga: (1) aturan ditetapkan sebelum melihat hasil uji; (2) aturan buta terhadap label; (3) laju penolakan dan derau dibandingkan antarkelompok, karena artefak yang tidak seimbang dapat menghasilkan perbedaan kelompok palsu.</div>
 
 <h3 id="p2-3">2.3 Re-referensi rata-rata (CAR)</h3>
+<p class="gist" data-easy><b>Singkatnya:</b> CAR mengganti titik acuan telinga dengan rata-rata semua elektroda. Di sini CAR hanya dipakai untuk memeriksa apakah hasil berubah.</p>
 <p>Opsi <i>common average reference</i> mengganti referensi menjadi rata-rata semua kanal pada setiap sampel:</p>
-<div class="eq"><span class="ex">x′<sub>c</sub>[n] = x<sub>c</sub>[n] − <span class="fr"><span>1</span><span>C</span></span> <span class="big-op">Σ</span><sub>j=1</sub><sup>C</sup> x<sub>j</sub>[n]</span><span class="no">(2.1)</span></div>
+<div class="eq" data-lv="lanjut"><span class="ex">x′<sub>c</sub>[n] = x<sub>c</sub>[n] − <span class="fr"><span>1</span><span>C</span></span> <span class="big-op">Σ</span><sub>j=1</sub><sup>C</sup> x<sub>j</sub>[n]</span><span class="lv">lanjutan · cukup tahu gunanya</span><span class="no">(2.1)</span></div>
 <dl class="sym"><dt>C</dt><dd>jumlah kanal (19)</dd><dt>x′<sub>c</sub>[n]</dt><dd>sinyal kanal c terhadap rata-rata seluruh kanal</dd></dl>
 <p>Karena Σ<sub>c</sub> x′<sub>c</sub>[n] = 0, rank data turun satu. Komponen yang identik di semua kanal, termasuk aktivitas pada elektroda referensi, terhapus. CAR mendekati referensi netral bila cakupan elektroda rapat dan merata; dengan 19 kanal pendekatannya kasar. Di sini CAR dipakai sebagai <b>uji sensitivitas</b>, bukan pengaturan utama.</p>
 
 <h3 id="p2-4">2.4 Segmentasi</h3>
+<p class="gist" data-easy><b>Singkatnya:</b> Rekaman dipotong menjadi potongan 2 detik yang saling tumpang separuh, sehingga potongan yang rusak bisa dibuang satu per satu.</p>
 <p>Sinyal dipotong menjadi potongan sepanjang L sampel dengan geseran H = L/2:</p>
-<div class="eq"><span class="ex">L = 2<sup>⌈log<sub>2</sub>(2 f<sub>s</sub>)⌉</sup> = 512,&nbsp;&nbsp; s<sub>k</sub> = k · <span class="fr"><span>L</span><span>2</span></span>,&nbsp;&nbsp; K = ⌊ <span class="fr"><span>N − L</span><span>L/2</span></span> ⌋ + 1</span><span class="no">(2.2)</span></div>
+<div class="eq" data-lv="inti"><span class="ex">L = 2<sup>⌈log<sub>2</sub>(2 f<sub>s</sub>)⌉</sup> = 512,&nbsp;&nbsp; s<sub>k</sub> = k · <span class="fr"><span>L</span><span>2</span></span>,&nbsp;&nbsp; K = ⌊ <span class="fr"><span>N − L</span><span>L/2</span></span> ⌋ + 1</span><span class="lv inti">inti · wajib paham</span><span class="no">(2.2)</span></div>
 <dl class="sym"><dt>L</dt><dd>panjang potongan: pangkat 2 terkecil ≥ 2·f<sub>s</sub> (syarat FFT radix-2); 512 sampel = 2 detik</dd><dt>s<sub>k</sub></dt><dd>indeks sampel awal potongan ke-k (k = 0 … K−1)</dd><dt>K</dt><dd>jumlah potongan; N = 76.800 (300 detik) memberi K = 299</dd></dl>
+<div class="mini" data-easy><b>Contoh hitung mini (2.2)</b> Rekaman pendek 8 detik: N = 2.048 sampel. K = ⌊(2.048 − 512)/256⌋ + 1 = 6 + 1 = <b>7 potongan</b>, mulai detik 0, 1, 2, …, 6, masing-masing sepanjang 2 detik.</div><!--/mini-->
 <p>Panjang 2 detik menentukan resolusi spektrum Δf = 0,5 Hz (Poin 3) dan cukup pendek sehingga satu kedipan hanya menggugurkan sedikit potongan. Tumpang-tindih 50% dengan jendela Hann memulihkan informasi yang diredam jendela di tepi potongan; untuk jendela Hann, 50% adalah tumpang-tindih yang menghasilkan reduksi varians Welch mendekati optimal.</p>
 
 <h3 id="p2-5">2.5 Detrending linear</h3>
+<p class="gist" data-easy><b>Singkatnya:</b> Setiap potongan dikurangi garis lurus yang paling cocok, agar pergeseran lambat (misalnya akibat keringat) tidak dikira lonjakan.</p>
 <p>Sebelum amplitudo dinilai, setiap potongan dikurangi garis lurus kuadrat terkecil, agar hanyutan potensial elektroda yang lambat tidak menyebabkan potongan yang baik ditolak:</p>
-<div class="eq"><span class="ex">b = <span class="fr"><span><span class="big-op">Σ</span><sub>i</sub> (i − ī)(x[s+i] − x̄)</span><span><span class="big-op">Σ</span><sub>i</sub> (i − ī)<sup>2</sup></span></span>,&nbsp;&nbsp;&nbsp; x̃[i] = x[s+i] − x̄ − b · (i − ī),&nbsp;&nbsp; i = 0 … L−1</span><span class="no">(2.3)</span></div>
+<div class="eq" data-lv="lanjut"><span class="ex">b = <span class="fr"><span><span class="big-op">Σ</span><sub>i</sub> (i − ī)(x[s+i] − x̄)</span><span><span class="big-op">Σ</span><sub>i</sub> (i − ī)<sup>2</sup></span></span>,&nbsp;&nbsp;&nbsp; x̃[i] = x[s+i] − x̄ − b · (i − ī),&nbsp;&nbsp; i = 0 … L−1</span><span class="lv">lanjutan · cukup tahu gunanya</span><span class="no">(2.3)</span></div>
 <dl class="sym"><dt>ī</dt><dd>(L − 1)/2 = 255,5</dd><dt>x̄</dt><dd>rata-rata potongan</dd><dt>b</dt><dd>kemiringan (µV per sampel)</dd><dt>x̃[i]</dt><dd>residu setelah tren dibuang</dd></dl>
 <p>Detrending hanya dipakai untuk kriteria penolakan. Untuk spektrum (Poin 3) potongan hanya dikurangi rata-ratanya (<i>detrend = constant</i>), sama dengan bawaan <code>scipy.signal.welch</code>; komponen tren berada di bawah 1 Hz dan tidak masuk rentang daya yang dianalisis.</p>
 
 <h3 id="p2-6">2.6 Penolakan berbasis amplitudo</h3>
-<div class="eq"><span class="ex">potongan k ditolak ⇔ <span class="big-op">max</span><sub>c</sub>&nbsp; <span class="big-op">max</span><sub>i</sub> | x̃<sub>c,k</sub>[i] | &gt; θ,&nbsp;&nbsp;&nbsp; laju penolakan r = 1 − <span class="fr"><span>K<sub>pakai</sub></span><span>K</span></span></span><span class="no">(2.4)</span></div>
+<p class="gist" data-easy><b>Singkatnya:</b> Bila satu kanal saja melampaui 100 µV, seluruh potongan itu dibuang dari semua kanal.</p>
+<div class="eq" data-lv="inti"><span class="ex">potongan k ditolak ⇔ <span class="big-op">max</span><sub>c</sub>&nbsp; <span class="big-op">max</span><sub>i</sub> | x̃<sub>c,k</sub>[i] | &gt; θ,&nbsp;&nbsp;&nbsp; laju penolakan r = 1 − <span class="fr"><span>K<sub>pakai</sub></span><span>K</span></span></span><span class="lv inti">inti · wajib paham</span><span class="no">(2.4)</span></div>
 <dl class="sym"><dt>θ</dt><dd>ambang amplitudo, bawaan 100 µV (0 = penolakan dimatikan)</dd><dt>K<sub>pakai</sub></dt><dd>jumlah potongan yang diterima</dd></dl>
+<div class="mini" data-easy><b>Contoh hitung mini (2.4)</b> Pada satu potongan, nilai |x| terbesar di Fp1 = 140 µV (kedipan) dan di O1 = 40 µV. Karena 140 &gt; 100, potongan itu <b>dibuang dari semua kanal</b>, termasuk O1 yang bersih. Bila 285 dari 300 potongan diterima, r = 1 − 285/300 = <b>5%</b>.</div><!--/mini-->
 <p>Potongan ditolak untuk <b>semua kanal</b> bila satu kanal saja melampaui ambang, sehingga spektrum semua kanal berasal dari interval waktu yang sama dan perbandingan antarkanal (misalnya FAA) tidak bias. Nilai 100 µV adalah konvensi umum untuk EEG istirahat dewasa: aktivitas latar normal ±10–50 µV, sedangkan kedipan dan gerak melampaui 100 µV. Bila kurang dari 3 potongan yang lolos, rekaman ditandai “terlalu kotor” dan seluruh potongan dipakai agar spektrum tetap terdefinisi.</p>
 
 <h3 id="p2-7">2.7 Deteksi derau pita sempit</h3>
+<p class="gist" data-easy><b>Singkatnya:</b> Dengung alat tampak sebagai jarum yang sangat tajam dan tinggi di spektrum, berbeda dari puncak otak yang lebar. Komputer mencari jarum seperti itu.</p>
 <p>Ritme neural memiliki frekuensi yang berfluktuasi, sehingga puncaknya di spektrum lebar (lebar setengah daya alpha umumnya 1–3 Hz). Osilator elektronik bernada sangat stabil sehingga puncaknya hampir selebar satu bin. Deteksi dilakukan pada spektrum beresolusi tinggi agar perbedaan lebar ini terlihat:</p>
-<div class="eq"><span class="ex">L<sub>h</sub> = 2048 (8 detik),&nbsp; Δf<sub>h</sub> = <span class="fr"><span>256</span><span>2048</span></span> = 0,125 Hz,&nbsp;&nbsp; P̄(f) = <span class="fr"><span>1</span><span>C</span></span> <span class="big-op">Σ</span><sub>c</sub> P<sub>c</sub>(f)</span><span class="no">(2.5)</span></div>
+<div class="eq" data-lv="lanjut"><span class="ex">L<sub>h</sub> = 2048 (8 detik),&nbsp; Δf<sub>h</sub> = <span class="fr"><span>256</span><span>2048</span></span> = 0,125 Hz,&nbsp;&nbsp; P̄(f) = <span class="fr"><span>1</span><span>C</span></span> <span class="big-op">Σ</span><sub>c</sub> P<sub>c</sub>(f)</span><span class="lv">lanjutan · cukup tahu gunanya</span><span class="no">(2.5)</span></div>
 <p>Deteksi memakai seluruh rekaman (semua potongan 8 detik, tumpang-tindih 50%). Setiap frekuensi f<sub>0</sub> ∈ [1, 45] Hz yang merupakan maksimum lokal P̄ diuji dengan dua syarat:</p>
-<div class="eq"><span class="ex">r(f<sub>0</sub>) = <span class="fr"><span>P̄(f<sub>0</sub>)</span><span>median{ P̄(f) : 0,5 &lt; |f − f<sub>0</sub>| ≤ 2 Hz }</span></span> ≥ 8&nbsp;&nbsp; dan&nbsp;&nbsp; w<sub>½</sub>(f<sub>0</sub>) = Δf<sub>h</sub> · #{ f : P̄(f) &gt; ½ P̄(f<sub>0</sub>), bersambung dengan f<sub>0</sub> } ≤ 0,4 Hz</span><span class="no">(2.6)</span></div>
+<div class="eq" data-lv="lanjut"><span class="ex">r(f<sub>0</sub>) = <span class="fr"><span>P̄(f<sub>0</sub>)</span><span>median{ P̄(f) : 0,5 &lt; |f − f<sub>0</sub>| ≤ 2 Hz }</span></span> ≥ 8&nbsp;&nbsp; dan&nbsp;&nbsp; w<sub>½</sub>(f<sub>0</sub>) = Δf<sub>h</sub> · #{ f : P̄(f) &gt; ½ P̄(f<sub>0</sub>), bersambung dengan f<sub>0</sub> } ≤ 0,4 Hz</span><span class="lv">lanjutan · cukup tahu gunanya</span><span class="no">(2.6)</span></div>
 <dl class="sym"><dt>r</dt><dd>rasio puncak terhadap lantai spektral lokal; median dipakai karena tahan terhadap puncak lain di sekitar</dd><dt>w<sub>½</sub></dt><dd>lebar penuh pada setengah maksimum (FWHM), dihitung sebagai jumlah bin bersambung di atas setengah tinggi puncak</dd></dl>
 <p>Bila dua kandidat berjarak &lt; 0,5 Hz, hanya yang rasionya lebih besar yang dipertahankan. Kehadiran garis pada kelipatan bulat frekuensi yang sama (harmonik 2f<sub>0</sub>, 3f<sub>0</sub>) memperkuat dugaan asal instrumen, karena osilator non-sinusoidal menghasilkan harmonik sedangkan ritme otak tidak menghasilkan deret harmonik setajam itu.</p>
 
 <h3 id="p2-8">2.8 Interpolasi spektrum</h3>
+<p class="gist" data-easy><b>Singkatnya:</b> Jarum dengung dihapus, lalu celahnya ditambal dengan garis yang menghubungkan kedua sisinya, seperti menambal jalan berlubang.</p>
 <p>Garis yang terdeteksi dihapus pada spektrum Welch yang dipakai untuk fitur (Δf = 0,5 Hz) dengan interpolasi linear pada skala logaritma (Leske &amp; Dalal, 2019):</p>
-<div class="eq"><span class="ex">ln P(f<sub>k</sub>) = ln P(f<sub>A</sub>) + [ ln P(f<sub>B</sub>) − ln P(f<sub>A</sub>) ] · <span class="fr"><span>k − k<sub>A</sub></span><span>k<sub>B</sub> − k<sub>A</sub></span></span>,&nbsp;&nbsp; k<sub>A</sub> &lt; k &lt; k<sub>B</sub></span><span class="no">(2.7)</span></div>
+<div class="eq" data-lv="lanjut"><span class="ex">ln P(f<sub>k</sub>) = ln P(f<sub>A</sub>) + [ ln P(f<sub>B</sub>) − ln P(f<sub>A</sub>) ] · <span class="fr"><span>k − k<sub>A</sub></span><span>k<sub>B</sub> − k<sub>A</sub></span></span>,&nbsp;&nbsp; k<sub>A</sub> &lt; k &lt; k<sub>B</sub></span><span class="lv">lanjutan · cukup tahu gunanya</span><span class="no">(2.7)</span></div>
 <dl class="sym"><dt>k<sub>A</sub></dt><dd>⌊(f<sub>0</sub> − 1,5)/Δf⌋, titik jangkar kiri</dd><dt>k<sub>B</sub></dt><dd>⌈(f<sub>0</sub> + 1,5)/Δf⌉, titik jangkar kanan</dd><dt>f<sub>k</sub></dt><dd>semua bin di antara kedua jangkar (mencakup f<sub>0</sub> ± 1 Hz)</dd></dl>
 <p>Interpolasi di skala log dipakai karena spektrum EEG menurun kira-kira eksponensial/pangkat terhadap frekuensi, sehingga garis lurus di skala log lebih dekat ke bentuk aslinya. Dibanding filter takik (IIR) di domain waktu, interpolasi spektrum tidak menimbulkan osilasi teredam (<i>ringing</i>) dan tidak membuang daya pada pita sekitarnya lebih dari yang diperlukan. Kekurangannya: daya neural sejati di bawah garis tidak diketahui dan diasumsikan sama dengan sekitarnya.</p>
 
 <h3 id="p2-9">2.9 Kendali mutu antarkelompok</h3>
+<p class="gist" data-easy><b>Singkatnya:</b> Bila satu kelompok jauh lebih “kotor”, perbedaan yang ditemukan nanti bisa akibat kotoran itu, bukan akibat depresi. Karena itu kualitas data ikut dibandingkan.</p>
 <p>Laju penolakan per subjek r<sub>s</sub> (2.4) dibandingkan antara kelompok dengan uji-t Welch (Poin 5). Bila satu kelompok jauh lebih banyak artefaknya, perbedaan fitur dapat merupakan akibat artefak sisa atau jumlah data yang berbeda, bukan akibat diagnosis. Hal yang sama berlaku untuk proporsi rekaman yang mengandung derau pita sempit.</p>
 
 <h3 id="p2-10">2.10 Menjalankan pembersihan</h3>
+<p class="gist" data-easy><b>Singkatnya:</b> Pilih pengaturan lalu tekan tombol. Tabel menunjukkan berapa potongan yang dibuang dan rekaman mana yang berdengung.</p>
 <div class="live"><span class="lt">Hasil pada data</span>
 <div class="ctl noprint">
  <label>Referensi<select id="ref"><option value="asli">Sesuai rekaman (telinga, LE)</option><option value="car">Rata-rata semua kanal (CAR)</option></select></label>
@@ -628,23 +732,38 @@ textarea{width:100%;min-height:140px;font:13px/1.4 ui-monospace,monospace;border
 <nav class="toc" aria-label="Isi poin 3"><b>Isi</b>
 <a href="#p3-1">3.1 Domain waktu dan domain frekuensi</a><a href="#p3-2">3.2 Transformasi Fourier diskret</a><a href="#p3-3">3.3 Resolusi frekuensi</a><a href="#p3-4">3.4 Kebocoran spektral dan jendela Hann</a><a href="#p3-5">3.5 Periodogram dan skala densitas</a><a href="#p3-6">3.6 Metode Welch</a><a href="#p3-7">3.7 Teorema Parseval</a><a href="#p3-8">3.8 Bentuk spektrum EEG</a><a href="#p3-9">3.9 Rata-rata kelompok dan indeks frekuensi rendah</a><a href="#p3-10">3.10 Spektrum pada data</a><a href="#p3-11">3.11 Pertanyaan penguji</a><a href="#p3-12">3.12 Butir kunci</a></nav>
 
+
+
+
+
+<!--pemula--><div class="easy" data-easy><p class="ek">Untuk pemula · mulai dari sini</p>
+<p><b>Pengibaratan.</b> Prisma memecah cahaya putih menjadi warna-warna. Transformasi Fourier memecah sinyal EEG menjadi “nada-nada” penyusunnya. Grafik hasilnya, yaitu spektrum, menunjukkan seberapa kuat setiap nada.</p>
+<p><b>Yang dikerjakan, dalam bahasa sehari-hari:</b></p><ol><li>Lunakkan kedua ujung setiap potongan 2 detik dengan jendela Hann.</li><li>Ubah setiap potongan menjadi spektrum dengan FFT.</li><li>Rata-ratakan ratusan spektrum potongan menjadi satu spektrum per kanal (metode Welch).</li><li>Periksa kebenaran hitungan: total daya spektrum harus sama dengan varians sinyal (Parseval).</li><li>Bandingkan bentuk spektrum rata-rata kedua kelompok.</li></ol>
+<p class="ilist"><b>Rumus inti di poin ini:</b> (3.3), (3.6). Rumus ini punya contoh hitung mini. Rumus lain bertanda <i>lanjutan</i>: cukup pahami gunanya dari baris “Singkatnya”.</p><p><b>Istilah penting</b></p><dl class="gl"><dt>Domain frekuensi</dt><dd>cara memandang sinyal sebagai campuran gelombang, bukan naik-turun menurut waktu</dd><dt>FFT</dt><dd>algoritma cepat untuk transformasi Fourier</dd><dt>Resolusi 0,5 Hz</dt><dd>jarak antartitik pada sumbu frekuensi spektrum</dd><dt>Jendela Hann</dt><dd>kurva lonceng pengali yang melunakkan ujung potongan agar tidak ada “bocoran”</dd><dt>PSD (µV²/Hz)</dt><dd><i>power spectral density</i>: daya per lebar 1 Hz</dd><dt>Skala log</dt><dd>sumbu yang setiap garisnya naik 10 kali lipat; memudahkan melihat nilai kecil dan besar sekaligus</dd></dl>
+</div><!--/pemula-->
+
 <h3 id="p3-1">3.1 Domain waktu dan domain frekuensi</h3>
+<p class="gist" data-easy><b>Singkatnya:</b> Sinyal bisa dilihat sebagai naik-turun tegangan menurut waktu, atau sebagai campuran gelombang berbagai frekuensi. Isinya sama, hanya cara pandangnya berbeda.</p>
 <p>Sinyal EEG di domain waktu adalah superposisi osilasi dengan frekuensi, amplitudo, dan fase berbeda ditambah komponen aperiodik. Analisis Fourier menyatakan sinyal sebagai jumlah sinusoid, sehingga daya dapat dipetakan sebagai fungsi frekuensi. Untuk sinyal acak stasioner lemah, besaran yang relevan adalah <b>rapat spektral daya</b> S(f), transformasi Fourier dari fungsi autokovarians (teorema Wiener–Khinchin):</p>
-<div class="eq"><span class="ex">S(f) = <span class="big-op">Σ</span><sub>m=−∞</sub><sup>∞</sup> R(m) · e<sup>−i2πfm/f<sub>s</sub></sup> / f<sub>s</sub>,&nbsp;&nbsp;&nbsp; R(m) = E[(x[n] − μ)(x[n+m] − μ)]</span><span class="no">(3.1)</span></div>
+<div class="eq" data-lv="lanjut"><span class="ex">S(f) = <span class="big-op">Σ</span><sub>m=−∞</sub><sup>∞</sup> R(m) · e<sup>−i2πfm/f<sub>s</sub></sup> / f<sub>s</sub>,&nbsp;&nbsp;&nbsp; R(m) = E[(x[n] − μ)(x[n+m] − μ)]</span><span class="lv">lanjutan · cukup tahu gunanya</span><span class="no">(3.1)</span></div>
 <p>S(f) tidak diketahui dan harus diestimasi dari rekaman berhingga. Seluruh Poin 3 adalah cara mengestimasinya dengan bias dan varians yang terkendali.</p>
 
 <h3 id="p3-2">3.2 Transformasi Fourier diskret</h3>
-<div class="eq"><span class="ex">X<sub>k</sub> = <span class="big-op">Σ</span><sub>n=0</sub><sup>L−1</sup> w[n] · (x[n] − x̄) · e<sup>−i 2π k n / L</sup>,&nbsp;&nbsp; k = 0, 1, …, L−1,&nbsp;&nbsp;&nbsp; f<sub>k</sub> = k · <span class="fr"><span>f<sub>s</sub></span><span>L</span></span></span><span class="no">(3.2)</span></div>
+<p class="gist" data-easy><b>Singkatnya:</b> DFT mengukur seberapa mirip sinyal dengan gelombang sinus di setiap frekuensi. Makin mirip, makin besar nilainya.</p>
+<div class="eq" data-lv="lanjut"><span class="ex">X<sub>k</sub> = <span class="big-op">Σ</span><sub>n=0</sub><sup>L−1</sup> w[n] · (x[n] − x̄) · e<sup>−i 2π k n / L</sup>,&nbsp;&nbsp; k = 0, 1, …, L−1,&nbsp;&nbsp;&nbsp; f<sub>k</sub> = k · <span class="fr"><span>f<sub>s</sub></span><span>L</span></span></span><span class="lv">lanjutan · cukup tahu gunanya</span><span class="no">(3.2)</span></div>
 <dl class="sym"><dt>X<sub>k</sub></dt><dd>koefisien Fourier kompleks bin ke-k; |X<sub>k</sub>| amplitudo, arg X<sub>k</sub> fase</dd><dt>w[n]</dt><dd>jendela (3.4)</dd><dt>x̄</dt><dd>rata-rata potongan (dikurangkan agar bin 0 tidak membocorkan daya DC)</dd><dt>e<sup>−iθ</sup></dt><dd>cos θ − i sin θ: korelasi potongan dengan kosinus dan sinus berfrekuensi f<sub>k</sub></dd></dl>
 <p>Untuk sinyal riil, X<sub>L−k</sub> = X<sub>k</sub>* (simetri konjugat), sehingga cukup bin k = 0 … L/2. <b>FFT</b> (Cooley–Tukey radix-2) menghitung (3.2) dalam O(L log<sub>2</sub> L) operasi, bukan O(L²); untuk L = 512 sekitar 4.600 lawan 262.000 perkalian kompleks. Implementasi di halaman ini adalah FFT radix-2 iteratif dengan permutasi bit-balik.</p>
 
 <h3 id="p3-3">3.3 Resolusi frekuensi</h3>
-<div class="eq"><span class="ex">Δf = <span class="fr"><span>f<sub>s</sub></span><span>L</span></span> = <span class="fr"><span>256</span><span>512</span></span> = 0,5 Hz,&nbsp;&nbsp; F = <span class="fr"><span>L</span><span>2</span></span> + 1 = 257 bin (0 … 128 Hz)</span><span class="no">(3.3)</span></div>
+<p class="gist" data-easy><b>Singkatnya:</b> Potongan 2 detik menghasilkan jarak antartitik 0,5 Hz, sehingga pita theta 4–8 Hz terwakili oleh 8 titik.</p>
+<div class="eq" data-lv="inti"><span class="ex">Δf = <span class="fr"><span>f<sub>s</sub></span><span>L</span></span> = <span class="fr"><span>256</span><span>512</span></span> = 0,5 Hz,&nbsp;&nbsp; F = <span class="fr"><span>L</span><span>2</span></span> + 1 = 257 bin (0 … 128 Hz)</span><span class="lv inti">inti · wajib paham</span><span class="no">(3.3)</span></div>
+<div class="mini" data-easy><b>Contoh hitung mini (3.3)</b> L = 512 → Δf = 256/512 = <b>0,5 Hz</b>, jadi titik spektrum berada di 0; 0,5; 1; …; 128 Hz (257 titik). Dengan potongan 1 detik (L = 256), Δf = 1 Hz dan pita theta [4, 8) hanya terwakili 4 titik (4, 5, 6, 7 Hz).</div><!--/mini-->
 <p>Δf adalah jarak antar-bin; resolusi efektif (kemampuan memisahkan dua puncak) dibatasi lebar lobus utama jendela, untuk Hann 4 bin = 2 Hz (lebar null-ke-null) atau ±1,44 bin pada −6 dB. Memperpanjang L memperhalus Δf tetapi mengurangi jumlah potongan yang dapat dirata-rata (3.6). Dengan L = 512, pita theta [4, 8) memuat 8 bin (4,0 … 7,5 Hz), alpha [8, 13) 10 bin (8,0 … 12,5 Hz), dan daya total [1, 40) 78 bin.</p>
 
 <h3 id="p3-4">3.4 Kebocoran spektral dan jendela Hann</h3>
+<p class="gist" data-easy><b>Singkatnya:</b> Memotong sinyal secara tiba-tiba menimbulkan “bocoran” ke frekuensi lain. Jendela Hann melunakkan kedua ujung potongan untuk mengurangi bocoran itu.</p>
 <p>DFT memperlakukan potongan sepanjang L sebagai satu periode sinyal periodik. Bila ujung-ujungnya tidak bersambung, terjadi diskontinuitas yang menyebarkan daya ke seluruh bin (<i>spectral leakage</i>). Mengalikan dengan jendela yang meruncing ke nol di tepi menekan diskontinuitas itu. Jendela Hann periodik:</p>
-<div class="eq"><span class="ex">w[n] = 0,5 − 0,5 · cos( <span class="fr"><span>2π n</span><span>L</span></span> ),&nbsp;&nbsp; n = 0 … L−1</span><span class="no">(3.4)</span></div>
+<div class="eq" data-lv="lanjut"><span class="ex">w[n] = 0,5 − 0,5 · cos( <span class="fr"><span>2π n</span><span>L</span></span> ),&nbsp;&nbsp; n = 0 … L−1</span><span class="lv">lanjutan · cukup tahu gunanya</span><span class="no">(3.4)</span></div>
 <div class="scroll"><table class="small"><thead><tr><th>Sifat</th><th>Jendela persegi (tanpa jendela)</th><th>Hann</th></tr></thead><tbody>
 <tr><td>Lebar lobus utama (null-ke-null)</td><td>2 bin</td><td>4 bin</td></tr>
 <tr><td>Lobus samping tertinggi</td><td>−13 dB</td><td>−31 dB</td></tr>
@@ -654,33 +773,40 @@ textarea{width:100%;min-height:140px;font:13px/1.4 ui-monospace,monospace;border
 <p>Spektrum EEG memiliki rentang dinamis besar (daya &lt; 4 Hz dapat ratusan kali daya beta). Tanpa jendela, kebocoran dari frekuensi rendah dapat mengangkat estimasi di pita theta–alpha; Hann menukar sedikit resolusi dengan penekanan kebocoran yang jauh lebih baik. Versi <i>periodik</i> (pembagi L, bukan L−1) dipakai karena sifatnya tepat untuk analisis DFT dan sama dengan bawaan SciPy dan MNE.</p>
 
 <h3 id="p3-5">3.5 Periodogram dan skala densitas</h3>
-<div class="eq"><span class="ex">P̂<sub>j</sub>(f<sub>k</sub>) = c<sub>k</sub> · <span class="fr"><span>|X<sub>k</sub>|<sup>2</sup></span><span>f<sub>s</sub> · U</span></span>,&nbsp;&nbsp; U = <span class="big-op">Σ</span><sub>n</sub> w[n]<sup>2</sup>,&nbsp;&nbsp; c<sub>k</sub> = 2 untuk 0 &lt; k &lt; L/2;&nbsp; 1 untuk k = 0, L/2</span><span class="no">(3.5)</span></div>
+<p class="gist" data-easy><b>Singkatnya:</b> Periodogram adalah spektrum dari satu potongan. Satuannya dibuat µV²/Hz agar bisa dibandingkan walau panjang potongannya berbeda.</p>
+<div class="eq" data-lv="lanjut"><span class="ex">P̂<sub>j</sub>(f<sub>k</sub>) = c<sub>k</sub> · <span class="fr"><span>|X<sub>k</sub>|<sup>2</sup></span><span>f<sub>s</sub> · U</span></span>,&nbsp;&nbsp; U = <span class="big-op">Σ</span><sub>n</sub> w[n]<sup>2</sup>,&nbsp;&nbsp; c<sub>k</sub> = 2 untuk 0 &lt; k &lt; L/2;&nbsp; 1 untuk k = 0, L/2</span><span class="lv">lanjutan · cukup tahu gunanya</span><span class="no">(3.5)</span></div>
 <dl class="sym"><dt>P̂<sub>j</sub></dt><dd>periodogram berjendela (<i>modified periodogram</i>) potongan ke-j, µV²/Hz</dd><dt>f<sub>s</sub> · U</dt><dd>normalisasi sehingga luas di bawah kurva sama dengan varians potongan, dan energi yang diredam jendela dikompensasi</dd><dt>c<sub>k</sub></dt><dd>faktor 2 menjumlahkan frekuensi negatif ke frekuensi positif (spektrum satu sisi); DC dan Nyquist tidak berpasangan</dd></dl>
 <p>Satuan densitas (µV²/Hz) tidak bergantung pada L, sehingga spektrum dari panjang potongan atau alat berbeda dapat dibandingkan. Daya dalam suatu pita diperoleh dengan mengintegrasikan densitas atas frekuensi (Poin 4).</p>
 
 <h3 id="p3-6">3.6 Metode Welch</h3>
+<p class="gist" data-easy><b>Singkatnya:</b> Spektrum satu potongan sangat bergerigi. Merata-ratakan ratusan potongan (metode Welch) menghasilkan kurva yang halus dan bisa dipercaya.</p>
 <p>Periodogram satu potongan adalah estimator yang <b>tidak konsisten</b>: untuk sinyal Gaussian, P̂(f)/S(f) berdistribusi kira-kira χ²<sub>2</sub>/2, sehingga simpangan bakunya sama dengan nilainya sendiri (koefisien variasi ≈ 1), dan tidak mengecil walau L diperbesar. Welch (1967) merata-ratakan periodogram dari K<sub>pakai</sub> potongan yang tumpang-tindih:</p>
-<div class="eq"><span class="ex">P(f<sub>k</sub>) = <span class="fr"><span>1</span><span>K<sub>pakai</sub></span></span> <span class="big-op">Σ</span><sub>j ∈ 𝒦</sub> P̂<sub>j</sub>(f<sub>k</sub>),&nbsp;&nbsp;&nbsp; <span class="fr"><span>SD[P(f)]</span><span>S(f)</span></span> ≈ <span class="fr"><span>1</span><span><span class="sq">√<span class="rt">K<sub>ef</sub></span></span></span></span></span><span class="no">(3.6)</span></div>
+<div class="eq" data-lv="inti"><span class="ex">P(f<sub>k</sub>) = <span class="fr"><span>1</span><span>K<sub>pakai</sub></span></span> <span class="big-op">Σ</span><sub>j ∈ 𝒦</sub> P̂<sub>j</sub>(f<sub>k</sub>),&nbsp;&nbsp;&nbsp; <span class="fr"><span>SD[P(f)]</span><span>S(f)</span></span> ≈ <span class="fr"><span>1</span><span><span class="sq">√<span class="rt">K<sub>ef</sub></span></span></span></span></span><span class="lv inti">inti · wajib paham</span><span class="no">(3.6)</span></div>
 <dl class="sym"><dt>𝒦</dt><dd>himpunan potongan yang diterima di Poin 2</dd><dt>K<sub>ef</sub></dt><dd>jumlah potongan independen ekuivalen; untuk Hann dengan tumpang-tindih 50%, K<sub>ef</sub> ≈ 0,95 K bila semua potongan berurutan dipakai</dd></dl>
+<div class="mini" data-easy><b>Contoh hitung mini (3.6)</b> Tiga potongan memberi daya di 10 Hz sebesar 6, 9, dan 3 µV²/Hz. Hasil Welch = (6 + 9 + 3)/3 = <b>6 µV²/Hz</b>. Pada data asli yang dirata-ratakan bukan 3, melainkan sekitar 280 potongan per rekaman.</div><!--/mini-->
 <p>Dengan ±280 potongan, koefisien variasi per bin turun dari ≈ 1 menjadi ≈ 0,06; daya pita yang menjumlahkan beberapa bin lebih stabil lagi. Harga yang dibayar adalah resolusi (ditentukan L, bukan panjang rekaman). Karena potongan yang ditolak dikeluarkan dari rata-rata, PSD hanya mewakili interval bersih rekaman.</p>
 <p><b>Validasi.</b> Untuk potongan yang sama, implementasi ini identik dengan <code>scipy.signal.welch</code> (selisih maksimum &lt; 10<sup>−14</sup> relatif).</p>
 
 <h3 id="p3-7">3.7 Teorema Parseval</h3>
-<div class="eq"><span class="ex"><span class="big-op">Σ</span><sub>k=0</sub><sup>L/2</sup> P(f<sub>k</sub>) · Δf ≈ <span class="fr"><span>1</span><span>N</span></span> <span class="big-op">Σ</span><sub>n</sub> (x[n] − x̄)<sup>2</sup></span><span class="no">(3.7)</span></div>
+<p class="gist" data-easy><b>Singkatnya:</b> Pemeriksaan kebenaran: total daya di spektrum harus sama dengan varians sinyal di domain waktu.</p>
+<div class="eq" data-lv="lanjut"><span class="ex"><span class="big-op">Σ</span><sub>k=0</sub><sup>L/2</sup> P(f<sub>k</sub>) · Δf ≈ <span class="fr"><span>1</span><span>N</span></span> <span class="big-op">Σ</span><sub>n</sub> (x[n] − x̄)<sup>2</sup></span><span class="lv">lanjutan · cukup tahu gunanya</span><span class="no">(3.7)</span></div>
 <p>Luas di bawah PSD sama dengan varians sinyal. Spektrum tidak menambah atau mengurangi daya, hanya mendistribusikannya ke frekuensi. Inilah dasar menghitung daya pita sebagai luas (penjumlahan bin × Δf) di Poin 4. Kesamaannya tidak eksak karena pengaruh jendela dan perataan potongan.</p>
 
 <h3 id="p3-8">3.8 Bentuk spektrum EEG</h3>
+<p class="gist" data-easy><b>Singkatnya:</b> Spektrum EEG menurun dari frekuensi rendah ke tinggi, dengan “bukit” alpha di sekitar 10 Hz saat mata tertutup.</p>
 <p>PSD EEG istirahat terdiri dari komponen <b>aperiodik</b> yang menurun kira-kira mengikuti 1/f<sup>χ</sup> (eksponen χ ≈ 1–2) dan komponen <b>periodik</b> berupa puncak di atasnya, terutama puncak alpha di sekitar 8–12 Hz pada kanal posterior saat mata tertutup. Implikasinya: (1) daya “theta” dan “alpha” yang dihitung sebagai luas pita memuat komponen aperiodik juga, sehingga perubahan kemiringan spektrum dapat terbaca sebagai perubahan daya pita; (2) daya relatif bergantung pada seluruh rentang penyebut, termasuk frekuensi rendah yang sensitif terhadap filter alat (3.9). Pemisahan periodik–aperiodik (misalnya FOOOF/specparam) tidak dilakukan di sini dan menjadi rekomendasi (Poin 7).</p>
 
 <h3 id="p3-9">3.9 Rata-rata kelompok dan indeks frekuensi rendah</h3>
+<p class="gist" data-easy><b>Singkatnya:</b> Spektrum dirata-ratakan per kelompok dalam skala log agar orang dengan sinyal sangat besar tidak mendominasi. Indeks LF memeriksa bagian di bawah 3 Hz yang dipengaruhi alat.</p>
 <p>Spektrum kelompok dirata-rata pada skala log<sub>10</sub>, karena daya antar-subjek berbeda hingga satu orde besaran dan berdistribusi miring:</p>
-<div class="eq"><span class="ex">m<sub>G</sub>(f) = <span class="fr"><span>1</span><span>n<sub>G</sub></span></span> <span class="big-op">Σ</span><sub>s∈G</sub> log<sub>10</sub> P̄<sub>s</sub>(f),&nbsp;&nbsp; SE<sub>G</sub>(f) = <span class="fr"><span>SD<sub>s∈G</sub>[log<sub>10</sub> P̄<sub>s</sub>(f)]</span><span><span class="sq">√<span class="rt">n<sub>G</sub></span></span></span></span>,&nbsp;&nbsp; rasio<sub>D/H</sub> = 10<sup>m<sub>D</sub> − m<sub>H</sub></sup></span><span class="no">(3.8)</span></div>
+<div class="eq" data-lv="lanjut"><span class="ex">m<sub>G</sub>(f) = <span class="fr"><span>1</span><span>n<sub>G</sub></span></span> <span class="big-op">Σ</span><sub>s∈G</sub> log<sub>10</sub> P̄<sub>s</sub>(f),&nbsp;&nbsp; SE<sub>G</sub>(f) = <span class="fr"><span>SD<sub>s∈G</sub>[log<sub>10</sub> P̄<sub>s</sub>(f)]</span><span><span class="sq">√<span class="rt">n<sub>G</sub></span></span></span></span>,&nbsp;&nbsp; rasio<sub>D/H</sub> = 10<sup>m<sub>D</sub> − m<sub>H</sub></sup></span><span class="lv">lanjutan · cukup tahu gunanya</span><span class="no">(3.8)</span></div>
 <dl class="sym"><dt>P̄<sub>s</sub>(f)</dt><dd>PSD subjek s dirata-rata atas 19 kanal</dd><dt>m<sub>G</sub></dt><dd>rerata log kelompok G (setara log rerata geometrik)</dd><dt>rasio<sub>D/H</sub></dt><dd>perbandingan rerata geometrik spektrum MDD terhadap sehat</dd></dl>
 <p>Untuk memeriksa perbedaan pengaturan alat, dihitung indeks bentuk spektrum frekuensi rendah per subjek:</p>
-<div class="eq"><span class="ex">LF<sub>s</sub> = log<sub>10</sub> <span class="fr"><span>P̄<sub>s</sub>(1 Hz)</span><span>P̄<sub>s</sub>(3 Hz)</span></span></span><span class="no">(3.9)</span></div>
+<div class="eq" data-lv="lanjut"><span class="ex">LF<sub>s</sub> = log<sub>10</sub> <span class="fr"><span>P̄<sub>s</sub>(1 Hz)</span><span>P̄<sub>s</sub>(3 Hz)</span></span></span><span class="lv">lanjutan · cukup tahu gunanya</span><span class="no">(3.9)</span></div>
 <p>Pada EEG dengan filter lolos-tinggi 0,1–0,5 Hz, daya di 1 Hz umumnya melebihi daya di 3 Hz (LF &gt; 0). Nilai negatif menunjukkan frekuensi rendah tertekan, misalnya karena konstanta waktu filter yang lebih pendek. Perbedaan LF yang sistematis antarkelompok (diuji Mann–Whitney) mengindikasikan perbedaan instrumen atau pengaturan, bukan fisiologi.</p>
 
 <h3 id="p3-10">3.10 Spektrum pada data</h3>
+<p class="gist" data-easy><b>Singkatnya:</b> Garis hijau-biru = sehat, magenta = depresi. Daerah berbayang menunjukkan ketidakpastian rata-ratanya.</p>
 <div class="live"><span class="lt">Hasil pada data</span><div id="o3"></div></div>
 
 <h3 id="p3-11">3.11 Pertanyaan penguji</h3>
@@ -720,18 +846,34 @@ textarea{width:100%;min-height:140px;font:13px/1.4 ui-monospace,monospace;border
 <nav class="toc" aria-label="Isi poin 4"><b>Isi</b>
 <a href="#p4-1">4.1 Daya pita absolut</a><a href="#p4-2">4.2 Daya relatif</a><a href="#p4-3">4.3 Agregasi kanal dan area</a><a href="#p4-4">4.4 Rasio theta/alpha</a><a href="#p4-5">4.5 Asimetri alpha frontal</a><a href="#p4-6">4.6 Frekuensi puncak alpha</a><a href="#p4-7">4.7 Frekuensi pusat alpha</a><a href="#p4-8">4.8 Transformasi logaritma</a><a href="#p4-9">4.9 Ringkasan fitur dan hipotesis</a><a href="#p4-10">4.10 Fitur pada data</a><a href="#p4-11">4.11 Pertanyaan penguji</a><a href="#p4-12">4.12 Butir kunci</a></nav>
 
+
+
+
+
+<!--pemula--><div class="easy" data-easy><p class="ek">Untuk pemula · mulai dari sini</p>
+<p><b>Pengibaratan.</b> Dari rapor lengkap, kita hanya mencatat beberapa angka ringkas: rata-rata, nilai tertinggi, selisih dua mata pelajaran. Dari spektrum lengkap pun kita hanya mencatat beberapa angka ringkas yang disebut fitur.</p>
+<p><b>Yang dikerjakan, dalam bahasa sehari-hari:</b></p><ol><li>Jumlahkan daya di pita theta (4–8 Hz) dan alpha (8–13 Hz): daya absolut.</li><li>Bagi dengan daya total 1–40 Hz: daya relatif (persen).</li><li>Rata-ratakan kanal per area kepala: frontal, sentral, parietal, oksipital.</li><li>Hitung rasio theta/alpha dan beda alpha kanan–kiri dahi (FAA).</li><li>Cari letak puncak alpha (PAF) dan titik beratnya (CoG).</li></ol>
+<p class="ilist"><b>Rumus inti di poin ini:</b> (4.1), (4.2), (4.3), (4.4), (4.5). Rumus ini punya contoh hitung mini. Rumus lain bertanda <i>lanjutan</i>: cukup pahami gunanya dari baris “Singkatnya”.</p><p><b>Istilah penting</b></p><dl class="gl"><dt>Daya absolut</dt><dd>luas di bawah kurva spektrum pada satu pita (µV²)</dd><dt>Daya relatif</dt><dd>daya pita sebagai persen dari daya total</dd><dt>FAA</dt><dd><i>frontal alpha asymmetry</i>: ln alpha F4 − ln alpha F3</dd><dt>PAF</dt><dd><i>peak alpha frequency</i>: frekuensi tempat alpha paling kuat (sekitar 10 Hz)</dd><dt>CoG</dt><dd><i>center of gravity</i>: frekuensi rata-rata berbobot di pita alpha</dd><dt>ln / log</dt><dd>logaritma; mengubah perkalian menjadi penjumlahan dan meratakan data yang sangat miring</dd></dl>
+</div><!--/pemula-->
+
 <h3 id="p4-1">4.1 Daya pita absolut</h3>
+<p class="gist" data-easy><b>Singkatnya:</b> Daya pita adalah luas di bawah kurva spektrum pada rentang pita itu, misalnya 8–13 Hz untuk alpha.</p>
 <p>Daya dalam pita [a, b) adalah integral PSD atas pita tersebut, diaproksimasi dengan jumlah Riemann:</p>
-<div class="eq"><span class="ex">D<sub>c</sub>[a, b) = <span class="big-op">∫</span><sub>a</sub><sup>b</sup> S<sub>c</sub>(f) df ≈ <span class="big-op">Σ</span><sub>k : a ≤ f<sub>k</sub> &lt; b</sub> P<sub>c</sub>(f<sub>k</sub>) · Δf&nbsp;&nbsp;&nbsp; [µV²]</span><span class="no">(4.1)</span></div>
+<div class="eq" data-lv="inti"><span class="ex">D<sub>c</sub>[a, b) = <span class="big-op">∫</span><sub>a</sub><sup>b</sup> S<sub>c</sub>(f) df ≈ <span class="big-op">Σ</span><sub>k : a ≤ f<sub>k</sub> &lt; b</sub> P<sub>c</sub>(f<sub>k</sub>) · Δf&nbsp;&nbsp;&nbsp; [µV²]</span><span class="lv inti">inti · wajib paham</span><span class="no">(4.1)</span></div>
 <dl class="sym"><dt>D<sub>c</sub>[a, b)</dt><dd>daya absolut kanal c pada pita [a, b)</dd><dt>[a, b)</dt><dd>selang setengah terbuka: f = a termasuk, f = b tidak, sehingga bin batas 8 Hz hanya dihitung sekali (masuk alpha)</dd></dl>
+<div class="mini" data-easy><b>Contoh hitung mini (4.1)</b> Spektrum di 10 titik alpha (8; 8,5; …; 12,5 Hz) bernilai 2, 3, 5, 8, 10, 8, 5, 3, 2, 2 µV²/Hz. Jumlahnya 48, dikali Δf = 0,5 Hz: D = <b>24 µV²</b>.</div><!--/mini-->
 <p>Dengan Δf = 0,5 Hz, theta = Σ 8 bin (4,0…7,5 Hz), alpha = Σ 10 bin (8,0…12,5 Hz), total = Σ 78 bin (1,0…39,5 Hz). Karena tiap bin dengan jendela Hann mewakili energi dari ±1 bin di sekitarnya, batas pita efektif sedikit lebih lebar daripada batas nominal; ini berlaku sama untuk semua subjek.</p>
 
 <h3 id="p4-2">4.2 Daya relatif</h3>
-<div class="eq"><span class="ex">D<sup>rel</sup><sub>c</sub>[a, b) = 100 · <span class="fr"><span>D<sub>c</sub>[a, b)</span><span>D<sub>c</sub>[1, 40)</span></span>&nbsp;&nbsp;&nbsp; [%]</span><span class="no">(4.2)</span></div>
+<p class="gist" data-easy><b>Singkatnya:</b> Daya relatif adalah persentase daya pita terhadap daya total 1–40 Hz. Cara ini menghilangkan perbedaan “volume” antarorang, misalnya akibat tebal tengkorak.</p>
+<div class="eq" data-lv="inti"><span class="ex">D<sup>rel</sup><sub>c</sub>[a, b) = 100 · <span class="fr"><span>D<sub>c</sub>[a, b)</span><span>D<sub>c</sub>[1, 40)</span></span>&nbsp;&nbsp;&nbsp; [%]</span><span class="lv inti">inti · wajib paham</span><span class="no">(4.2)</span></div>
+<div class="mini" data-easy><b>Contoh hitung mini (4.2)</b> Bila daya total 1–40 Hz = 80 µV² dan daya alpha 24 µV², alpha relatif = 100 × 24/80 = <b>30%</b>.</div><!--/mini-->
 <p>Bila seluruh spektrum subjek dikalikan faktor g (impedansi, ketebalan tengkorak, penguatan), D<sup>rel</sup> tidak berubah karena g saling meniadakan. Daya relatif karenanya lebih sebanding antar-subjek dan antar-alat. Kelemahannya: daya relatif bersifat <b>komposisional</b>; kenaikan daya di pita lain (misalnya beta atau &lt; 4 Hz) menurunkan persentase theta dan alpha walaupun daya keduanya tetap. Rentang penyebut [1, 40) Hz dipilih untuk menghindari hanyutan &lt; 1 Hz dan EMG serta derau 50 Hz di atas 40 Hz.</p>
 
 <h3 id="p4-3">4.3 Agregasi kanal dan area</h3>
-<div class="eq"><span class="ex">F<sub>s</sub> = <span class="fr"><span>1</span><span>|𝒞|</span></span> <span class="big-op">Σ</span><sub>c∈𝒞</sub> F<sub>s,c</sub>,&nbsp;&nbsp;&nbsp; 𝒞 = semua kanal kecuali Fp1, Fp2&nbsp; (|𝒞| = 17)</span><span class="no">(4.3)</span></div>
+<p class="gist" data-easy><b>Singkatnya:</b> Kanal yang berdekatan digabung per area agar jumlah angka tidak terlalu banyak. Fp1 dan Fp2 tidak dipakai karena paling terganggu kedipan.</p>
+<div class="eq" data-lv="inti"><span class="ex">F<sub>s</sub> = <span class="fr"><span>1</span><span>|𝒞|</span></span> <span class="big-op">Σ</span><sub>c∈𝒞</sub> F<sub>s,c</sub>,&nbsp;&nbsp;&nbsp; 𝒞 = semua kanal kecuali Fp1, Fp2&nbsp; (|𝒞| = 17)</span><span class="lv inti">inti · wajib paham</span><span class="no">(4.3)</span></div>
+<div class="mini" data-easy><b>Contoh hitung mini (4.3)</b> Alpha relatif O1 = 40% dan O2 = 44%, sehingga area oksipital = (40 + 44)/2 = <b>42%</b>.</div><!--/mini-->
 <p>Fp1 dan Fp2 terletak tepat di atas orbita dan paling terkontaminasi sisa artefak okular yang lolos ambang, sehingga dikecualikan dari rata-rata global dan rata-rata area. Rata-rata per area memakai himpunan kanal berikut:</p>
 <div class="scroll"><table class="small"><thead><tr><th>Area</th><th>Kanal</th><th>Catatan</th></tr></thead><tbody>
 <tr><td>Frontal (F)</td><td>F7, F3, Fz, F4, F8</td><td>Fp dikecualikan</td></tr>
@@ -740,28 +882,36 @@ textarea{width:100%;min-height:140px;font:13px/1.4 ui-monospace,monospace;border
 <tr><td>Oksipital (O)</td><td>O1, O2</td><td>lokasi alpha istirahat terbesar</td></tr></tbody></table></div>
 
 <h3 id="p4-4">4.4 Rasio theta/alpha</h3>
-<div class="eq"><span class="ex">TAR<sub>s</sub> = <span class="fr"><span><span class="fr"><span>1</span><span>|𝒞|</span></span><span class="big-op">Σ</span><sub>c</sub> D<sub>s,c</sub>[4, 8)</span><span><span class="fr"><span>1</span><span>|𝒞|</span></span><span class="big-op">Σ</span><sub>c</sub> D<sub>s,c</sub>[8, 13)</span></span></span><span class="no">(4.4)</span></div>
+<p class="gist" data-easy><b>Singkatnya:</b> Rasio theta/alpha membandingkan gelombang lambat dengan alpha dalam satu angka.</p>
+<div class="eq" data-lv="inti"><span class="ex">TAR<sub>s</sub> = <span class="fr"><span><span class="fr"><span>1</span><span>|𝒞|</span></span><span class="big-op">Σ</span><sub>c</sub> D<sub>s,c</sub>[4, 8)</span><span><span class="fr"><span>1</span><span>|𝒞|</span></span><span class="big-op">Σ</span><sub>c</sub> D<sub>s,c</sub>[8, 13)</span></span></span><span class="lv inti">inti · wajib paham</span><span class="no">(4.4)</span></div>
+<div class="mini" data-easy><b>Contoh hitung mini (4.4)</b> Rerata theta 12 µV² dan rerata alpha 24 µV², sehingga TAR = 12/24 = <b>0,5</b>: daya theta separuh daya alpha.</div><!--/mini-->
 <p>Rasio dari rata-rata (bukan rata-rata rasio per kanal), sehingga kanal berdaya besar tidak didominasi oleh kanal yang penyebutnya kecil. TAR invarian terhadap faktor penguatan dan menggambarkan pergeseran distribusi daya ke frekuensi lambat; peningkatannya dikaitkan dengan kantuk dan perlambatan kortikal.</p>
 
 <h3 id="p4-5">4.5 Asimetri alpha frontal (FAA)</h3>
-<div class="eq"><span class="ex">FAA<sub>s</sub> = ln D<sub>s,F4</sub>[8, 13) − ln D<sub>s,F3</sub>[8, 13) = ln <span class="fr"><span>α<sub>F4</sub></span><span>α<sub>F3</sub></span></span></span><span class="no">(4.5)</span></div>
+<p class="gist" data-easy><b>Singkatnya:</b> FAA adalah beda alpha dahi kanan dan kiri (F4 dan F3) dalam skala log. Hipotesis lama menyebut pasien depresi punya pola asimetri tertentu.</p>
+<div class="eq" data-lv="inti"><span class="ex">FAA<sub>s</sub> = ln D<sub>s,F4</sub>[8, 13) − ln D<sub>s,F3</sub>[8, 13) = ln <span class="fr"><span>α<sub>F4</sub></span><span>α<sub>F3</sub></span></span></span><span class="lv inti">inti · wajib paham</span><span class="no">(4.5)</span></div>
+<div class="mini" data-easy><b>Contoh hitung mini (4.5)</b> α<sub>F4</sub> = 6 µV², α<sub>F3</sub> = 5 µV², sehingga FAA = ln(6/5) = ln 1,2 ≈ <b>0,18</b>. Positif berarti alpha kanan lebih besar daripada kiri; nol berarti seimbang.</div><!--/mini-->
 <p>Alpha dianggap berbanding terbalik dengan aktivitas kortikal. FAA &gt; 0 berarti alpha kanan lebih besar, yaitu aktivitas frontal <b>kiri</b> relatif lebih tinggi. Model Davidson memprediksi MDD memiliki aktivitas frontal kiri relatif rendah, sehingga FAA lebih kecil atau negatif. Logaritma membuat ukuran ini simetris (pertukaran kiri–kanan hanya mengubah tanda) dan invarian terhadap penguatan bersama. FAA dihitung dengan referensi yang dipilih; referensi telinga terhubung adalah salah satu referensi yang paling umum dalam literatur FAA.</p>
 
 <h3 id="p4-6">4.6 Frekuensi puncak alpha (PAF)</h3>
+<p class="gist" data-easy><b>Singkatnya:</b> PAF adalah frekuensi tempat bukit alpha paling tinggi. Letaknya dihitung lebih halus dari 0,5 Hz dengan mencocokkan sebuah parabola.</p>
 <p>PAF dicari pada spektrum rata-rata kanal posterior P̄<sub>post</sub>(f) (O1, O2, P3, P4, Pz) dalam [7, 13] Hz. Bin maksimum k* hanya diterima bila merupakan puncak sejati (bukan di tepi rentang). Posisinya diperhalus dengan interpolasi parabola melalui tiga titik:</p>
-<div class="eq"><span class="ex">δ = <span class="fr"><span>1</span><span>2</span></span> · <span class="fr"><span>P<sub>k*−1</sub> − P<sub>k*+1</sub></span><span>P<sub>k*−1</sub> − 2P<sub>k*</sub> + P<sub>k*+1</sub></span></span>,&nbsp;&nbsp;&nbsp; PAF = (k* + δ) · Δf,&nbsp;&nbsp; |δ| ≤ ½</span><span class="no">(4.6)</span></div>
+<div class="eq" data-lv="lanjut"><span class="ex">δ = <span class="fr"><span>1</span><span>2</span></span> · <span class="fr"><span>P<sub>k*−1</sub> − P<sub>k*+1</sub></span><span>P<sub>k*−1</sub> − 2P<sub>k*</sub> + P<sub>k*+1</sub></span></span>,&nbsp;&nbsp;&nbsp; PAF = (k* + δ) · Δf,&nbsp;&nbsp; |δ| ≤ ½</span><span class="lv">lanjutan · cukup tahu gunanya</span><span class="no">(4.6)</span></div>
 <p>Turunan: parabola p(u) = A u² + B u + C melalui (−1, P<sub>k*−1</sub>), (0, P<sub>k*</sub>), (1, P<sub>k*+1</sub>) memberi A = (P<sub>k*−1</sub> − 2P<sub>k*</sub> + P<sub>k*+1</sub>)/2 dan B = (P<sub>k*+1</sub> − P<sub>k*−1</sub>)/2; puncaknya di u = −B/(2A) = δ. Tanpa interpolasi PAF terkuantisasi ke kelipatan 0,5 Hz, kasar dibanding perbedaan antar-subjek (±0,5–1 Hz). Bila maksimum berada di tepi rentang, PAF tidak terdefinisi (dikosongkan).</p>
 
 <h3 id="p4-7">4.7 Frekuensi pusat alpha (CoG)</h3>
-<div class="eq"><span class="ex">CoG = <span class="fr"><span><span class="big-op">Σ</span><sub>7 ≤ f<sub>k</sub> ≤ 13</sub> f<sub>k</sub> · P̄<sub>post</sub>(f<sub>k</sub>)</span><span><span class="big-op">Σ</span><sub>7 ≤ f<sub>k</sub> ≤ 13</sub> P̄<sub>post</sub>(f<sub>k</sub>)</span></span></span><span class="no">(4.7)</span></div>
+<p class="gist" data-easy><b>Singkatnya:</b> CoG adalah “titik berat” bukit alpha. Nilainya lebih stabil daripada PAF karena memakai seluruh pita, bukan satu titik puncak.</p>
+<div class="eq" data-lv="lanjut"><span class="ex">CoG = <span class="fr"><span><span class="big-op">Σ</span><sub>7 ≤ f<sub>k</sub> ≤ 13</sub> f<sub>k</sub> · P̄<sub>post</sub>(f<sub>k</sub>)</span><span><span class="big-op">Σ</span><sub>7 ≤ f<sub>k</sub> ≤ 13</sub> P̄<sub>post</sub>(f<sub>k</sub>)</span></span></span><span class="lv">lanjutan · cukup tahu gunanya</span><span class="no">(4.7)</span></div>
 <p>Rerata frekuensi berbobot daya (momen pertama spektrum dalam rentang). Lebih stabil daripada PAF pada spektrum tanpa puncak jelas atau dengan puncak ganda, tetapi dipengaruhi kemiringan komponen aperiodik di dalam rentang.</p>
 
 <h3 id="p4-8">4.8 Transformasi logaritma</h3>
+<p class="gist" data-easy><b>Singkatnya:</b> Daya antarorang bisa berbeda puluhan kali lipat. Logaritma membuat sebarannya lebih simetris sehingga cocok untuk uji statistik.</p>
 <p>Daya absolut dan TAR bernilai positif dengan distribusi miring kanan (kira-kira log-normal). Untuk inferensi parametrik keduanya ditransformasi:</p>
-<div class="eq"><span class="ex">y = ln x,&nbsp;&nbsp; ȳ<sub>D</sub> − ȳ<sub>H</sub> = ln <span class="fr"><span>GM<sub>D</sub></span><span>GM<sub>H</sub></span></span>,&nbsp;&nbsp; GM = exp(ȳ)</span><span class="no">(4.8)</span></div>
+<div class="eq" data-lv="lanjut"><span class="ex">y = ln x,&nbsp;&nbsp; ȳ<sub>D</sub> − ȳ<sub>H</sub> = ln <span class="fr"><span>GM<sub>D</sub></span><span>GM<sub>H</sub></span></span>,&nbsp;&nbsp; GM = exp(ȳ)</span><span class="lv">lanjutan · cukup tahu gunanya</span><span class="no">(4.8)</span></div>
 <p>Selisih rata-rata pada skala ln sama dengan log rasio rerata geometrik, sehingga efek dilaporkan sebagai rasio (misalnya ×1,12 berarti MDD 12% lebih tinggi). Daya relatif (%) dan FAA, PAF, CoG mendekati simetris dan dianalisis pada skala asli.</p>
 
 <h3 id="p4-9">4.9 Ringkasan fitur dan hipotesis</h3>
+<p class="gist" data-easy><b>Singkatnya:</b> Tabel ini merangkum semua fitur dan arah perbedaan yang diduga literatur.</p>
 <div class="scroll"><table class="small"><thead><tr><th>Fitur</th><th>Definisi</th><th>Satuan</th><th>Skala uji</th><th>Arah dugaan pada MDD</th></tr></thead><tbody>
 <tr><td>Theta relatif</td><td>(4.2) pita [4, 8), rata-rata 17 kanal</td><td>%</td><td>asli</td><td>lebih tinggi (theta frontal)</td></tr>
 <tr><td>Alpha relatif</td><td>(4.2) pita [8, 13), rata-rata 17 kanal</td><td>%</td><td>asli</td><td>lebih tinggi (hipoaktivasi)</td></tr>
@@ -774,6 +924,7 @@ textarea{width:100%;min-height:140px;font:13px/1.4 ui-monospace,monospace;border
 <p><b>Fitur untuk model (16):</b> theta dan alpha relatif global, ln TAR, FAA, PAF, CoG, ln theta absolut, ln alpha absolut, dan theta serta alpha relatif pada keempat area. Fitur yang kosong pada lebih dari 20% subjek otomatis dikeluarkan dari model.</p>
 
 <h3 id="p4-10">4.10 Fitur pada data</h3>
+<p class="gist" data-easy><b>Singkatnya:</b> Pilih satu rekaman untuk melihat hitungan fiturnya langkah demi langkah. Tabel di bawahnya berisi semua fitur semua subjek dan bisa diunduh sebagai CSV.</p>
 <div class="live"><span class="lt">Hasil pada data</span>
 <div class="ctl noprint">
  <label>Theta mulai (Hz)<input id="t1" type="number" step="0.5" value="4"></label>
@@ -822,7 +973,18 @@ textarea{width:100%;min-height:140px;font:13px/1.4 ui-monospace,monospace;border
 <nav class="toc" aria-label="Isi poin 5"><b>Isi</b>
 <a href="#p5-1">5.1 Logika uji hipotesis</a><a href="#p5-2">5.2 Statistik deskriptif</a><a href="#p5-3">5.3 Uji-t Welch</a><a href="#p5-4">5.4 Nilai p dan interval kepercayaan</a><a href="#p5-5">5.5 Besar efek: Cohen's d</a><a href="#p5-6">5.6 Uji Mann–Whitney U</a><a href="#p5-7">5.7 Perbandingan berganda: FDR</a><a href="#p5-8">5.8 Daya uji</a><a href="#p5-9">5.9 Simulasi: p, d, dan n</a><a href="#p5-10">5.10 Hasil pada data</a><a href="#p5-11">5.11 Pertanyaan penguji</a><a href="#p5-12">5.12 Butir kunci</a></nav>
 
+
+
+
+
+<!--pemula--><div class="easy" data-easy><p class="ek">Untuk pemula · mulai dari sini</p>
+<p><b>Pengibaratan.</b> Dua kelas ujian rata-ratanya 75 dan 78. Apakah kelas kedua memang lebih pintar, atau hanya kebetulan? Statistik menjawabnya dengan menimbang tiga hal: seberapa besar bedanya, seberapa tersebar nilainya, dan berapa banyak siswanya.</p>
+<p><b>Yang dikerjakan, dalam bahasa sehari-hari:</b></p><ol><li>Ringkas setiap fitur per kelompok: rata-rata dan simpangan baku.</li><li>Hitung t dan p dengan uji-t Welch.</li><li>Hitung besar efek d beserta rentang kepercayaannya.</li><li>Periksa ulang dengan Mann–Whitney, uji yang hanya memakai peringkat.</li><li>Koreksi karena menguji 8 fitur sekaligus (FDR), sehingga didapat nilai q.</li></ol>
+<p class="ilist"><b>Rumus inti di poin ini:</b> (5.1), (5.2), (5.5). Rumus ini punya contoh hitung mini. Rumus lain bertanda <i>lanjutan</i>: cukup pahami gunanya dari baris “Singkatnya”.</p><p><b>Istilah penting</b></p><dl class="gl"><dt>Hipotesis nol (H₀)</dt><dd>anggapan awal “tidak ada beda”</dd><dt>p</dt><dd>peluang mendapat beda sebesar ini atau lebih bila H₀ benar</dd><dt>q</dt><dd>p yang sudah dikoreksi untuk banyak uji; bermakna bila &lt; 0,05</dd><dt>CI 95%</dt><dd>rentang nilai sebenarnya yang masih masuk akal menurut data</dd><dt>d</dt><dd>besar beda dalam satuan simpangan baku</dd><dt>Bermakna (signifikan)</dt><dd>beda sulit dijelaskan oleh kebetulan; tidak sama dengan “penting” atau “besar”</dd></dl>
+</div><!--/pemula-->
+
 <h3 id="p5-1">5.1 Logika uji hipotesis</h3>
+<p class="gist" data-easy><b>Singkatnya:</b> Kita berangkat dari anggapan “tidak ada beda” (H₀), lalu melihat apakah data cukup janggal di bawah anggapan itu sehingga anggapan itu ditolak.</p>
 <p>Untuk setiap fitur, H<sub>0</sub>: μ<sub>D</sub> = μ<sub>H</sub> melawan H<sub>1</sub>: μ<sub>D</sub> ≠ μ<sub>H</sub>. Statistik uji dihitung dari sampel; nilai p adalah probabilitas memperoleh statistik setidaknya seekstrem yang teramati <b>bila H<sub>0</sub> benar</b>. H<sub>0</sub> ditolak bila p (atau q setelah koreksi) &lt; α.</p>
 <div class="scroll"><table class="small"><thead><tr><th></th><th>H<sub>0</sub> benar (tidak ada beda)</th><th>H<sub>0</sub> salah (ada beda)</th></tr></thead><tbody>
 <tr><th>Tolak H<sub>0</sub></th><td>Galat tipe I (positif palsu), peluang α</td><td>Benar; peluang = daya uji 1 − β</td></tr>
@@ -830,44 +992,55 @@ textarea{width:100%;min-height:140px;font:13px/1.4 ui-monospace,monospace;border
 <p>Dua kesalahan tafsir yang harus dihindari: (1) p bukan probabilitas H<sub>0</sub> benar; (2) p ≥ 0,05 bukan bukti tidak ada beda, hanya tidak cukup bukti adanya beda. Untuk menilai “tidak ada beda yang berarti”, yang dilihat adalah interval kepercayaan besar efek: bila interval itu sempit dan berpusat dekat nol, efek besar dapat disingkirkan.</p>
 
 <h3 id="p5-2">5.2 Statistik deskriptif</h3>
-<div class="eq"><span class="ex">x̄ = <span class="fr"><span>1</span><span>n</span></span> <span class="big-op">Σ</span><sub>i=1</sub><sup>n</sup> x<sub>i</sub>,&nbsp;&nbsp;&nbsp; s<sup>2</sup> = <span class="fr"><span>1</span><span>n − 1</span></span> <span class="big-op">Σ</span><sub>i=1</sub><sup>n</sup> (x<sub>i</sub> − x̄)<sup>2</sup>,&nbsp;&nbsp;&nbsp; SE(x̄) = <span class="fr"><span>s</span><span><span class="sq">√<span class="rt">n</span></span></span></span></span><span class="no">(5.1)</span></div>
+<p class="gist" data-easy><b>Singkatnya:</b> Rata-rata menunjukkan pusat data, simpangan baku menunjukkan sebarannya, dan galat baku menunjukkan seberapa pasti rata-rata itu.</p>
+<div class="eq" data-lv="inti"><span class="ex">x̄ = <span class="fr"><span>1</span><span>n</span></span> <span class="big-op">Σ</span><sub>i=1</sub><sup>n</sup> x<sub>i</sub>,&nbsp;&nbsp;&nbsp; s<sup>2</sup> = <span class="fr"><span>1</span><span>n − 1</span></span> <span class="big-op">Σ</span><sub>i=1</sub><sup>n</sup> (x<sub>i</sub> − x̄)<sup>2</sup>,&nbsp;&nbsp;&nbsp; SE(x̄) = <span class="fr"><span>s</span><span><span class="sq">√<span class="rt">n</span></span></span></span></span><span class="lv inti">inti · wajib paham</span><span class="no">(5.1)</span></div>
 <dl class="sym"><dt>n − 1</dt><dd>koreksi Bessel: s² menjadi estimator tak bias bagi σ²</dd><dt>SE</dt><dd>galat baku rerata: simpangan baku distribusi sampling x̄, menyusut ∝ 1/√n</dd></dl>
+<div class="mini" data-easy><b>Contoh hitung mini (5.1)</b> Data 2, 4, 6: x̄ = 12/3 = <b>4</b>; s² = [(2−4)² + (4−4)² + (6−4)²]/(3 − 1) = 8/2 = 4, sehingga s = <b>2</b>; SE = 2/√3 ≈ <b>1,15</b>.</div><!--/mini-->
 <p>SD menggambarkan sebaran individu (tidak menyusut dengan n); SE menggambarkan ketidakpastian rerata. Untuk fitur yang diuji di skala ln, yang dilaporkan adalah rerata geometrik GM = exp(mean ln x).</p>
 
 <h3 id="p5-3">5.3 Uji-t Welch</h3>
+<p class="gist" data-easy><b>Singkatnya:</b> t adalah beda rata-rata dibagi ketidakpastiannya. Nilai t yang besar (kira-kira lebih dari 2) berarti beda itu sulit dijelaskan oleh kebetulan.</p>
 <p>Uji-t Student mengasumsikan varians kedua kelompok sama. Welch (1947) tidak memerlukan asumsi itu, dan bila varians memang sama kehilangan dayanya hampir nol; karena itu Welch dipakai sebagai bawaan (Delacre dkk., 2017).</p>
-<div class="eq"><span class="ex">t = <span class="fr"><span>x̄<sub>D</sub> − x̄<sub>H</sub></span><span>SE<sub>Δ</sub></span></span>,&nbsp;&nbsp;&nbsp; SE<sub>Δ</sub> = <span class="sq">√<span class="rt"><span class="fr"><span>s<sub>D</sub><sup>2</sup></span><span>n<sub>D</sub></span></span> + <span class="fr"><span>s<sub>H</sub><sup>2</sup></span><span>n<sub>H</sub></span></span></span></span></span><span class="no">(5.2)</span></div>
-<div class="eq"><span class="ex">ν = <span class="fr"><span>(v<sub>D</sub> + v<sub>H</sub>)<sup>2</sup></span><span><span class="fr"><span>v<sub>D</sub><sup>2</sup></span><span>n<sub>D</sub> − 1</span></span> + <span class="fr"><span>v<sub>H</sub><sup>2</sup></span><span>n<sub>H</sub> − 1</span></span></span></span>,&nbsp;&nbsp;&nbsp; v<sub>G</sub> = <span class="fr"><span>s<sub>G</sub><sup>2</sup></span><span>n<sub>G</sub></span></span></span><span class="no">(5.3)</span></div>
+<div class="eq" data-lv="inti"><span class="ex">t = <span class="fr"><span>x̄<sub>D</sub> − x̄<sub>H</sub></span><span>SE<sub>Δ</sub></span></span>,&nbsp;&nbsp;&nbsp; SE<sub>Δ</sub> = <span class="sq">√<span class="rt"><span class="fr"><span>s<sub>D</sub><sup>2</sup></span><span>n<sub>D</sub></span></span> + <span class="fr"><span>s<sub>H</sub><sup>2</sup></span><span>n<sub>H</sub></span></span></span></span></span><span class="lv inti">inti · wajib paham</span><span class="no">(5.2)</span></div>
+<div class="eq" data-lv="lanjut"><span class="ex">ν = <span class="fr"><span>(v<sub>D</sub> + v<sub>H</sub>)<sup>2</sup></span><span><span class="fr"><span>v<sub>D</sub><sup>2</sup></span><span>n<sub>D</sub> − 1</span></span> + <span class="fr"><span>v<sub>H</sub><sup>2</sup></span><span>n<sub>H</sub> − 1</span></span></span></span>,&nbsp;&nbsp;&nbsp; v<sub>G</sub> = <span class="fr"><span>s<sub>G</sub><sup>2</sup></span><span>n<sub>G</sub></span></span></span><span class="lv">lanjutan · cukup tahu gunanya</span><span class="no">(5.3)</span></div>
 <dl class="sym"><dt>t</dt><dd>selisih rerata dalam satuan galat bakunya</dd><dt>ν</dt><dd>derajat kebebasan Welch–Satterthwaite; tidak bulat; min(n<sub>D</sub>, n<sub>H</sub>) − 1 ≤ ν ≤ n<sub>D</sub> + n<sub>H</sub> − 2</dd></dl>
+<div class="mini" data-easy><b>Contoh hitung mini (5.2)</b> Sehat: 2, 4, 6 (x̄ = 4, s² = 4). Depresi: 5, 7, 9 (x̄ = 7, s² = 4). SE<sub>Δ</sub> = √(4/3 + 4/3) = √2,67 ≈ 1,63, sehingga t = (7 − 4)/1,63 ≈ <b>1,84</b>. Dengan ν = 4 (rumus 5.3), p ≈ <b>0,14</b>: belum bermakna, karena tiap kelompok hanya 3 orang.</div><!--/mini-->
 <p><b>Asumsi:</b> observasi independen (satu nilai per subjek, Poin 1), dan distribusi sampling selisih rerata mendekati normal. Dengan n ≈ 28 per kelompok, teorema limit pusat membuat uji-t cukup tahan terhadap ketidaknormalan sedang; kemiringan kuat ditangani dengan transformasi ln (Poin 4.8) dan diperiksa dengan uji Mann–Whitney.</p>
 
 <h3 id="p5-4">5.4 Nilai p dan interval kepercayaan</h3>
-<div class="eq"><span class="ex">p = 2 · [1 − F<sub>t,ν</sub>(|t|)] = I<sub>ν/(ν+t²)</sub>( <span class="fr"><span>ν</span><span>2</span></span>, <span class="fr"><span>1</span><span>2</span></span> ),&nbsp;&nbsp;&nbsp; 95% CI = (x̄<sub>D</sub> − x̄<sub>H</sub>) ± t<sub>0,975; ν</sub> · SE<sub>Δ</sub></span><span class="no">(5.4)</span></div>
+<p class="gist" data-easy><b>Singkatnya:</b> p adalah peluang mendapat beda sebesar ini atau lebih bila sebenarnya tidak ada beda. CI 95% adalah rentang nilai beda yang masih masuk akal.</p>
+<div class="eq" data-lv="lanjut"><span class="ex">p = 2 · [1 − F<sub>t,ν</sub>(|t|)] = I<sub>ν/(ν+t²)</sub>( <span class="fr"><span>ν</span><span>2</span></span>, <span class="fr"><span>1</span><span>2</span></span> ),&nbsp;&nbsp;&nbsp; 95% CI = (x̄<sub>D</sub> − x̄<sub>H</sub>) ± t<sub>0,975; ν</sub> · SE<sub>Δ</sub></span><span class="lv">lanjutan · cukup tahu gunanya</span><span class="no">(5.4)</span></div>
 <dl class="sym"><dt>F<sub>t,ν</sub></dt><dd>fungsi distribusi kumulatif distribusi t dengan ν derajat kebebasan</dd><dt>I<sub>x</sub>(a, b)</dt><dd>fungsi beta tak lengkap teregularisasi; dihitung dengan pecahan berlanjut (Lentz)</dd><dt>t<sub>0,975; ν</sub></dt><dd>kuantil 97,5% distribusi t (≈ 2,01 untuk ν ≈ 50); dihitung dengan pencarian biseksi atas F<sub>t,ν</sub></dd></dl>
 <p>Interval 95% berarti: bila prosedur yang sama diulang pada banyak sampel, 95% interval akan memuat selisih sebenarnya. Interval yang memuat 0 setara dengan p ≥ 0,05. Untuk fitur di skala ln, batas interval dieksponensialkan menjadi interval <b>rasio</b> GM<sub>D</sub>/GM<sub>H</sub>; interval yang memuat 1 berarti tidak bermakna.</p>
 
 <h3 id="p5-5">5.5 Besar efek: Cohen's d</h3>
-<div class="eq"><span class="ex">d = <span class="fr"><span>x̄<sub>D</sub> − x̄<sub>H</sub></span><span>s<sub>p</sub></span></span>,&nbsp;&nbsp;&nbsp; s<sub>p</sub> = <span class="sq">√<span class="rt"><span class="fr"><span>(n<sub>D</sub> − 1)s<sub>D</sub><sup>2</sup> + (n<sub>H</sub> − 1)s<sub>H</sub><sup>2</sup></span><span>n<sub>D</sub> + n<sub>H</sub> − 2</span></span></span></span></span><span class="no">(5.5)</span></div>
+<p class="gist" data-easy><b>Singkatnya:</b> d menyatakan besar beda dalam satuan simpangan baku: 0,2 kecil, 0,5 sedang, 0,8 besar. Berbeda dengan p, nilai d tidak bergantung pada jumlah subjek.</p>
+<div class="eq" data-lv="inti"><span class="ex">d = <span class="fr"><span>x̄<sub>D</sub> − x̄<sub>H</sub></span><span>s<sub>p</sub></span></span>,&nbsp;&nbsp;&nbsp; s<sub>p</sub> = <span class="sq">√<span class="rt"><span class="fr"><span>(n<sub>D</sub> − 1)s<sub>D</sub><sup>2</sup> + (n<sub>H</sub> − 1)s<sub>H</sub><sup>2</sup></span><span>n<sub>D</sub> + n<sub>H</sub> − 2</span></span></span></span></span><span class="lv inti">inti · wajib paham</span><span class="no">(5.5)</span></div>
 <dl class="sym"><dt>s<sub>p</sub></dt><dd>simpangan baku gabungan (<i>pooled</i>)</dd><dt>d</dt><dd>selisih rerata dalam satuan SD individu; tidak bergantung pada n</dd></dl>
+<div class="mini" data-easy><b>Contoh hitung mini (5.5)</b> Data contoh 5.2: s<sub>p</sub> = √[(2·4 + 2·4)/(3 + 3 − 2)] = √4 = 2, sehingga d = 3/2 = <b>1,5</b> (besar). Efeknya besar, tetapi p = 0,14: dengan n kecil, efek besar pun bisa tidak bermakna. Karena itu p dan d selalu dilaporkan bersama.</div><!--/mini-->
 <p>Patokan Cohen: |d| ≈ 0,2 kecil, 0,5 sedang, 0,8 besar. Di bawah asumsi normal dengan varians sama, d menentukan tumpang-tindih distribusi: proporsi pasangan acak (MDD, sehat) yang urutannya sesuai arah efek adalah Φ(d/√2); untuk d = 0,5 hanya 64%, untuk d = 0,2 hanya 56%. Inilah alasan efek kelompok yang “bermakna” belum tentu berguna untuk diagnosis individu (Poin 6). Nilai p mencampurkan besar efek dengan n; d memisahkan keduanya.</p>
 
 <h3 id="p5-6">5.6 Uji Mann–Whitney U</h3>
+<p class="gist" data-easy><b>Singkatnya:</b> Uji cadangan yang hanya memakai urutan (peringkat) data, sehingga tidak terganggu nilai ekstrem atau sebaran yang tidak normal.</p>
 <p>Uji non-parametrik berbasis peringkat; tidak mengasumsikan normalitas dan tahan terhadap pencilan. Menguji H<sub>0</sub>: P(X<sub>D</sub> &gt; X<sub>H</sub>) = ½.</p>
-<div class="eq"><span class="ex">U<sub>H</sub> = R<sub>H</sub> − <span class="fr"><span>n<sub>H</sub>(n<sub>H</sub> + 1)</span><span>2</span></span>,&nbsp;&nbsp; μ<sub>U</sub> = <span class="fr"><span>n<sub>H</sub> n<sub>D</sub></span><span>2</span></span>,&nbsp;&nbsp; σ<sub>U</sub> = <span class="sq">√<span class="rt"><span class="fr"><span>n<sub>H</sub> n<sub>D</sub></span><span>12</span></span> [ (n + 1) − <span class="fr"><span><span class="big-op">Σ</span>(t<sub>j</sub><sup>3</sup> − t<sub>j</sub>)</span><span>n(n − 1)</span></span> ]</span></span></span><span class="no">(5.6)</span></div>
-<div class="eq"><span class="ex">z = <span class="fr"><span>|U<sub>H</sub> − μ<sub>U</sub>| − 0,5</span><span>σ<sub>U</sub></span></span>,&nbsp;&nbsp; p = 2[1 − Φ(z)],&nbsp;&nbsp;&nbsp; r<sub>rb</sub> = 1 − <span class="fr"><span>2U<sub>H</sub></span><span>n<sub>H</sub> n<sub>D</sub></span></span></span><span class="no">(5.7)</span></div>
+<div class="eq" data-lv="lanjut"><span class="ex">U<sub>H</sub> = R<sub>H</sub> − <span class="fr"><span>n<sub>H</sub>(n<sub>H</sub> + 1)</span><span>2</span></span>,&nbsp;&nbsp; μ<sub>U</sub> = <span class="fr"><span>n<sub>H</sub> n<sub>D</sub></span><span>2</span></span>,&nbsp;&nbsp; σ<sub>U</sub> = <span class="sq">√<span class="rt"><span class="fr"><span>n<sub>H</sub> n<sub>D</sub></span><span>12</span></span> [ (n + 1) − <span class="fr"><span><span class="big-op">Σ</span>(t<sub>j</sub><sup>3</sup> − t<sub>j</sub>)</span><span>n(n − 1)</span></span> ]</span></span></span><span class="lv">lanjutan · cukup tahu gunanya</span><span class="no">(5.6)</span></div>
+<div class="eq" data-lv="lanjut"><span class="ex">z = <span class="fr"><span>|U<sub>H</sub> − μ<sub>U</sub>| − 0,5</span><span>σ<sub>U</sub></span></span>,&nbsp;&nbsp; p = 2[1 − Φ(z)],&nbsp;&nbsp;&nbsp; r<sub>rb</sub> = 1 − <span class="fr"><span>2U<sub>H</sub></span><span>n<sub>H</sub> n<sub>D</sub></span></span></span><span class="lv">lanjutan · cukup tahu gunanya</span><span class="no">(5.7)</span></div>
 <dl class="sym"><dt>R<sub>H</sub></dt><dd>jumlah peringkat subjek sehat setelah semua n = n<sub>H</sub> + n<sub>D</sub> nilai diurutkan; nilai kembar mendapat peringkat rata-rata</dd><dt>t<sub>j</sub></dt><dd>ukuran kelompok nilai kembar ke-j (koreksi ties)</dd><dt>−0,5</dt><dd>koreksi kontinuitas (aproksimasi normal untuk statistik diskret)</dd><dt>r<sub>rb</sub></dt><dd>korelasi rank-biserial ∈ [−1, 1]; positif = MDD cenderung lebih tinggi; r<sub>rb</sub> = 2·P(X<sub>D</sub> &gt; X<sub>H</sub>) − 1</dd></dl>
 <p>Implementasi ini sama dengan <code>scipy.stats.mannwhitneyu(…, method='asymptotic', use_continuity=True)</code>. Uji peringkat tidak dipengaruhi transformasi monoton, sehingga dihitung pada skala asli. Bila uji-t dan Mann–Whitney memberi kesimpulan berbeda, hasilnya dianggap tidak kokoh.</p>
 
 <h3 id="p5-7">5.7 Perbandingan berganda: FDR Benjamini–Hochberg</h3>
+<p class="gist" data-easy><b>Singkatnya:</b> Menguji 8 fitur sekaligus memperbesar peluang ada yang “bermakna” karena kebetulan. FDR menaikkan standar sehingga temuan palsu tetap terkendali; hasilnya disebut q.</p>
 <p>Dengan m uji independen dan semua H<sub>0</sub> benar, peluang setidaknya satu positif palsu adalah 1 − (1 − α)<sup>m</sup>; untuk m = 8 sebesar 34%, untuk m = 38 sebesar 86%. Prosedur Benjamini–Hochberg (1995) mengendalikan <i>false discovery rate</i>, yaitu proporsi harapan positif palsu di antara semua temuan, pada tingkat α:</p>
-<div class="eq"><span class="ex">urutkan p<sub>(1)</sub> ≤ … ≤ p<sub>(m)</sub>;&nbsp;&nbsp; q<sub>(i)</sub> = <span class="big-op">min</span><sub>j ≥ i</sub> { <span class="fr"><span>m · p<sub>(j)</sub></span><span>j</span></span> },&nbsp;&nbsp; q<sub>(i)</sub> ≤ 1;&nbsp;&nbsp; temuan bila q &lt; 0,05</span><span class="no">(5.8)</span></div>
+<div class="eq" data-lv="lanjut"><span class="ex">urutkan p<sub>(1)</sub> ≤ … ≤ p<sub>(m)</sub>;&nbsp;&nbsp; q<sub>(i)</sub> = <span class="big-op">min</span><sub>j ≥ i</sub> { <span class="fr"><span>m · p<sub>(j)</sub></span><span>j</span></span> },&nbsp;&nbsp; q<sub>(i)</sub> ≤ 1;&nbsp;&nbsp; temuan bila q &lt; 0,05</span><span class="lv">lanjutan · cukup tahu gunanya</span><span class="no">(5.8)</span></div>
 <dl class="sym"><dt>p<sub>(i)</sub></dt><dd>nilai p ke-i setelah diurutkan naik</dd><dt>m · p<sub>(i)</sub> / i</dt><dd>ambang yang makin longgar untuk peringkat yang lebih tinggi</dd><dt>min<sub>j≥i</sub></dt><dd>menjamin q tidak menurun (monoton) terhadap peringkat</dd></dl>
 <p>BH lebih bertenaga daripada Bonferroni (yang mengendalikan peluang satu pun positif palsu, p·m) dan valid untuk uji independen atau berkorelasi positif, sebagaimana fitur EEG yang saling berhubungan. Keluarga uji ditetapkan sebelum melihat hasil: 8 fitur utama satu keluarga; area dan kanal masing-masing keluarga tersendiri.</p>
 
 <h3 id="p5-8">5.8 Daya uji</h3>
+<p class="gist" data-easy><b>Singkatnya:</b> Dengan sekitar 28 orang per kelompok, beda sedang (d = 0,5) hanya terdeteksi sekitar 46% kali. Jadi “tidak bermakna” tidak sama dengan “pasti tidak ada beda”.</p>
 <p>Untuk uji-t dua sisi dengan d sebenarnya, daya ≈ Φ(|d|·√(n<sub>H</sub>n<sub>D</sub>/(n<sub>H</sub>+n<sub>D</sub>)) − z<sub>1−α/2</sub>). Dengan n<sub>H</sub> = 27, n<sub>D</sub> = 29, α = 0,05: d = 0,2 → daya ≈ 11%; d = 0,5 → ≈ 46%; d = 0,8 → ≈ 85%. Setelah koreksi FDR ambang efektif lebih ketat. Jadi “tidak bermakna” di sini wajar bila efek sebenarnya kecil–sedang; karena itu interval kepercayaan d dilaporkan untuk menunjukkan rentang efek yang masih sesuai dengan data.</p>
 
 <h3 id="p5-9">5.9 Simulasi: p, d, dan n</h3>
+<p class="gist" data-easy><b>Singkatnya:</b> Geser pengaturannya dan lihat sendiri bagaimana p berubah-ubah walaupun beda sebenarnya tetap sama.</p>
 <div class="blk noprint">
 <p class="small mute" style="margin-top:0">Data tiruan dari dua distribusi normal dengan SD = 1 dan selisih rerata sebenarnya δ. Uji dihitung dengan fungsi yang sama dengan analisis data.</p>
 <div class="ctl">
@@ -881,6 +1054,7 @@ textarea{width:100%;min-height:140px;font:13px/1.4 ui-monospace,monospace;border
 </div>
 
 <h3 id="p5-10">5.10 Hasil pada data</h3>
+<p class="gist" data-easy><b>Singkatnya:</b> Lihat kolom q (bermakna bila &lt; 0,05) dan d (besar beda). Setiap titik di gambar adalah satu orang.</p>
 <div class="live"><span class="lt">Hasil pada data</span><div id="o5"></div></div>
 
 <h3 id="p5-11">5.11 Pertanyaan penguji</h3>
@@ -920,63 +1094,92 @@ textarea{width:100%;min-height:140px;font:13px/1.4 ui-monospace,monospace;border
 <nav class="toc" aria-label="Isi poin 6"><b>Isi</b>
 <a href="#p6-1">6.1 Dari perbedaan kelompok ke klasifikasi individu</a><a href="#p6-2">6.2 Pra-pemrosesan fitur</a><a href="#p6-3">6.3 Model regresi logistik</a><a href="#p6-4">6.4 Fungsi kerugian dan regularisasi L2</a><a href="#p6-5">6.5 Optimasi Newton–Raphson (IRLS)</a><a href="#p6-6">6.6 Pemilihan λ: validasi silang</a><a href="#p6-7">6.7 Leave-one-out bersarang</a><a href="#p6-8">6.8 Metrik kinerja</a><a href="#p6-9">6.9 ROC dan AUC</a><a href="#p6-10">6.10 Interval kepercayaan</a><a href="#p6-11">6.11 Uji permutasi</a><a href="#p6-12">6.12 Hasil pada data</a><a href="#p6-13">6.13 Pertanyaan penguji</a><a href="#p6-14">6.14 Butir kunci</a></nav>
 
+
+
+
+
+<!--pemula--><div class="easy" data-easy><p class="ek">Untuk pemula · mulai dari sini</p>
+<p><b>Pengibaratan.</b> Seperti siswa yang belajar dari contoh soal lalu diuji dengan soal yang belum pernah dilihatnya. Kalau diuji dengan soal latihan yang sama, nilainya pasti bagus, tetapi menipu. Seluruh Poin 6 adalah cara menguji model secara jujur.</p>
+<p><b>Yang dikerjakan, dalam bahasa sehari-hari:</b></p><ol><li>Samakan skala ke-16 fitur (z-score).</li><li>Regresi logistik menggabungkan fitur menjadi satu peluang “depresi” antara 0 dan 1.</li><li>Kekuatan rem λ dipilih dengan validasi silang 5-lipat.</li><li>Sisihkan satu orang, latih model dengan 55 orang lainnya, lalu tebak orang yang disisihkan. Ulangi untuk ke-56 orang (LOO).</li><li>Bandingkan hasilnya dengan tebakan acak lewat uji permutasi.</li></ol>
+<p class="ilist"><b>Rumus inti di poin ini:</b> (6.1), (6.2), (6.3), (6.8), (6.9), (6.10), (6.13). Rumus ini punya contoh hitung mini. Rumus lain bertanda <i>lanjutan</i>: cukup pahami gunanya dari baris “Singkatnya”.</p><p><b>Istilah penting</b></p><dl class="gl"><dt>Model</dt><dd>rumus yang mengubah fitur menjadi tebakan</dd><dt>Latih / uji</dt><dd>data untuk belajar / data untuk menilai; tidak boleh sama</dd><dt>Overfitting</dt><dd>model menghafal data latih sehingga gagal pada data baru</dd><dt>λ (lambda)</dt><dd>kekuatan rem yang mencegah overfitting</dd><dt>Sensitivitas / spesifisitas</dt><dd>pasien yang tertangkap / orang sehat yang dikenali sehat</dd><dt>AUC</dt><dd>peluang skor pasien acak lebih tinggi daripada skor orang sehat acak; 0,5 = acak</dd></dl>
+</div><!--/pemula-->
+
 <h3 id="p6-1">6.1 Dari perbedaan kelompok ke klasifikasi individu</h3>
+<p class="gist" data-easy><b>Singkatnya:</b> Beda rata-rata kelompok belum tentu cukup untuk menebak satu orang, karena kedua kelompok bisa sangat tumpang-tindih.</p>
 <p>Poin 5 menilai rata-rata; Poin 6 menilai apakah satu orang dapat ditempatkan pada kelompok yang benar. Kombinasi banyak fitur yang masing-masing lemah dapat memisahkan lebih baik daripada satu fitur, sehingga klasifikasi multivariat dapat menemukan pola yang tidak terlihat pada uji per fitur. Sebaliknya, dengan 16 fitur dan hanya 56 subjek, model mudah <b>overfitting</b>: menghafal derau sampel latih. Karena itu dua hal wajib: regularisasi, dan pengujian pada subjek yang tidak dipakai melatih.</p>
 <div class="def"><b>Kebocoran data</b> terjadi bila informasi dari data uji masuk ke pelatihan, misalnya standardisasi atau pemilihan fitur memakai seluruh data, pemilihan λ memakai subjek uji, atau potongan dari subjek yang sama ada di data latih dan uji (validasi tingkat epoch). Semua bentuk ini menaikkan akurasi secara semu. Banyak laporan akurasi &gt; 90% pada dataset ini memakai validasi tingkat epoch.</div>
 
 <h3 id="p6-2">6.2 Pra-pemrosesan fitur</h3>
-<div class="eq"><span class="ex">z<sub>ij</sub> = <span class="fr"><span>x<sub>ij</sub> − μ<sub>j</sub></span><span>σ<sub>j</sub></span></span>,&nbsp;&nbsp; μ<sub>j</sub>, σ<sub>j</sub> dihitung <b>hanya</b> dari subjek latih</span><span class="no">(6.1)</span></div>
+<p class="gist" data-easy><b>Singkatnya:</b> Fitur punya satuan berbeda (%, Hz, ln µV²). Semuanya diubah ke skala z (rata-rata 0, sebaran 1) agar sebanding.</p>
+<div class="eq" data-lv="inti"><span class="ex">z<sub>ij</sub> = <span class="fr"><span>x<sub>ij</sub> − μ<sub>j</sub></span><span>σ<sub>j</sub></span></span>,&nbsp;&nbsp; μ<sub>j</sub>, σ<sub>j</sub> dihitung <b>hanya</b> dari subjek latih</span><span class="lv inti">inti · wajib paham</span><span class="no">(6.1)</span></div>
+<div class="mini" data-easy><b>Contoh hitung mini (6.1)</b> Alpha relatif seorang subjek 40%, sedangkan data latih punya μ = 33% dan σ = 14%. z = (40 − 33)/14 = <b>0,5</b>: setengah simpangan baku di atas rata-rata.</div><!--/mini-->
 <p>Nilai kosong (misalnya PAF tak terdefinisi) diisi rerata fitur pada data latih, yaitu z = 0. Standardisasi membuat semua fitur bersatuan SD sehingga penalti L2 memperlakukan fitur secara setara dan Newton–Raphson terkondisi baik. Fitur dengan σ<sub>j</sub> = 0 diberi σ<sub>j</sub> = 1.</p>
 
 <h3 id="p6-3">6.3 Model regresi logistik</h3>
-<div class="eq"><span class="ex">η<sub>i</sub> = b + <span class="big-op">Σ</span><sub>j=1</sub><sup>p</sup> w<sub>j</sub> z<sub>ij</sub> = <b>x̃</b><sub>i</sub><sup>⊤</sup><b>β</b>,&nbsp;&nbsp;&nbsp; p̂<sub>i</sub> = σ(η<sub>i</sub>) = <span class="fr"><span>1</span><span>1 + e<sup>−η<sub>i</sub></sup></span></span></span><span class="no">(6.2)</span></div>
-<div class="eq"><span class="ex">ln <span class="fr"><span>p̂<sub>i</sub></span><span>1 − p̂<sub>i</sub></span></span> = η<sub>i</sub>,&nbsp;&nbsp;&nbsp; OR<sub>j</sub> = e<sup>w<sub>j</sub></sup></span><span class="no">(6.3)</span></div>
+<p class="gist" data-easy><b>Singkatnya:</b> Model menjumlahkan fitur dengan bobot, lalu fungsi sigmoid mengubah jumlah itu menjadi peluang 0–1. Bila peluangnya di atas 0,5, ditebak depresi.</p>
+<div class="eq" data-lv="inti"><span class="ex">η<sub>i</sub> = b + <span class="big-op">Σ</span><sub>j=1</sub><sup>p</sup> w<sub>j</sub> z<sub>ij</sub> = <b>x̃</b><sub>i</sub><sup>⊤</sup><b>β</b>,&nbsp;&nbsp;&nbsp; p̂<sub>i</sub> = σ(η<sub>i</sub>) = <span class="fr"><span>1</span><span>1 + e<sup>−η<sub>i</sub></sup></span></span></span><span class="lv inti">inti · wajib paham</span><span class="no">(6.2)</span></div>
+<div class="eq" data-lv="inti"><span class="ex">ln <span class="fr"><span>p̂<sub>i</sub></span><span>1 − p̂<sub>i</sub></span></span> = η<sub>i</sub>,&nbsp;&nbsp;&nbsp; OR<sub>j</sub> = e<sup>w<sub>j</sub></sup></span><span class="lv inti">inti · wajib paham</span><span class="no">(6.3)</span></div>
 <dl class="sym"><dt>η<sub>i</sub></dt><dd>skor linear (log-odds) subjek i</dd><dt><b>β</b> = (b, w<sub>1</sub>…w<sub>p</sub>)</dt><dd>intersep dan bobot; <b>x̃</b><sub>i</sub> = (1, z<sub>i1</sub>…z<sub>ip</sub>)</dd><dt>σ</dt><dd>fungsi sigmoid (logistik), memetakan ℝ → (0, 1)</dd><dt>OR<sub>j</sub></dt><dd>rasio odds MDD bila fitur j naik 1 SD dan fitur lain tetap</dd></dl>
+<div class="mini" data-easy><b>Contoh hitung mini (6.2)</b> Ambil dua fitur saja: b = 0,1; w<sub>1</sub> = 0,5; w<sub>2</sub> = −0,4. Subjek dengan z<sub>1</sub> = 1 dan z<sub>2</sub> = 2: η = 0,1 + 0,5·1 + (−0,4)·2 = <b>−0,2</b>.</div><!--/mini-->
+<div class="mini" data-easy><b>Contoh hitung mini (6.3)</b> η = −0,2 → p̂ = 1/(1 + e<sup>0,2</sup>) ≈ <b>0,45</b>. Karena 0,45 &lt; 0,5, subjek ditebak <b>sehat</b>. Bobot w<sub>1</sub> = 0,5 berarti OR = e<sup>0,5</sup> ≈ 1,65: naik 1 SD pada fitur 1 melipatkan odds depresi 1,65 kali.</div><!--/mini-->
 <p>Regresi logistik adalah model linear tergeneralisasi dengan fungsi tautan logit dan distribusi Bernoulli. Batas keputusan p̂ = 0,5 ⇔ η = 0 adalah hyperplane di ruang fitur. Dipilih karena sederhana, koefisiennya dapat ditafsirkan, keluarannya probabilitas yang terkalibrasi, dan cocok untuk n kecil.</p>
 
 <h3 id="p6-4">6.4 Fungsi kerugian dan regularisasi L2</h3>
-<div class="eq"><span class="ex">J(<b>β</b>) = − <span class="big-op">Σ</span><sub>i=1</sub><sup>n</sup> [ y<sub>i</sub> ln p̂<sub>i</sub> + (1 − y<sub>i</sub>) ln(1 − p̂<sub>i</sub>) ] + <span class="fr"><span>λ</span><span>2</span></span> <span class="big-op">Σ</span><sub>j=1</sub><sup>p</sup> w<sub>j</sub><sup>2</sup></span><span class="no">(6.4)</span></div>
+<p class="gist" data-easy><b>Singkatnya:</b> Model belajar dengan memperkecil “hukuman salah tebak” (log-loss) ditambah rem L2 yang mencegah bobot terlalu besar dan menghafal data.</p>
+<div class="eq" data-lv="lanjut"><span class="ex">J(<b>β</b>) = − <span class="big-op">Σ</span><sub>i=1</sub><sup>n</sup> [ y<sub>i</sub> ln p̂<sub>i</sub> + (1 − y<sub>i</sub>) ln(1 − p̂<sub>i</sub>) ] + <span class="fr"><span>λ</span><span>2</span></span> <span class="big-op">Σ</span><sub>j=1</sub><sup>p</sup> w<sub>j</sub><sup>2</sup></span><span class="lv">lanjutan · cukup tahu gunanya</span><span class="no">(6.4)</span></div>
 <dl class="sym"><dt>suku pertama</dt><dd>negatif log-likelihood Bernoulli (entropi silang / log-loss)</dd><dt>λ</dt><dd>kekuatan penalti; intersep b tidak dipenalti</dd></dl>
 <p>Penalti L2 (ridge) menyusutkan bobot ke nol, mengurangi varians estimasi dengan sedikit menambah bias, menstabilkan estimasi bila fitur berkorelasi tinggi (misalnya theta relatif global dan theta relatif frontal), dan menjamin solusi ada walau data terpisah sempurna. Secara Bayes setara dengan prior normal w<sub>j</sub> ~ N(0, 1/λ). Fungsi J cembung tegas, sehingga minimum globalnya tunggal. Setara dengan <code>sklearn.linear_model.LogisticRegression(C = 1/λ)</code>.</p>
 
 <h3 id="p6-5">6.5 Optimasi Newton–Raphson (IRLS)</h3>
-<div class="eq"><span class="ex">∇J = <b>X̃</b><sup>⊤</sup>(<b>p̂</b> − <b>y</b>) + λ<b>Iβ</b>,&nbsp;&nbsp;&nbsp; <b>H</b> = <b>X̃</b><sup>⊤</sup><b>W X̃</b> + λ<b>I</b>,&nbsp;&nbsp; <b>W</b> = diag(p̂<sub>i</sub>(1 − p̂<sub>i</sub>))</span><span class="no">(6.5)</span></div>
-<div class="eq"><span class="ex"><b>β</b><sup>(t+1)</sup> = <b>β</b><sup>(t)</sup> − <b>H</b><sup>−1</sup> ∇J,&nbsp;&nbsp;&nbsp; berhenti bila <span class="big-op">max</span><sub>j</sub> |Δβ<sub>j</sub>| &lt; 10<sup>−7</sup> (maks. 40 iterasi)</span><span class="no">(6.6)</span></div>
+<p class="gist" data-easy><b>Singkatnya:</b> Cara cepat mencari bobot terbaik: setiap langkah memperbaiki bobot memakai kemiringan dan kelengkungan kurva kerugian. Biasanya selesai dalam kurang dari 10 langkah.</p>
+<div class="eq" data-lv="lanjut"><span class="ex">∇J = <b>X̃</b><sup>⊤</sup>(<b>p̂</b> − <b>y</b>) + λ<b>Iβ</b>,&nbsp;&nbsp;&nbsp; <b>H</b> = <b>X̃</b><sup>⊤</sup><b>W X̃</b> + λ<b>I</b>,&nbsp;&nbsp; <b>W</b> = diag(p̂<sub>i</sub>(1 − p̂<sub>i</sub>))</span><span class="lv">lanjutan · cukup tahu gunanya</span><span class="no">(6.5)</span></div>
+<div class="eq" data-lv="lanjut"><span class="ex"><b>β</b><sup>(t+1)</sup> = <b>β</b><sup>(t)</sup> − <b>H</b><sup>−1</sup> ∇J,&nbsp;&nbsp;&nbsp; berhenti bila <span class="big-op">max</span><sub>j</sub> |Δβ<sub>j</sub>| &lt; 10<sup>−7</sup> (maks. 40 iterasi)</span><span class="lv">lanjutan · cukup tahu gunanya</span><span class="no">(6.6)</span></div>
 <dl class="sym"><dt>∇J</dt><dd>gradien: jumlah galat prediksi dikali fitur, ditambah tarikan penalti</dd><dt><b>H</b></dt><dd>matriks Hessian (turunan kedua), definit positif; <b>I</b> diagonal dengan 0 pada posisi intersep</dd><dt><b>W</b></dt><dd>bobot per subjek: maksimum 0,25 saat p̂ = 0,5</dd></dl>
 <p>Sistem linear <b>H</b>Δ = ∇J diselesaikan dengan eliminasi Gauss berpivot parsial. Newton konvergen kuadratik dekat minimum, biasanya 5–8 iterasi. Karena setiap langkah sama dengan kuadrat terkecil berbobot dengan respons kerja η + (y − p̂)/w, metode ini disebut <i>iteratively reweighted least squares</i>.</p>
 
 <h3 id="p6-6">6.6 Pemilihan λ: validasi silang 5-lipat berstrata</h3>
-<div class="eq"><span class="ex">λ* = arg <span class="big-op">min</span><sub>λ ∈ Λ</sub> <span class="fr"><span>1</span><span>n</span></span> <span class="big-op">Σ</span><sub>k=1</sub><sup>5</sup> <span class="big-op">Σ</span><sub>i ∈ fold k</sub> −[y<sub>i</sub> ln p̂<sub>i</sub><sup>(−k)</sup> + (1 − y<sub>i</sub>) ln(1 − p̂<sub>i</sub><sup>(−k)</sup>)]</span><span class="no">(6.7)</span></div>
+<p class="gist" data-easy><b>Singkatnya:</b> Data latih dibagi menjadi 5 bagian bergiliran, lalu dipilih λ yang paling baik menebak bagian yang disisihkan.</p>
+<div class="eq" data-lv="lanjut"><span class="ex">λ* = arg <span class="big-op">min</span><sub>λ ∈ Λ</sub> <span class="fr"><span>1</span><span>n</span></span> <span class="big-op">Σ</span><sub>k=1</sub><sup>5</sup> <span class="big-op">Σ</span><sub>i ∈ fold k</sub> −[y<sub>i</sub> ln p̂<sub>i</sub><sup>(−k)</sup> + (1 − y<sub>i</sub>) ln(1 − p̂<sub>i</sub><sup>(−k)</sup>)]</span><span class="lv">lanjutan · cukup tahu gunanya</span><span class="no">(6.7)</span></div>
 <dl class="sym"><dt>Λ</dt><dd>{0,3; 1; 3; 10; 30; 100}, grid logaritmik</dd><dt>p̂<sup>(−k)</sup></dt><dd>prediksi dari model yang dilatih tanpa lipatan k (standardisasi juga dihitung ulang)</dd><dt>berstrata</dt><dd>setiap lipatan berisi proporsi MDD/sehat yang sama dengan keseluruhan</dd></dl>
 <p>Anggota lipatan ditetapkan secara deterministik: dalam setiap kelas, subjek ke-i (menurut urutan nama file) masuk lipatan i mod 5. Hasil karenanya dapat diulang persis. Urutan berbeda menghasilkan pembagian lipatan yang lain dan dapat menggeser akurasi LOO beberapa poin persen (misalnya 46% menjadi 50%); variasi sebesar ini adalah gambaran nyata ketidakpastian validasi silang pada n kecil (Varoquaux, 2018) dan tercakup dalam interval kepercayaan.</p>
 <p>Log-loss dipakai (bukan akurasi) karena kontinu dan menilai kalibrasi probabilitas, sehingga pemilihan lebih stabil pada n kecil. Bila beberapa λ hampir sama, λ yang lebih besar (model lebih sederhana) cenderung lebih aman.</p>
 
 <h3 id="p6-7">6.7 Leave-one-out bersarang</h3>
-<div class="eq"><span class="ex">untuk s = 1 … n:&nbsp; 𝒟<sub>latih</sub> = 𝒟 ∖ {s} → (μ, σ dari 𝒟<sub>latih</sub>) → λ*<sub>(−s)</sub> dari CV 5-lipat di 𝒟<sub>latih</sub> → <b>β</b><sub>(−s)</sub> → p̂<sub>s</sub> = σ(<b>x̃</b><sub>s</sub><sup>⊤</sup><b>β</b><sub>(−s)</sub>)</span><span class="no">(6.8)</span></div>
+<p class="gist" data-easy><b>Singkatnya:</b> Setiap orang bergiliran disisihkan. Model, termasuk pemilihan λ, dilatih ulang tanpa orang itu lalu menebak orang itu, sehingga setiap tebakan adalah tebakan jujur.</p>
+<div class="eq" data-lv="inti"><span class="ex">untuk s = 1 … n:&nbsp; 𝒟<sub>latih</sub> = 𝒟 ∖ {s} → (μ, σ dari 𝒟<sub>latih</sub>) → λ*<sub>(−s)</sub> dari CV 5-lipat di 𝒟<sub>latih</sub> → <b>β</b><sub>(−s)</sub> → p̂<sub>s</sub> = σ(<b>x̃</b><sub>s</sub><sup>⊤</sup><b>β</b><sub>(−s)</sub>)</span><span class="lv inti">inti · wajib paham</span><span class="no">(6.8)</span></div>
+<div class="mini" data-easy><b>Contoh hitung mini (6.8)</b> Empat orang A, B, C, D. Putaran 1: latih dengan B, C, D, lalu tebak A. Putaran 2: latih dengan A, C, D, lalu tebak B. Begitu seterusnya. Hasilnya 4 tebakan, dan <b>tidak ada orang yang ditebak oleh model yang pernah melihatnya</b>. Pada data ini ada 56 putaran, dan setiap putaran memilih λ-nya sendiri.</div><!--/mini-->
 <p>Lingkar luar (LOO, 56 lipatan) mengestimasi kinerja; lingkar dalam (5-lipat) memilih λ. Karena seluruh prosedur, termasuk pemilihan λ dan standardisasi, diulang tanpa subjek uji, estimasi kinerja hampir tak bias untuk model yang dilatih dengan n − 1 subjek. LOO memaksimalkan data latih pada n kecil; varians estimasinya ditangani dengan interval kepercayaan dan uji permutasi. Model akhir untuk ditampilkan (bobot, prediksi file tak berlabel) dilatih pada seluruh 56 subjek dengan λ* dari CV seluruh data.</p>
 
 <h3 id="p6-8">6.8 Metrik kinerja</h3>
+<p class="gist" data-easy><b>Singkatnya:</b> Akurasi = proporsi tebakan benar; sensitivitas = pasien depresi yang tertangkap; spesifisitas = orang sehat yang dikenali sehat.</p>
 <p>Dengan ambang 0,5, prediksi ŷ<sub>s</sub> = 1 bila p̂<sub>s</sub> ≥ 0,5. Dari matriks kebingungan (TP, FN, TN, FP; positif = MDD):</p>
-<div class="eq"><span class="ex">Akurasi = <span class="fr"><span>TP + TN</span><span>n</span></span>,&nbsp; Sens = <span class="fr"><span>TP</span><span>TP + FN</span></span>,&nbsp; Spes = <span class="fr"><span>TN</span><span>TN + FP</span></span>,&nbsp; BA = <span class="fr"><span>Sens + Spes</span><span>2</span></span>,&nbsp; PPV = <span class="fr"><span>TP</span><span>TP + FP</span></span>,&nbsp; NPV = <span class="fr"><span>TN</span><span>TN + FN</span></span></span><span class="no">(6.9)</span></div>
+<div class="eq" data-lv="inti"><span class="ex">Akurasi = <span class="fr"><span>TP + TN</span><span>n</span></span>,&nbsp; Sens = <span class="fr"><span>TP</span><span>TP + FN</span></span>,&nbsp; Spes = <span class="fr"><span>TN</span><span>TN + FP</span></span>,&nbsp; BA = <span class="fr"><span>Sens + Spes</span><span>2</span></span>,&nbsp; PPV = <span class="fr"><span>TP</span><span>TP + FP</span></span>,&nbsp; NPV = <span class="fr"><span>TN</span><span>TN + FN</span></span></span><span class="lv inti">inti · wajib paham</span><span class="no">(6.9)</span></div>
+<div class="mini" data-easy><b>Contoh hitung mini (6.9)</b> 20 orang: TP = 8, FN = 2, TN = 6, FP = 4. Akurasi = (8 + 6)/20 = <b>70%</b>; Sens = 8/10 = <b>80%</b>; Spes = 6/10 = <b>60%</b>; BA = (80 + 60)/2 = 70%; PPV = 8/12 ≈ 67%.</div><!--/mini-->
 <p><b>Pembanding:</b> model yang selalu menebak kelas mayoritas memperoleh akurasi max(n<sub>D</sub>, n<sub>H</sub>)/n = 29/56 = 51,8% dan akurasi seimbang 50%. Akurasi seimbang tidak dipengaruhi proporsi kelas, sehingga dipakai sebagai statistik uji permutasi. PPV dan NPV bergantung pada prevalensi; di klinik (prevalensi MDD jauh di bawah 52%) PPV akan jauh lebih rendah daripada di sampel ini.</p>
 
 <h3 id="p6-9">6.9 ROC dan AUC</h3>
-<div class="eq"><span class="ex">ROC: { (1 − Spes(τ), Sens(τ)) : τ ∈ [0, 1] },&nbsp;&nbsp;&nbsp; AUC = <span class="fr"><span>1</span><span>n<sub>D</sub>n<sub>H</sub></span></span> <span class="big-op">Σ</span><sub>i∈D</sub> <span class="big-op">Σ</span><sub>j∈H</sub> [ 𝟙(p̂<sub>i</sub> &gt; p̂<sub>j</sub>) + ½ 𝟙(p̂<sub>i</sub> = p̂<sub>j</sub>) ]</span><span class="no">(6.10)</span></div>
+<p class="gist" data-easy><b>Singkatnya:</b> AUC adalah peluang model memberi skor lebih tinggi kepada pasien acak daripada kepada orang sehat acak: 0,5 = lempar koin, 1 = sempurna.</p>
+<div class="eq" data-lv="inti"><span class="ex">ROC: { (1 − Spes(τ), Sens(τ)) : τ ∈ [0, 1] },&nbsp;&nbsp;&nbsp; AUC = <span class="fr"><span>1</span><span>n<sub>D</sub>n<sub>H</sub></span></span> <span class="big-op">Σ</span><sub>i∈D</sub> <span class="big-op">Σ</span><sub>j∈H</sub> [ 𝟙(p̂<sub>i</sub> &gt; p̂<sub>j</sub>) + ½ 𝟙(p̂<sub>i</sub> = p̂<sub>j</sub>) ]</span><span class="lv inti">inti · wajib paham</span><span class="no">(6.10)</span></div>
+<div class="mini" data-easy><b>Contoh hitung mini (6.10)</b> Dua pasien berskor 0,8 dan 0,4; dua orang sehat berskor 0,3 dan 0,6. Bandingkan keempat pasangan pasien–sehat: 0,8 &gt; 0,3 ✓; 0,8 &gt; 0,6 ✓; 0,4 &gt; 0,3 ✓; 0,4 &gt; 0,6 ✗. AUC = 3/4 = <b>0,75</b>.</div><!--/mini-->
 <p>Kurva ROC menggambarkan semua ambang sekaligus. AUC adalah probabilitas bahwa seorang pasien MDD acak mendapat skor lebih tinggi daripada seorang sehat acak; 0,5 = peluang, 1 = pemisahan sempurna. AUC identik dengan statistik U Mann–Whitney dibagi n<sub>D</sub>n<sub>H</sub>, dan dihitung di sini dengan aturan trapesium atas titik ROC.</p>
 
 <h3 id="p6-10">6.10 Interval kepercayaan</h3>
+<p class="gist" data-easy><b>Singkatnya:</b> Dengan hanya 56 orang, akurasi masih sangat tidak pasti. Rentang CI menunjukkan seberapa jauh angka itu bisa meleset.</p>
 <p><b>Akurasi, sensitivitas, spesifisitas</b> adalah proporsi binomial; interval skor Wilson berperilaku baik pada n kecil dan proporsi dekat 0 atau 1:</p>
-<div class="eq"><span class="ex">CI = <span class="fr"><span>p̂ + <span class="fr"><span>z²</span><span>2n</span></span> ± z<span class="sq">√<span class="rt"><span class="fr"><span>p̂(1 − p̂)</span><span>n</span></span> + <span class="fr"><span>z²</span><span>4n²</span></span></span></span></span><span>1 + <span class="fr"><span>z²</span><span>n</span></span></span></span>,&nbsp;&nbsp; z = 1,96</span><span class="no">(6.11)</span></div>
+<div class="eq" data-lv="lanjut"><span class="ex">CI = <span class="fr"><span>p̂ + <span class="fr"><span>z²</span><span>2n</span></span> ± z<span class="sq">√<span class="rt"><span class="fr"><span>p̂(1 − p̂)</span><span>n</span></span> + <span class="fr"><span>z²</span><span>4n²</span></span></span></span></span><span>1 + <span class="fr"><span>z²</span><span>n</span></span></span></span>,&nbsp;&nbsp; z = 1,96</span><span class="lv">lanjutan · cukup tahu gunanya</span><span class="no">(6.11)</span></div>
 <p><b>AUC</b>: galat baku Hanley &amp; McNeil (1982):</p>
-<div class="eq"><span class="ex">SE(A) = <span class="sq">√<span class="rt"><span class="fr"><span>A(1 − A) + (n<sub>D</sub> − 1)(Q<sub>1</sub> − A²) + (n<sub>H</sub> − 1)(Q<sub>2</sub> − A²)</span><span>n<sub>D</sub> n<sub>H</sub></span></span></span></span>,&nbsp;&nbsp; Q<sub>1</sub> = <span class="fr"><span>A</span><span>2 − A</span></span>,&nbsp; Q<sub>2</sub> = <span class="fr"><span>2A²</span><span>1 + A</span></span></span><span class="no">(6.12)</span></div>
+<div class="eq" data-lv="lanjut"><span class="ex">SE(A) = <span class="sq">√<span class="rt"><span class="fr"><span>A(1 − A) + (n<sub>D</sub> − 1)(Q<sub>1</sub> − A²) + (n<sub>H</sub> − 1)(Q<sub>2</sub> − A²)</span><span>n<sub>D</sub> n<sub>H</sub></span></span></span></span>,&nbsp;&nbsp; Q<sub>1</sub> = <span class="fr"><span>A</span><span>2 − A</span></span>,&nbsp; Q<sub>2</sub> = <span class="fr"><span>2A²</span><span>1 + A</span></span></span><span class="lv">lanjutan · cukup tahu gunanya</span><span class="no">(6.12)</span></div>
 <p>Interval A ± 1,96·SE dipotong ke [0, 1]. Interval yang memuat 0,5 berarti tidak ada bukti diskriminasi di atas peluang.</p>
 
 <h3 id="p6-11">6.11 Uji permutasi</h3>
+<p class="gist" data-easy><b>Singkatnya:</b> Label sehat/depresi diacak 100 kali dan seluruh prosedur diulang. Bila hasil asli tidak lebih baik daripada hasil acak, model tidak mempelajari hal yang nyata.</p>
 <p>H<sub>0</sub>: label dapat dipertukarkan terhadap fitur. Label diacak B kali (pengacakan Fisher–Yates dengan PRNG mulberry32 ber-seed 12345 agar dapat diulang), dan <b>seluruh</b> prosedur LOO bersarang dijalankan ulang untuk setiap pengacakan:</p>
-<div class="eq"><span class="ex">p<sub>perm</sub> = <span class="fr"><span>1 + #{ b : BA<sub>b</sub> ≥ BA<sub>obs</sub> }</span><span>1 + B</span></span></span><span class="no">(6.13)</span></div>
+<div class="eq" data-lv="inti"><span class="ex">p<sub>perm</sub> = <span class="fr"><span>1 + #{ b : BA<sub>b</sub> ≥ BA<sub>obs</sub> }</span><span>1 + B</span></span></span><span class="lv inti">inti · wajib paham</span><span class="no">(6.13)</span></div>
+<div class="mini" data-easy><b>Contoh hitung mini (6.13)</b> Dari B = 100 pengacakan, 40 menghasilkan BA setinggi atau lebih tinggi daripada BA asli, sehingga p = (1 + 40)/(1 + 100) ≈ <b>0,41</b>. Artinya hasil asli tidak istimewa dibanding label acak.</div><!--/mini-->
 <p>Uji ini tidak mengasumsikan distribusi apa pun dan secara otomatis memperhitungkan optimisme dari pemilihan λ, karena pemilihan itu juga diulang pada data acak. Penambahan 1 pada pembilang dan penyebut membuat p tidak pernah 0 (Phipson &amp; Smyth, 2010). Dengan B = 100, p terkecil yang dapat dicapai ≈ 0,0099; galat Monte Carlo p ≈ √(p(1−p)/B).</p>
 
 <h3 id="p6-12">6.12 Hasil pada data</h3>
+<p class="gist" data-easy><b>Singkatnya:</b> Bandingkan akurasi dengan pembanding kelas mayoritas (51,8%) dan AUC dengan 0,5, lalu lihat p permutasi.</p>
 <div class="live"><span class="lt">Hasil pada data</span><div id="o6"></div></div>
 
 <h3 id="p6-13">6.13 Pertanyaan penguji</h3>
@@ -1015,14 +1218,27 @@ textarea{width:100%;min-height:140px;font:13px/1.4 ui-monospace,monospace;border
 <nav class="toc" aria-label="Isi poin 7"><b>Isi</b>
 <a href="#p7-1">7.1 Jawaban pertanyaan penelitian</a><a href="#p7-2">7.2 Lima kriteria</a><a href="#p7-3">7.3 Analisis sensitivitas</a><a href="#p7-4">7.4 Perancu instrumen</a><a href="#p7-5">7.5 Perbandingan dengan literatur</a><a href="#p7-6">7.6 Keterbatasan</a><a href="#p7-7">7.7 Rekomendasi</a><a href="#p7-8">7.8 Rumusan kesimpulan</a><a href="#p7-9">7.9 Pertanyaan penguji</a><a href="#p7-10">7.10 Daftar pustaka</a><a href="#p7-11">7.11 Lampiran: daftar rumus</a></nav>
 
+
+
+
+
+<!--pemula--><div class="easy" data-easy><p class="ek">Untuk pemula · mulai dari sini</p>
+<p><b>Pengibaratan.</b> Seperti hakim yang menimbang semua bukti dari Poin 1–6, memeriksa apakah bukti itu tetap sama bila cara mengukurnya diubah, dan mencari penjelasan lain sebelum memutuskan.</p>
+<p><b>Yang dikerjakan, dalam bahasa sehari-hari:</b></p><ol><li>Jawab kedua pertanyaan penelitian.</li><li>Periksa lima kriteria “ada beda yang berguna”.</li><li>Ulangi seluruh analisis dengan 19 pengaturan berbeda.</li><li>Cari perancu, yaitu penjelasan lain selain depresi.</li><li>Bandingkan dengan literatur, lalu tulis keterbatasan dan rekomendasi.</li></ol>
+<p><b>Istilah penting</b></p><dl class="gl"><dt>Analisis sensitivitas</dt><dd>mengulang analisis dengan pilihan teknis lain untuk melihat apakah hasil berubah</dd><dt>Perancu</dt><dd>faktor lain yang bisa menimbulkan perbedaan, misal pengaturan alat</dd><dt>Eksploratif</dt><dd>temuan dari mencoba-coba setelah melihat data; harus dikonfirmasi pada data baru</dd><dt>Keterbatasan</dt><dd>hal yang membatasi seberapa jauh kesimpulan boleh ditarik</dd></dl>
+</div><!--/pemula-->
+
 <h3 id="p7-1">7.1 Jawaban pertanyaan penelitian</h3>
+<p class="gist" data-easy><b>Singkatnya:</b> Jawaban singkat untuk kedua pertanyaan penelitian, beserta buktinya.</p>
 <div class="live"><span class="lt">Hasil pada data</span><div id="o7a"></div></div>
 
 <h3 id="p7-2">7.2 Lima kriteria</h3>
+<p class="gist" data-easy><b>Singkatnya:</b> Lima pertanyaan sederhana yang harus terjawab “ya” sebelum kita berani menyebut ada perbedaan yang berguna.</p>
 <p>Sebuah fitur layak disebut <b>berbeda antara kelompok</b> bila kriteria 1, 2, 3, dan 5 terpenuhi; layak disebut <b>berguna untuk klasifikasi individu</b> bila kriteria 4 juga terpenuhi.</p>
 <div class="live"><span class="lt">Hasil pada data</span><div id="o7b"></div></div>
 
 <h3 id="p7-3">7.3 Analisis sensitivitas</h3>
+<p class="gist" data-easy><b>Singkatnya:</b> Seluruh analisis diulang dengan 19 pengaturan. Kesimpulan yang kokoh tidak boleh berubah hanya karena satu pilihan teknis.</p>
 <p>Kesimpulan yang bergantung pada satu pilihan pra-pemrosesan atau batas pita tidak kokoh. Seluruh pipeline dijalankan ulang untuk 19 konfigurasi dengan mesin hitung halaman ini pada 27 + 29 rekaman. Setiap baris mengubah satu atau dua parameter dari bawaan (D). Sel berwarna menandai q &lt; 0,05 atau akurasi dengan batas bawah CI di atas 52%.</p>
 <div class="scroll"><table class="small exp" id="sensTab"></table></div>
 <p class="cap">Tabel 7.1. θ% dan α% = daya relatif rata-rata 17 kanal (sehat → MDD); q = FDR atas 8 fitur; akurasi dan AUC dari LOO bersarang; p<sub>perm</sub> dihitung (B = 100) untuk konfigurasi yang akurasinya di atas peluang.</p>
@@ -1034,6 +1250,7 @@ textarea{width:100%;min-height:140px;font:13px/1.4 ui-monospace,monospace;border
 </ol>
 
 <h3 id="p7-4">7.4 Perancu instrumen</h3>
+<p class="gist" data-easy><b>Singkatnya:</b> Perancu adalah penjelasan lain selain depresi. Di sini kedua kelompok tampaknya direkam dengan pengaturan alat berbeda, sehingga “perbedaan” bisa berasal dari alat.</p>
 <p>Dua tanda menunjukkan bahwa rekaman kedua kelompok tidak sepenuhnya diperoleh dengan kondisi teknis yang sama:</p>
 <div class="scroll"><table class="small"><thead><tr><th>Tanda</th><th class="H">Sehat</th><th class="D">MDD</th><th>Bukti asal instrumen</th></tr></thead><tbody>
 <tr><td><b>Derau pita sempit di pita theta</b></td><td>12 dari 27 rekaman</td><td>1 dari 29 (pada 6,0 Hz); 2 lainnya hanya pada 44 Hz</td><td>FWHM ≤ 0,4 Hz, tinggi 50–280× lantai, ada di semua kanal, disertai harmonik dan garis 39–45 Hz</td></tr>
@@ -1042,6 +1259,7 @@ textarea{width:100%;min-height:140px;font:13px/1.4 ui-monospace,monospace;border
 <p>Kemungkinan penjelasan: kedua kelompok direkam pada sesi, konfigurasi perangkat lunak, atau pengaturan filter yang berbeda. Akibatnya, setiap fitur yang memuat informasi &lt; 3 Hz (termasuk penyebut daya relatif bila dimulai dari 1 Hz) atau frekuensi derau dapat “membedakan” kelompok tanpa melibatkan otak. Inilah mekanisme yang paling mungkin di balik akurasi tinggi yang dilaporkan dengan validasi longgar pada dataset ini. Pada konfigurasi bawaan, kedua perancu telah ditekan (derau diinterpolasi; penyebut dimulai dari 1 Hz dan pengaruhnya diuji pada 2–40 Hz) dan hasilnya nol.</p>
 
 <h3 id="p7-5">7.5 Perbandingan dengan literatur</h3>
+<p class="gist" data-easy><b>Singkatnya:</b> Hasil kita dibandingkan dengan penelitian lain, termasuk meta-analisis yang juga tidak menemukan efek yang konsisten.</p>
 <div class="scroll"><table class="small"><thead><tr><th>Hipotesis</th><th>Literatur</th><th>Penelitian ini</th></tr></thead><tbody>
 <tr><td>FAA lebih rendah pada MDD</td><td>Meta-analisis van der Vinne dkk. (2017): 1.883 MDD vs 2.161 kontrol, d = −0,007, tidak bermakna; efek kecil hanya pada subkelompok perempuan dan usia lanjut</td><td>d = −0,48 [CI memuat 0], q = 0,26: tidak ada bukti; arah sesuai Davidson tetapi tidak meyakinkan</td></tr>
 <tr><td>Alpha lebih tinggi pada MDD</td><td>Temuan tidak konsisten; Newson &amp; Thiagarajan (2019): perubahan kecil dan heterogen</td><td>Alpha relatif sedikit lebih rendah pada MDD (d = −0,21), tidak bermakna</td></tr>
@@ -1051,6 +1269,7 @@ textarea{width:100%;min-height:140px;font:13px/1.4 ui-monospace,monospace;border
 </tbody></table></div>
 
 <h3 id="p7-6">7.6 Keterbatasan</h3>
+<p class="gist" data-easy><b>Singkatnya:</b> Hal-hal yang membatasi seberapa jauh kesimpulan boleh ditarik.</p>
 <ol>
 <li><b>Ukuran sampel</b>: 27 + 29 subjek; daya ≈ 46% untuk d = 0,5. Efek kecil–sedang tidak dapat disingkirkan.</li>
 <li><b>Kovariat tidak tersedia</b> per subjek: usia, jenis kelamin (proporsi laki-laki 70% vs 50%), keparahan, riwayat dan status obat, waktu perekaman.</li>
@@ -1062,6 +1281,7 @@ textarea{width:100%;min-height:140px;font:13px/1.4 ui-monospace,monospace;border
 </ol>
 
 <h3 id="p7-7">7.7 Rekomendasi</h3>
+<p class="gist" data-easy><b>Singkatnya:</b> Saran untuk penelitian berikutnya.</p>
 <ol>
 <li>Laporkan selalu ukuran efek dan CI bersama p; gunakan koreksi berganda yang ditetapkan sebelumnya.</li>
 <li>Validasi model selalu pada tingkat subjek dengan seluruh pra-pemrosesan di dalam lipatan; sertakan uji permutasi.</li>
@@ -1071,6 +1291,7 @@ textarea{width:100%;min-height:140px;font:13px/1.4 ui-monospace,monospace;border
 </ol>
 
 <h3 id="p7-8">7.8 Rumusan kesimpulan</h3>
+<p class="gist" data-easy><b>Singkatnya:</b> Rumusan kesimpulan yang siap dipakai di laporan atau presentasi.</p>
 <div class="blk" id="o7c"></div>
 
 <h3 id="p7-9">7.9 Pertanyaan penguji</h3>
@@ -1105,6 +1326,7 @@ textarea{width:100%;min-height:140px;font:13px/1.4 ui-monospace,monospace;border
 </ol>
 
 <h3 id="p7-11">7.11 Lampiran: daftar rumus</h3>
+<p class="small">★ = rumus inti (perlu dipahami, ada contoh hitung mini); tanpa tanda = rumus lanjutan.</p>
 <div class="scroll"><table class="small"><thead><tr><th>No.</th><th>Rumus</th><th>No.</th><th>Rumus</th></tr></thead><tbody id="eqIndex"></tbody></table></div>
 <div class="navb"><a class="btn ghost" href="#p6">← Poin 6</a><a class="btn ghost" href="#p0">Kembali ke ringkasan</a></div>
 </div></section>
@@ -1113,10 +1335,10 @@ textarea{width:100%;min-height:140px;font:13px/1.4 ui-monospace,monospace;border
 <div class="scrim" id="scrim"></div>
 <aside class="side" id="side" aria-label="Navigasi">
  <div class="brand"><svg viewBox="0 0 240 24" preserveAspectRatio="none" aria-hidden="true"><path d="M0 12 L2 10.7 L4 9.5 L6 8.4 L8 7.3 L10 6.3 L12 5.5 L14 4.9 L16 4.4 L18 4.1 L20 4.0 L22 4.1 L24 4.4 L26 4.9 L28 5.5 L30 6.3 L32 7.3 L34 8.4 L36 9.5 L38 10.7 L40 12.0 L42 13.3 L44 14.5 L46 15.6 L48 16.7 L50 17.7 L52 18.5 L54 19.1 L56 19.6 L58 19.9 L60 20.0 L62 19.9 L64 19.6 L66 19.1 L68 18.5 L70 17.7 L72 16.7 L74 15.6 L76 14.5 L78 13.3 L80 12.0 L82 10.7 L84 9.5 L86 8.4 L88 7.3 L90 6.3 L92 5.5 L94 4.9 L96 4.4 L98 4.1 L100 4.0 L102 4.1 L104 4.4 L106 4.9 L108 5.5 L110 6.3 L112 7.3 L114 8.4 L116 9.5 L118 10.7 L120 12.0 L122 10.5 L124 9.2 L126 8.1 L128 7.4 L130 7.2 L132 7.4 L134 8.1 L136 9.2 L138 10.5 L140 12.0 L142 13.5 L144 14.8 L146 15.9 L148 16.6 L150 16.8 L152 16.6 L154 15.9 L156 14.8 L158 13.5 L160 12.0 L162 10.5 L164 9.2 L166 8.1 L168 7.4 L170 7.2 L172 7.4 L174 8.1 L176 9.2 L178 10.5 L180 12.0 L182 13.5 L184 14.8 L186 15.9 L188 16.6 L190 16.8 L192 16.6 L194 15.9 L196 14.8 L198 13.5 L200 12.0 L202 10.5 L204 9.2 L206 8.1 L208 7.4 L210 7.2 L212 7.4 L214 8.1 L216 9.2 L218 10.5 L220 12.0 L222 13.5 L224 14.8 L226 15.9 L228 16.6 L230 16.8 L232 16.6 L234 15.9 L236 14.8 L238 13.5 L240 12.0" fill="none" stroke="var(--h)" stroke-width="1.6"/></svg><b>EEG alpha &amp; theta: MDD vs sehat</b><span>Dataset Mumtaz (2016) · 27 + 29 subjek</span></div>
- <div class="grp">Ringkasan</div><nav><a href="#p0" data-t="Ringkasan & alur"><span class="n">★</span><span>Ringkasan &amp; alur<small>Penelitian, desain, flow</small></span><span></span></a></nav>
+ <div class="grp">Ringkasan</div><nav><a href="#p0" data-t="Ringkasan & alur"><span class="n">★</span><span>Ringkasan &amp; alur<small>Penelitian, desain, alur</small></span><span></span></a></nav>
  <div class="grp">Poin 1–6 · satu poin per anggota</div><nav><a href="#p1" data-t="Poin 1 · Dataset"><span class="n">1</span><span>Dataset<small data-owner="1">Anggota 1</small></span><span class="bdg" id="bFiles"></span></a><a href="#p2" data-t="Poin 2 · Pembersihan sinyal"><span class="n">2</span><span>Pembersihan sinyal<small data-owner="2">Anggota 2</small></span><span></span></a><a href="#p3" data-t="Poin 3 · Spektrum"><span class="n">3</span><span>Spektrum<small data-owner="3">Anggota 3</small></span><span></span></a><a href="#p4" data-t="Poin 4 · Fitur"><span class="n">4</span><span>Fitur<small data-owner="4">Anggota 4</small></span><span></span></a><a href="#p5" data-t="Poin 5 · Perbandingan"><span class="n">5</span><span>Perbandingan<small data-owner="5">Anggota 5</small></span><span></span></a><a href="#p6" data-t="Poin 6 · Uji model"><span class="n">6</span><span>Uji model<small data-owner="6">Anggota 6</small></span><span></span></a></nav>
  <div class="grp">Sintesis</div><nav><a href="#p7" data-t="Poin 7 · Kesimpulan"><span class="n">7</span><span>Kesimpulan<small>Semua anggota</small></span><span></span></a></nav>
- <div class="sfoot"><button id="theme" type="button">Tema: otomatis</button><span>Semua perhitungan berjalan lokal di browser; data tidak dikirim ke mana pun. Alat penelitian dan pembelajaran, bukan alat diagnosis.</span></div>
+ <div class="sfoot"><button id="theme" type="button">Tema: otomatis</button><button id="easyBtn" type="button">Bantuan pemula: tampil</button><span>Semua perhitungan berjalan lokal di browser; data tidak dikirim ke mana pun. Alat penelitian dan pembelajaran, bukan alat diagnosis.</span></div>
 </aside>
 </div>
 <script>
@@ -1473,6 +1695,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')closeSide()});
 {const TH=['auto','light','dark'],TL={auto:'otomatis',light:'terang',dark:'gelap'};let t=localStorage.getItem('eegTema')||'auto';
  const set=()=>{if(t==='auto')document.documentElement.removeAttribute('data-theme');else document.documentElement.dataset.theme=t;$('#theme').textContent='Tema: '+TL[t]};set();
  $('#theme').addEventListener('click',()=>{t=TH[(TH.indexOf(t)+1)%3];localStorage.setItem('eegTema',t);set()})}
+{const b=$('#easyBtn');let on=localStorage.getItem('eegPemula')!=='0';const set=()=>{document.body.classList.toggle('nob',!on);b.textContent='Bantuan pemula: '+(on?'tampil':'sembunyi');b.setAttribute('aria-pressed',on)};set();b.addEventListener('click',()=>{on=!on;localStorage.setItem('eegPemula',on?'1':'0');set()})}
 /* nama anggota: disimpan di browser ini */
 let NAMA=[];try{NAMA=JSON.parse(localStorage.getItem('eegNama')||'[]')}catch(e){NAMA=[]}
 function showNames(){document.querySelectorAll('[data-owner]').forEach(el=>{const i=+el.dataset.owner;el.textContent=(NAMA[i]||'').trim()||'Anggota '+i});
@@ -1530,7 +1753,7 @@ $('#r6tab').innerHTML=DEF.map(r=>`<tr><td>${r[0]}</td><td class="n">${r[1]}</td>
  let g0='';SENS.forEach(r=>{if(r.g!==g0){g0=r.g;o+=`<tr><th colspan="12">${r.g}</th></tr>`}
   o+=`<tr${r.id==='D'?' class="hl"':''}><td><b>${r.id}</b></td><td>${r.nm}</td><td class="n">${fmt(r.thH,1)} → ${fmt(r.thD,1)}</td><td${sg(r.qth<0.05)}>${q(r.qth)}</td><td class="n">${fmt(r.alH,1)} → ${fmt(r.alD,1)}</td><td${sg(r.qal<0.05)}>${q(r.qal)}</td><td${sg(r.qfaa<0.05)}>${q(r.qfaa)}</td><td${sg(r.minq<0.05)}>${q(r.minq)}</td><td${sg(r.ci[0]>29/56)}>${pct0(r.acc)} [${ci0(r.ci)}]</td><td class="n">${fmt(r.auc,2)}</td><td class="n">${fmt(r.lam,1)}</td><td${sg(r.perm!=null&&r.perm<0.05)}>${r.perm==null?'–':fmt(r.perm,3)}</td></tr>`});
  $('#sensTab').innerHTML=o+'</tbody>'}
-function renderEqIndex(){const eqs=[...document.querySelectorAll('.tab .eq')].map(e=>{let h=e.previousElementSibling;while(h&&h.tagName!=='H3')h=h.previousElementSibling;return [e.querySelector('.no').textContent.replace(/[()]/g,''),h?h.textContent.replace(/^[\dR]+\.\d+\s*/,''):'']});
+function renderEqIndex(){const eqs=[...document.querySelectorAll('.tab .eq')].map(e=>{let h=e.previousElementSibling;while(h&&h.tagName!=='H3')h=h.previousElementSibling;return [e.querySelector('.no').textContent.replace(/[()]/g,'')+(e.dataset.lv==='inti'?' ★':''),h?h.textContent.replace(/^[\dR]+\.\d+\s*/,''):'']});
   const half=Math.ceil(eqs.length/2);let o='';for(let i=0;i<half;i++){const a=eqs[i],b=eqs[i+half];o+=`<tr><td class="n">${a[0]}</td><td>${esc(a[1])}</td><td class="n">${b?b[0]:''}</td><td>${b?esc(b[1]):''}</td></tr>`}$('#eqIndex').innerHTML=o}
 
 /* =====================================================================

@@ -40,6 +40,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')closeSide()});
 {const TH=['auto','light','dark'],TL={auto:'otomatis',light:'terang',dark:'gelap'};let t=localStorage.getItem('eegTema')||'auto';
  const set=()=>{if(t==='auto')document.documentElement.removeAttribute('data-theme');else document.documentElement.dataset.theme=t;$('#theme').textContent='Tema: '+TL[t]};set();
  $('#theme').addEventListener('click',()=>{t=TH[(TH.indexOf(t)+1)%3];localStorage.setItem('eegTema',t);set()})}
+{const b=$('#easyBtn');let on=localStorage.getItem('eegPemula')!=='0';const set=()=>{document.body.classList.toggle('nob',!on);b.textContent='Bantuan pemula: '+(on?'tampil':'sembunyi');b.setAttribute('aria-pressed',on)};set();b.addEventListener('click',()=>{on=!on;localStorage.setItem('eegPemula',on?'1':'0');set()})}
 /* nama anggota: disimpan di browser ini */
 let NAMA=[];try{NAMA=JSON.parse(localStorage.getItem('eegNama')||'[]')}catch(e){NAMA=[]}
 function showNames(){document.querySelectorAll('[data-owner]').forEach(el=>{const i=+el.dataset.owner;el.textContent=(NAMA[i]||'').trim()||'Anggota '+i});
@@ -97,7 +98,7 @@ $('#r6tab').innerHTML=DEF.map(r=>`<tr><td>${r[0]}</td><td class="n">${r[1]}</td>
  let g0='';SENS.forEach(r=>{if(r.g!==g0){g0=r.g;o+=`<tr><th colspan="12">${r.g}</th></tr>`}
   o+=`<tr${r.id==='D'?' class="hl"':''}><td><b>${r.id}</b></td><td>${r.nm}</td><td class="n">${fmt(r.thH,1)} → ${fmt(r.thD,1)}</td><td${sg(r.qth<0.05)}>${q(r.qth)}</td><td class="n">${fmt(r.alH,1)} → ${fmt(r.alD,1)}</td><td${sg(r.qal<0.05)}>${q(r.qal)}</td><td${sg(r.qfaa<0.05)}>${q(r.qfaa)}</td><td${sg(r.minq<0.05)}>${q(r.minq)}</td><td${sg(r.ci[0]>29/56)}>${pct0(r.acc)} [${ci0(r.ci)}]</td><td class="n">${fmt(r.auc,2)}</td><td class="n">${fmt(r.lam,1)}</td><td${sg(r.perm!=null&&r.perm<0.05)}>${r.perm==null?'–':fmt(r.perm,3)}</td></tr>`});
  $('#sensTab').innerHTML=o+'</tbody>'}
-function renderEqIndex(){const eqs=[...document.querySelectorAll('.tab .eq')].map(e=>{let h=e.previousElementSibling;while(h&&h.tagName!=='H3')h=h.previousElementSibling;return [e.querySelector('.no').textContent.replace(/[()]/g,''),h?h.textContent.replace(/^[\dR]+\.\d+\s*/,''):'']});
+function renderEqIndex(){const eqs=[...document.querySelectorAll('.tab .eq')].map(e=>{let h=e.previousElementSibling;while(h&&h.tagName!=='H3')h=h.previousElementSibling;return [e.querySelector('.no').textContent.replace(/[()]/g,'')+(e.dataset.lv==='inti'?' ★':''),h?h.textContent.replace(/^[\dR]+\.\d+\s*/,''):'']});
   const half=Math.ceil(eqs.length/2);let o='';for(let i=0;i<half;i++){const a=eqs[i],b=eqs[i+half];o+=`<tr><td class="n">${a[0]}</td><td>${esc(a[1])}</td><td class="n">${b?b[0]:''}</td><td>${b?esc(b[1]):''}</td></tr>`}$('#eqIndex').innerHTML=o}
 
 /* =====================================================================

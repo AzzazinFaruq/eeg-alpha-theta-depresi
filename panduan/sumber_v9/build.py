@@ -91,7 +91,7 @@ sections = '\n'.join(eqs(open(P(f's{i}.html'), encoding='utf-8').read()) for i i
 
 css = open(P('css.css'), encoding='utf-8').read()
 ui = open(P('ui.js'), encoding='utf-8').read()
-NAV = [('p0','★','Ringkasan &amp; alur','Penelitian, desain, flow',None),('p1','1','Dataset',None,1),('p2','2','Pembersihan sinyal',None,2),('p3','3','Spektrum',None,3),('p4','4','Fitur',None,4),('p5','5','Perbandingan',None,5),('p6','6','Uji model',None,6),('p7','7','Kesimpulan','Semua anggota',None)]
+NAV = [('p0','★','Ringkasan &amp; alur','Penelitian, desain, alur',None),('p1','1','Dataset',None,1),('p2','2','Pembersihan sinyal',None,2),('p3','3','Spektrum',None,3),('p4','4','Fitur',None,4),('p5','5','Perbandingan',None,5),('p6','6','Uji model',None,6),('p7','7','Kesimpulan','Semua anggota',None)]
 def nav(i):
     id_, n, t, sub, o = NAV[i]
     tt = re.sub('&amp;', '&', t)
@@ -104,7 +104,7 @@ side = f'''<aside class="side" id="side" aria-label="Navigasi">
  <div class="grp">Ringkasan</div><nav>{nav(0)}</nav>
  <div class="grp">Poin 1–6 · satu poin per anggota</div><nav>{''.join(nav(i) for i in range(1,7))}</nav>
  <div class="grp">Sintesis</div><nav>{nav(7)}</nav>
- <div class="sfoot"><button id="theme" type="button">Tema: otomatis</button><span>Semua perhitungan berjalan lokal di browser; data tidak dikirim ke mana pun. Alat penelitian dan pembelajaran, bukan alat diagnosis.</span></div>
+ <div class="sfoot"><button id="theme" type="button">Tema: otomatis</button><button id="easyBtn" type="button">Bantuan pemula: tampil</button><span>Semua perhitungan berjalan lokal di browser; data tidak dikirim ke mana pun. Alat penelitian dan pembelajaran, bukan alat diagnosis.</span></div>
 </aside>'''
 html = f'''<!DOCTYPE html>
 <html lang="id">
