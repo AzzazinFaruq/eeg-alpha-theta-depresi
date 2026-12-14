@@ -1,0 +1,108 @@
+<!-- ===================== POIN 7 · KESIMPULAN ===================== -->
+<section class="tab" id="p7"><div class="wrap">
+<div class="ponly phdr"><b>Poin 7 · Kesimpulan</b> · Perbandingan Aktivitas Gelombang Alpha dan Theta pada Sinyal EEG antara Pasien Depresi dan Manusia Sehat · <span data-pdate></span></div>
+<div class="phead"><div><p class="kick">Poin 7 dari 7</p><h2>Kesimpulan</h2></div><span class="owner">Penanggung jawab: <b>semua anggota</b></span></div>
+<p class="lead">Sintesis hasil Poin 1–6 menjadi jawaban atas dua pertanyaan penelitian, diuji terhadap lima kriteria, analisis sensitivitas atas 19 konfigurasi, dan kemungkinan perancu instrumen; ditutup dengan perbandingan literatur, keterbatasan, dan rekomendasi.</p>
+<div class="spec">
+ <div><b>Tujuan</b><span>Menarik kesimpulan yang didukung data, beserta batas keberlakuannya.</span></div>
+ <div><b>Masukan</b><span>Tabel efek dan q (Poin 5); metrik, CI, dan p permutasi (Poin 6); statistik kualitas data (Poin 2–3)</span></div>
+ <div><b>Proses</b><span>Lima kriteria → analisis sensitivitas → evaluasi perancu → perbandingan literatur</span></div>
+ <div><b>Keluaran</b><span>Jawaban RQ1 dan RQ2, keterbatasan, rekomendasi</span></div>
+</div>
+<button class="btn ghost prbtn noprint" type="button" data-print>Cetak / simpan PDF Poin 7</button>
+<nav class="toc" aria-label="Isi poin 7"><b>Isi</b>
+<a href="#p7-1">7.1 Jawaban pertanyaan penelitian</a><a href="#p7-2">7.2 Lima kriteria</a><a href="#p7-3">7.3 Analisis sensitivitas</a><a href="#p7-4">7.4 Perancu instrumen</a><a href="#p7-5">7.5 Perbandingan dengan literatur</a><a href="#p7-6">7.6 Keterbatasan</a><a href="#p7-7">7.7 Rekomendasi</a><a href="#p7-8">7.8 Rumusan kesimpulan</a><a href="#p7-9">7.9 Pertanyaan penguji</a><a href="#p7-10">7.10 Daftar pustaka</a><a href="#p7-11">7.11 Lampiran: daftar rumus</a></nav>
+
+<h3 id="p7-1">7.1 Jawaban pertanyaan penelitian</h3>
+<div class="live"><span class="lt">Hasil pada data</span><div id="o7a"></div></div>
+
+<h3 id="p7-2">7.2 Lima kriteria</h3>
+<p>Sebuah fitur layak disebut <b>berbeda antara kelompok</b> bila kriteria 1, 2, 3, dan 5 terpenuhi; layak disebut <b>berguna untuk klasifikasi individu</b> bila kriteria 4 juga terpenuhi.</p>
+<div class="live"><span class="lt">Hasil pada data</span><div id="o7b"></div></div>
+
+<h3 id="p7-3">7.3 Analisis sensitivitas</h3>
+<p>Kesimpulan yang bergantung pada satu pilihan pra-pemrosesan atau batas pita tidak kokoh. Seluruh pipeline dijalankan ulang untuk 19 konfigurasi dengan mesin hitung halaman ini pada 27 + 29 rekaman. Setiap baris mengubah satu atau dua parameter dari bawaan (D). Sel berwarna menandai q &lt; 0,05 atau akurasi dengan batas bawah CI di atas 52%.</p>
+<div class="scroll"><table class="small exp" id="sensTab"></table></div>
+<p class="cap">Tabel 7.1. θ% dan α% = daya relatif rata-rata 17 kanal (sehat → MDD); q = FDR atas 8 fitur; akurasi dan AUC dari LOO bersarang; p<sub>perm</sub> dihitung (B = 100) untuk konfigurasi yang akurasinya di atas peluang.</p>
+<h4>Pembacaan</h4>
+<ol>
+<li><b>Konfigurasi yang sah secara metodologis</b> (D, C, E, F, G, I, J, K, L, M, N, O, P, Q): tidak ada satu pun fitur theta atau alpha dengan q &lt; 0,05, dan tidak ada akurasi yang batas bawah CI-nya melampaui 52%. Kesimpulan nol kokoh terhadap referensi, ambang penolakan, rentang daya total, dan batas pita theta/alpha.</li>
+<li><b>Derau pita sempit dibiarkan</b> (A, B): muncul “temuan” theta relatif lebih tinggi pada kelompok sehat (34,2% vs 17,0%; q = 0,002) dan akurasi 64% (p<sub>perm</sub> = 0,03). Ini artefak instrumen (Poin 2.7): derau 4,4–5,6 Hz hampir hanya ada pada rekaman sehat.</li>
+<li><b>Daya total 2–40 Hz</b> (H) dan <b>pita di luar theta–alpha</b> (R: 15–30 Hz; S: 1–4 Hz): akurasi naik ke 70–73% dan AUC 0,70–0,76. Peningkatan ini tidak datang dari theta atau alpha (q theta/alpha tetap tidak bermakna pada H), melainkan dari perbedaan bentuk spektrum &lt; 3 Hz dan beta yang juga dapat berasal dari instrumen (7.4). Konfigurasi ini juga dipilih setelah melihat data, sehingga bersifat eksploratif.</li>
+</ol>
+
+<h3 id="p7-4">7.4 Perancu instrumen</h3>
+<p>Dua tanda menunjukkan bahwa rekaman kedua kelompok tidak sepenuhnya diperoleh dengan kondisi teknis yang sama:</p>
+<div class="scroll"><table class="small"><thead><tr><th>Tanda</th><th class="H">Sehat</th><th class="D">MDD</th><th>Bukti asal instrumen</th></tr></thead><tbody>
+<tr><td><b>Derau pita sempit di pita theta</b></td><td>12 dari 27 rekaman</td><td>1 dari 29 (pada 6,0 Hz); 2 lainnya hanya pada 44 Hz</td><td>FWHM ≤ 0,4 Hz, tinggi 50–280× lantai, ada di semua kanal, disertai harmonik dan garis 39–45 Hz</td></tr>
+<tr><td><b>Indeks LF = log<sub>10</sub>[P(1 Hz)/P(3 Hz)]</b></td><td>rerata +0,43; 4 dari 27 negatif</td><td>rerata −0,51; 27 dari 29 negatif</td><td>Pemisahan hampir sempurna antarkelompok pada frekuensi yang terutama ditentukan filter lolos-tinggi; tidak ada mekanisme fisiologis yang dikenal untuk perbedaan sebesar ini</td></tr>
+</tbody></table></div>
+<p>Kemungkinan penjelasan: kedua kelompok direkam pada sesi, konfigurasi perangkat lunak, atau pengaturan filter yang berbeda. Akibatnya, setiap fitur yang memuat informasi &lt; 3 Hz (termasuk penyebut daya relatif bila dimulai dari 1 Hz) atau frekuensi derau dapat “membedakan” kelompok tanpa melibatkan otak. Inilah mekanisme yang paling mungkin di balik akurasi tinggi yang dilaporkan dengan validasi longgar pada dataset ini. Pada konfigurasi bawaan, kedua perancu telah ditekan (derau diinterpolasi; penyebut dimulai dari 1 Hz dan pengaruhnya diuji pada 2–40 Hz) dan hasilnya nol.</p>
+
+<h3 id="p7-5">7.5 Perbandingan dengan literatur</h3>
+<div class="scroll"><table class="small"><thead><tr><th>Hipotesis</th><th>Literatur</th><th>Penelitian ini</th></tr></thead><tbody>
+<tr><td>FAA lebih rendah pada MDD</td><td>Meta-analisis van der Vinne dkk. (2017): 1.883 MDD vs 2.161 kontrol, d = −0,007, tidak bermakna; efek kecil hanya pada subkelompok perempuan dan usia lanjut</td><td>d = −0,48 [CI memuat 0], q = 0,26: tidak ada bukti; arah sesuai Davidson tetapi tidak meyakinkan</td></tr>
+<tr><td>Alpha lebih tinggi pada MDD</td><td>Temuan tidak konsisten; Newson &amp; Thiagarajan (2019): perubahan kecil dan heterogen</td><td>Alpha relatif sedikit lebih rendah pada MDD (d = −0,21), tidak bermakna</td></tr>
+<tr><td>Theta berubah pada MDD</td><td>Hasil bercampur; theta frontal-midline lebih terkait respons terapi daripada diagnosis (Pizzagalli, 2011; Arns dkk., 2016)</td><td>d = −0,01 (relatif), 0,18 (absolut): tidak ada beda</td></tr>
+<tr><td>PAF lebih rendah pada MDD</td><td>Tidak konsisten</td><td>PAF justru sedikit lebih tinggi (d = 0,46), q = 0,26</td></tr>
+<tr><td>Klasifikasi MDD dari EEG istirahat</td><td>Banyak laporan 85–99% pada dataset ini, umumnya dengan validasi tingkat epoch; tinjauan independen menyoroti kebocoran dan n kecil</td><td>Validasi tingkat subjek bersarang: 46%, AUC 0,47, setara peluang</td></tr>
+</tbody></table></div>
+
+<h3 id="p7-6">7.6 Keterbatasan</h3>
+<ol>
+<li><b>Ukuran sampel</b>: 27 + 29 subjek; daya ≈ 46% untuk d = 0,5. Efek kecil–sedang tidak dapat disingkirkan.</li>
+<li><b>Kovariat tidak tersedia</b> per subjek: usia, jenis kelamin (proporsi laki-laki 70% vs 50%), keparahan, riwayat dan status obat, waktu perekaman.</li>
+<li><b>Perancu instrumen</b> yang berbeda antarkelompok (7.4) tidak dapat dipisahkan sepenuhnya dari efek kelompok.</li>
+<li><b>Pembersihan</b> berbasis ambang amplitudo; artefak otot ringan dan sisa okular di bawah 100 µV dapat lolos. ICA tidak dipakai.</li>
+<li><b>Fitur</b>: daya pita memuat komponen aperiodik; pemisahan periodik–aperiodik tidak dilakukan.</li>
+<li><b>Heterogenitas MDD</b>: subtipe dan komorbiditas (misalnya kecemasan) tidak dibedakan.</li>
+<li><b>Satu dataset, satu lokasi</b>; tidak ada validasi eksternal.</li>
+</ol>
+
+<h3 id="p7-7">7.7 Rekomendasi</h3>
+<ol>
+<li>Laporkan selalu ukuran efek dan CI bersama p; gunakan koreksi berganda yang ditetapkan sebelumnya.</li>
+<li>Validasi model selalu pada tingkat subjek dengan seluruh pra-pemrosesan di dalam lipatan; sertakan uji permutasi.</li>
+<li>Periksa kualitas dan karakteristik instrumen per kelompok (derau, bentuk spektrum frekuensi rendah, laju penolakan) sebelum menafsirkan perbedaan.</li>
+<li>Penelitian lanjutan: sampel lebih besar dan multisenter (mis. TDBRAIN, n &gt; 1.000), kovariat lengkap, pemisahan spektrum periodik–aperiodik (specparam), ICA, dan validasi eksternal.</li>
+<li>Arah yang lebih menjanjikan menurut literatur: memprediksi respons terapi (tujuan asli dataset ini) daripada diagnosis.</li>
+</ol>
+
+<h3 id="p7-8">7.8 Rumusan kesimpulan</h3>
+<div class="blk" id="o7c"></div>
+
+<h3 id="p7-9">7.9 Pertanyaan penguji</h3>
+<div class="qa">
+<details><summary>Hasilnya negatif. Apa kontribusi penelitian ini?</summary><p>(1) Estimasi efek dengan CI untuk delapan fitur yang banyak diklaim; (2) bukti bahwa klasifikasi yang benar-benar bebas kebocoran setara peluang pada dataset yang sering dilaporkan &gt; 90%; (3) identifikasi dua perancu instrumen yang dapat menghasilkan temuan palsu; (4) pipeline terbuka yang dapat diulang. Hasil nol yang dilaporkan dengan benar mengurangi bias publikasi.</p></details>
+<details><summary>Apakah ini membuktikan EEG tidak berguna untuk depresi?</summary><p>Tidak. Kesimpulan hanya berlaku untuk fitur daya theta–alpha, FAA, dan frekuensi alpha pada EEG istirahat mata tertutup, sampel ini, dan ukuran ini. Efek kecil, subkelompok tertentu, fitur lain (konektivitas, kompleksitas, ERP), atau tujuan lain (respons terapi) tidak diuji.</p></details>
+<details><summary>Mengapa tidak memilih konfigurasi dengan akurasi 73%?</summary><p>Konfigurasi itu dipilih setelah melihat hasil (bias analitis), dan peningkatannya berasal dari informasi &lt; 3 Hz yang berbeda karena instrumen, bukan dari theta atau alpha. Melaporkannya sebagai hasil utama adalah <i>p-hacking</i>.</p></details>
+<details><summary>Bagaimana jika uji dilakukan per kanal tanpa koreksi?</summary><p>Dari 38 uji, sekitar dua diharapkan p &lt; 0,05 karena kebetulan. Temuan seperti itu tidak dapat dibedakan dari galat tipe I tanpa replikasi.</p></details>
+<details><summary>Apa saran utama untuk peneliti berikutnya dengan dataset ini?</summary><p>Hapus derau pita sempit, jangan mengandalkan frekuensi &lt; 3 Hz, validasi pada tingkat subjek dengan prosedur bersarang, dan laporkan uji permutasi.</p></details>
+</div>
+
+<h3 id="p7-10">7.10 Daftar pustaka</h3>
+<ol class="small">
+<li>Arns M, Bruder G, Hegerl U, dkk. (2016). EEG alpha asymmetry as a gender-specific predictor of outcome to acute treatment with different antidepressant medications in the randomized iSPOT-D study. <i>Clinical Neurophysiology</i> 127(1):509–519.</li>
+<li>Benjamini Y, Hochberg Y (1995). Controlling the false discovery rate: a practical and powerful approach to multiple testing. <i>Journal of the Royal Statistical Society B</i> 57(1):289–300.</li>
+<li>Cohen J (1988). <i>Statistical Power Analysis for the Behavioral Sciences</i>, ed. 2. Hillsdale: Erlbaum.</li>
+<li>Davidson RJ (1992). Anterior cerebral asymmetry and the nature of emotion. <i>Brain and Cognition</i> 20(1):125–151.</li>
+<li>Delacre M, Lakens D, Leys C (2017). Why psychologists should by default use Welch's t-test instead of Student's t-test. <i>International Review of Social Psychology</i> 30(1):92–101.</li>
+<li>Hanley JA, McNeil BJ (1982). The meaning and use of the area under a receiver operating characteristic (ROC) curve. <i>Radiology</i> 143(1):29–36.</li>
+<li>Kemp B, Värri A, Rosa AC, Nielsen KD, Gade J (1992). A simple format for exchange of digitized polygraphic recordings. <i>Electroencephalography and Clinical Neurophysiology</i> 82(5):391–393.</li>
+<li>Leske S, Dalal SS (2019). Reducing power line noise in EEG and MEG data via spectrum interpolation. <i>NeuroImage</i> 189:763–776.</li>
+<li>Mumtaz W (2016). MDD Patients and Healthy Controls EEG Data (New). figshare. doi:10.6084/m9.figshare.4244171.v2.</li>
+<li>Mumtaz W, Xia L, Mohd Yasin MA, Azhar Ali SS, Malik AS (2017). A wavelet-based technique to predict treatment outcome for Major Depressive Disorder. <i>PLoS ONE</i> 12(2):e0171409.</li>
+<li>Newson JJ, Thiagarajan TC (2019). EEG frequency bands in psychiatric disorders: a review of resting state studies. <i>Frontiers in Human Neuroscience</i> 12:521.</li>
+<li>Phipson B, Smyth GK (2010). Permutation p-values should never be zero. <i>Statistical Applications in Genetics and Molecular Biology</i> 9(1):39.</li>
+<li>Pizzagalli DA (2011). Frontocingulate dysfunction in depression: toward biomarkers of treatment response. <i>Neuropsychopharmacology</i> 36(1):183–206.</li>
+<li>van der Vinne N, Vollebregt MA, van Putten MJAM, Arns M (2017). Frontal alpha asymmetry as a diagnostic marker in depression: fact or fiction? A meta-analysis. <i>NeuroImage: Clinical</i> 16:79–87.</li>
+<li>Varoquaux G (2018). Cross-validation failure: small sample sizes lead to large error bars. <i>NeuroImage</i> 180:68–77.</li>
+<li>Welch BL (1947). The generalization of “Student's” problem when several different population variances are involved. <i>Biometrika</i> 34(1–2):28–35.</li>
+<li>Welch PD (1967). The use of fast Fourier transform for the estimation of power spectra. <i>IEEE Transactions on Audio and Electroacoustics</i> 15(2):70–73.</li>
+<li>Wilson EB (1927). Probable inference, the law of succession, and statistical inference. <i>Journal of the American Statistical Association</i> 22(158):209–212.</li>
+</ol>
+
+<h3 id="p7-11">7.11 Lampiran: daftar rumus</h3>
+<div class="scroll"><table class="small"><thead><tr><th>No.</th><th>Rumus</th><th>No.</th><th>Rumus</th></tr></thead><tbody id="eqIndex"></tbody></table></div>
+<div class="navb"><a class="btn ghost" href="#p6">← Poin 6</a><a class="btn ghost" href="#p0">Kembali ke ringkasan</a></div>
+</div></section>

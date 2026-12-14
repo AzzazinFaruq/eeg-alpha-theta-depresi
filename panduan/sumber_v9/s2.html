@@ -1,0 +1,101 @@
+<!-- ===================== POIN 2 · PEMBERSIHAN SINYAL ===================== -->
+<section class="tab" id="p2"><div class="wrap">
+<div class="ponly phdr"><b>Poin 2 · Pembersihan sinyal</b> · Perbandingan Aktivitas Gelombang Alpha dan Theta pada Sinyal EEG antara Pasien Depresi dan Manusia Sehat · <span data-pdate></span></div>
+<div class="phead"><div><p class="kick">Poin 2 dari 7</p><h2>Pembersihan sinyal</h2></div><span class="owner">Penanggung jawab: <b data-owner="2">Anggota 2</b></span></div>
+<p class="lead">Memisahkan aktivitas kortikal dari kontaminan non-neural: artefak okular dan gerak ditolak per potongan waktu, sedangkan derau instrumen bernada tetap dideteksi di domain frekuensi dan diinterpolasi.</p>
+<div class="spec">
+ <div><b>Tujuan</b><span>Memastikan daya theta dan alpha yang diukur berasal dari otak, dan bahwa kualitas data kedua kelompok setara.</span></div>
+ <div><b>Masukan</b><span>x<sub>c</sub>[n] dalam µV, 19 kanal per subjek (Poin 1)</span></div>
+ <div><b>Proses</b><span>Re-referensi (opsional) → segmentasi 2 detik tumpang-tindih 50% → detrending linear → penolakan amplitudo → deteksi derau pita sempit → (di Poin 3) interpolasi spektrum</span></div>
+ <div><b>Keluaran</b><span>Himpunan indeks potongan diterima 𝒦<sub>s</sub> per subjek; daftar frekuensi derau f<sub>0</sub>; statistik kualitas per kelompok</span></div>
+ <div class="w"><b>Parameter bawaan</b><span>referensi asli (LE) · L = 512 sampel, geseran 256 · ambang θ = 100 µV · rasio puncak ≥ 8 · lebar setengah daya ≤ 0,4 Hz · jendela interpolasi f<sub>0</sub> ± 1 Hz, titik jangkar f<sub>0</sub> ± 1,5 Hz</span></div>
+</div>
+<button class="btn ghost prbtn noprint" type="button" data-print>Cetak / simpan PDF Poin 2</button>
+<nav class="toc" aria-label="Isi poin 2"><b>Isi</b>
+<a href="#p2-1">2.1 Sumber artefak dan tanda spektralnya</a><a href="#p2-2">2.2 Strategi pembersihan</a><a href="#p2-3">2.3 Re-referensi rata-rata (CAR)</a><a href="#p2-4">2.4 Segmentasi</a><a href="#p2-5">2.5 Detrending linear</a><a href="#p2-6">2.6 Penolakan berbasis amplitudo</a><a href="#p2-7">2.7 Deteksi derau pita sempit</a><a href="#p2-8">2.8 Interpolasi spektrum</a><a href="#p2-9">2.9 Kendali mutu antarkelompok</a><a href="#p2-10">2.10 Menjalankan pembersihan</a><a href="#p2-11">2.11 Pertanyaan penguji</a><a href="#p2-12">2.12 Butir kunci</a></nav>
+
+<h3 id="p2-1">2.1 Sumber artefak dan tanda spektralnya</h3>
+<div class="scroll"><table class="small"><thead><tr><th>Sumber</th><th>Mekanisme</th><th>Bentuk di domain waktu</th><th>Tanda spektral</th><th>Topografi</th></tr></thead><tbody>
+<tr><td><b>Kedipan dan gerak mata</b></td><td>Bola mata adalah dipol (kornea positif terhadap retina); kelopak yang bergerak mengubah medan</td><td>Defleksi lambat 100–300 µV, 200–400 ms</td><td>Daya besar &lt; 4 Hz, merembes ke theta</td><td>Fp1, Fp2 &gt; F &gt; C</td></tr>
+<tr><td><b>Otot (EMG)</b></td><td>Potensial aksi unit motorik otot temporalis, frontalis, leher</td><td>Aktivitas cepat tidak beraturan</td><td>Pita lebar, dominan &gt; 20 Hz, merembes ke beta</td><td>Temporal (T3–T6), frontal</td></tr>
+<tr><td><b>Gerak dan elektroda</b></td><td>Perubahan impedansi kontak, potensial kulit, kabel tertarik</td><td>Lompatan atau hanyutan lambat, dapat ribuan µV</td><td>&lt; 2 Hz, pita lebar saat lompatan</td><td>Satu atau beberapa kanal</td></tr>
+<tr><td><b>Jantung (EKG)</b></td><td>Medan listrik jantung</td><td>Puncak periodik ±1 Hz</td><td>Harmonik denyut, kecil</td><td>Kiri, dekat referensi telinga</td></tr>
+<tr><td><b>Jaringan listrik</b></td><td>Kopling kapasitif 50 Hz (Malaysia)</td><td>Sinus 50 Hz</td><td>Garis 50 Hz, ditekan filter takik</td><td>Semua kanal</td></tr>
+<tr><td><b>Instrumen (pita sempit)</b></td><td>Osilasi bernada tetap dari elektronik atau perangkat di sekitar</td><td>Sinus kecil terus-menerus</td><td>Garis sangat tajam (&lt; 0,4 Hz) dengan harmonik; di dataset ini 4,4–5,6 Hz</td><td>Semua kanal</td></tr>
+</tbody></table></div>
+<p>Dua kategori ini ditangani dengan cara berbeda. Artefak <b>transien</b> (mata, gerak, otot besar) terlokalisasi dalam waktu, sehingga ditangani dengan membuang potongan waktu yang terkontaminasi. Derau <b>stasioner bernada tetap</b> ada di sepanjang rekaman, sehingga membuang potongan tidak membantu; ia ditangani di domain frekuensi.</p>
+
+<h3 id="p2-2">2.2 Strategi pembersihan</h3>
+<p>Pipeline ini sengaja memakai aturan sederhana, deterministik, dan sama untuk semua subjek tanpa melihat label kelompok. Metode berbasis dekomposisi seperti <i>independent component analysis</i> (ICA) dapat memisahkan artefak mata dari sinyal otak tanpa membuang potongan, tetapi membutuhkan keputusan per komponen (manual atau dengan klasifikator), sulit direproduksi di browser, dan dengan 19 kanal pemisahannya terbatas. Konsekuensinya: sebagian data dibuang, dan artefak berlevel rendah (misalnya EMG ringan) dapat lolos. Hal ini dinyatakan sebagai keterbatasan, dan pengaruh ambang diuji di Poin 7.</p>
+<div class="def">Prinsip yang dijaga: (1) aturan ditetapkan sebelum melihat hasil uji; (2) aturan buta terhadap label; (3) laju penolakan dan derau dibandingkan antarkelompok, karena artefak yang tidak seimbang dapat menghasilkan perbedaan kelompok palsu.</div>
+
+<h3 id="p2-3">2.3 Re-referensi rata-rata (CAR)</h3>
+<p>Opsi <i>common average reference</i> mengganti referensi menjadi rata-rata semua kanal pada setiap sampel:</p>
+<div class="eq"><span class="ex">x′<sub>c</sub>[n] = x<sub>c</sub>[n] − \frac{1}{C} <span class="big-op">Σ</span><sub>j=1</sub><sup>C</sup> x<sub>j</sub>[n]</span><span class="no">(2.1)</span></div>
+<dl class="sym"><dt>C</dt><dd>jumlah kanal (19)</dd><dt>x′<sub>c</sub>[n]</dt><dd>sinyal kanal c terhadap rata-rata seluruh kanal</dd></dl>
+<p>Karena Σ<sub>c</sub> x′<sub>c</sub>[n] = 0, rank data turun satu. Komponen yang identik di semua kanal, termasuk aktivitas pada elektroda referensi, terhapus. CAR mendekati referensi netral bila cakupan elektroda rapat dan merata; dengan 19 kanal pendekatannya kasar. Di sini CAR dipakai sebagai <b>uji sensitivitas</b>, bukan pengaturan utama.</p>
+
+<h3 id="p2-4">2.4 Segmentasi</h3>
+<p>Sinyal dipotong menjadi potongan sepanjang L sampel dengan geseran H = L/2:</p>
+<div class="eq"><span class="ex">L = 2<sup>⌈log<sub>2</sub>(2 f<sub>s</sub>)⌉</sup> = 512,&nbsp;&nbsp; s<sub>k</sub> = k · \frac{L}{2},&nbsp;&nbsp; K = \left⌊ \frac{N − L}{L/2} \right⌋ + 1</span><span class="no">(2.2)</span></div>
+<dl class="sym"><dt>L</dt><dd>panjang potongan: pangkat 2 terkecil ≥ 2·f<sub>s</sub> (syarat FFT radix-2); 512 sampel = 2 detik</dd><dt>s<sub>k</sub></dt><dd>indeks sampel awal potongan ke-k (k = 0 … K−1)</dd><dt>K</dt><dd>jumlah potongan; N = 76.800 (300 detik) memberi K = 299</dd></dl>
+<p>Panjang 2 detik menentukan resolusi spektrum Δf = 0,5 Hz (Poin 3) dan cukup pendek sehingga satu kedipan hanya menggugurkan sedikit potongan. Tumpang-tindih 50% dengan jendela Hann memulihkan informasi yang diredam jendela di tepi potongan; untuk jendela Hann, 50% adalah tumpang-tindih yang menghasilkan reduksi varians Welch mendekati optimal.</p>
+
+<h3 id="p2-5">2.5 Detrending linear</h3>
+<p>Sebelum amplitudo dinilai, setiap potongan dikurangi garis lurus kuadrat terkecil, agar hanyutan potensial elektroda yang lambat tidak menyebabkan potongan yang baik ditolak:</p>
+<div class="eq"><span class="ex">b = \frac{<span class="big-op">Σ</span><sub>i</sub> (i − ī)(x[s+i] − x̄)}{<span class="big-op">Σ</span><sub>i</sub> (i − ī)<sup>2</sup>},&nbsp;&nbsp;&nbsp; x̃[i] = x[s+i] − x̄ − b · (i − ī),&nbsp;&nbsp; i = 0 … L−1</span><span class="no">(2.3)</span></div>
+<dl class="sym"><dt>ī</dt><dd>(L − 1)/2 = 255,5</dd><dt>x̄</dt><dd>rata-rata potongan</dd><dt>b</dt><dd>kemiringan (µV per sampel)</dd><dt>x̃[i]</dt><dd>residu setelah tren dibuang</dd></dl>
+<p>Detrending hanya dipakai untuk kriteria penolakan. Untuk spektrum (Poin 3) potongan hanya dikurangi rata-ratanya (<i>detrend = constant</i>), sama dengan bawaan <code>scipy.signal.welch</code>; komponen tren berada di bawah 1 Hz dan tidak masuk rentang daya yang dianalisis.</p>
+
+<h3 id="p2-6">2.6 Penolakan berbasis amplitudo</h3>
+<div class="eq"><span class="ex">potongan k ditolak ⇔ <span class="big-op">max</span><sub>c</sub>&nbsp; <span class="big-op">max</span><sub>i</sub> | x̃<sub>c,k</sub>[i] | &gt; θ,&nbsp;&nbsp;&nbsp; laju penolakan r = 1 − \frac{K<sub>pakai</sub>}{K}</span><span class="no">(2.4)</span></div>
+<dl class="sym"><dt>θ</dt><dd>ambang amplitudo, bawaan 100 µV (0 = penolakan dimatikan)</dd><dt>K<sub>pakai</sub></dt><dd>jumlah potongan yang diterima</dd></dl>
+<p>Potongan ditolak untuk <b>semua kanal</b> bila satu kanal saja melampaui ambang, sehingga spektrum semua kanal berasal dari interval waktu yang sama dan perbandingan antarkanal (misalnya FAA) tidak bias. Nilai 100 µV adalah konvensi umum untuk EEG istirahat dewasa: aktivitas latar normal ±10–50 µV, sedangkan kedipan dan gerak melampaui 100 µV. Bila kurang dari 3 potongan yang lolos, rekaman ditandai “terlalu kotor” dan seluruh potongan dipakai agar spektrum tetap terdefinisi.</p>
+
+<h3 id="p2-7">2.7 Deteksi derau pita sempit</h3>
+<p>Ritme neural memiliki frekuensi yang berfluktuasi, sehingga puncaknya di spektrum lebar (lebar setengah daya alpha umumnya 1–3 Hz). Osilator elektronik bernada sangat stabil sehingga puncaknya hampir selebar satu bin. Deteksi dilakukan pada spektrum beresolusi tinggi agar perbedaan lebar ini terlihat:</p>
+<div class="eq"><span class="ex">L<sub>h</sub> = 2048 (8 detik),&nbsp; Δf<sub>h</sub> = \frac{256}{2048} = 0,125 Hz,&nbsp;&nbsp; P̄(f) = \frac{1}{C} <span class="big-op">Σ</span><sub>c</sub> P<sub>c</sub>(f)</span><span class="no">(2.5)</span></div>
+<p>Deteksi memakai seluruh rekaman (semua potongan 8 detik, tumpang-tindih 50%). Setiap frekuensi f<sub>0</sub> ∈ [1, 45] Hz yang merupakan maksimum lokal P̄ diuji dengan dua syarat:</p>
+<div class="eq"><span class="ex">r(f<sub>0</sub>) = \frac{P̄(f<sub>0</sub>)}{median{ P̄(f) : 0,5 &lt; |f − f<sub>0</sub>| ≤ 2 Hz }} ≥ 8&nbsp;&nbsp; dan&nbsp;&nbsp; w<sub>½</sub>(f<sub>0</sub>) = Δf<sub>h</sub> · #{ f : P̄(f) &gt; ½ P̄(f<sub>0</sub>), bersambung dengan f<sub>0</sub> } ≤ 0,4 Hz</span><span class="no">(2.6)</span></div>
+<dl class="sym"><dt>r</dt><dd>rasio puncak terhadap lantai spektral lokal; median dipakai karena tahan terhadap puncak lain di sekitar</dd><dt>w<sub>½</sub></dt><dd>lebar penuh pada setengah maksimum (FWHM), dihitung sebagai jumlah bin bersambung di atas setengah tinggi puncak</dd></dl>
+<p>Bila dua kandidat berjarak &lt; 0,5 Hz, hanya yang rasionya lebih besar yang dipertahankan. Kehadiran garis pada kelipatan bulat frekuensi yang sama (harmonik 2f<sub>0</sub>, 3f<sub>0</sub>) memperkuat dugaan asal instrumen, karena osilator non-sinusoidal menghasilkan harmonik sedangkan ritme otak tidak menghasilkan deret harmonik setajam itu.</p>
+
+<h3 id="p2-8">2.8 Interpolasi spektrum</h3>
+<p>Garis yang terdeteksi dihapus pada spektrum Welch yang dipakai untuk fitur (Δf = 0,5 Hz) dengan interpolasi linear pada skala logaritma (Leske &amp; Dalal, 2019):</p>
+<div class="eq"><span class="ex">ln P(f<sub>k</sub>) = ln P(f<sub>A</sub>) + [ ln P(f<sub>B</sub>) − ln P(f<sub>A</sub>) ] · \frac{k − k<sub>A</sub>}{k<sub>B</sub> − k<sub>A</sub>},&nbsp;&nbsp; k<sub>A</sub> &lt; k &lt; k<sub>B</sub></span><span class="no">(2.7)</span></div>
+<dl class="sym"><dt>k<sub>A</sub></dt><dd>⌊(f<sub>0</sub> − 1,5)/Δf⌋, titik jangkar kiri</dd><dt>k<sub>B</sub></dt><dd>⌈(f<sub>0</sub> + 1,5)/Δf⌉, titik jangkar kanan</dd><dt>f<sub>k</sub></dt><dd>semua bin di antara kedua jangkar (mencakup f<sub>0</sub> ± 1 Hz)</dd></dl>
+<p>Interpolasi di skala log dipakai karena spektrum EEG menurun kira-kira eksponensial/pangkat terhadap frekuensi, sehingga garis lurus di skala log lebih dekat ke bentuk aslinya. Dibanding filter takik (IIR) di domain waktu, interpolasi spektrum tidak menimbulkan osilasi teredam (<i>ringing</i>) dan tidak membuang daya pada pita sekitarnya lebih dari yang diperlukan. Kekurangannya: daya neural sejati di bawah garis tidak diketahui dan diasumsikan sama dengan sekitarnya.</p>
+
+<h3 id="p2-9">2.9 Kendali mutu antarkelompok</h3>
+<p>Laju penolakan per subjek r<sub>s</sub> (2.4) dibandingkan antara kelompok dengan uji-t Welch (Poin 5). Bila satu kelompok jauh lebih banyak artefaknya, perbedaan fitur dapat merupakan akibat artefak sisa atau jumlah data yang berbeda, bukan akibat diagnosis. Hal yang sama berlaku untuk proporsi rekaman yang mengandung derau pita sempit.</p>
+
+<h3 id="p2-10">2.10 Menjalankan pembersihan</h3>
+<div class="live"><span class="lt">Hasil pada data</span>
+<div class="ctl noprint">
+ <label>Referensi<select id="ref"><option value="asli">Sesuai rekaman (telinga, LE)</option><option value="car">Rata-rata semua kanal (CAR)</option></select></label>
+ <label>Ambang θ (µV; 0 = mati)<input id="thr" type="number" step="10" min="0" value="100"></label>
+ <label>Derau pita sempit<select id="line"><option value="1">Deteksi dan interpolasi</option><option value="0">Hanya deteksi (dibiarkan)</option></select></label>
+ <button class="btn" id="run2" disabled>Jalankan pembersihan</button>
+</div>
+<div class="prog" id="prog2"><i></i></div><div class="msg" id="msg2"></div>
+<div id="o2"></div></div>
+
+<h3 id="p2-11">2.11 Pertanyaan penguji</h3>
+<div class="qa">
+<details><summary>Mengapa tidak memakai ICA?</summary><p>ICA memerlukan keputusan per komponen yang sulit dibuat seragam dan direproduksi di browser, dan dengan 19 kanal pemisahan sumbernya terbatas. Penolakan amplitudo bersifat deterministik dan buta label. Kekurangannya (data terbuang, artefak kecil lolos) diakui; pengaruh ambang diuji pada 50, 75, 100, dan 150 µV dan kesimpulan tidak berubah.</p></details>
+<details><summary>Mengapa 100 µV?</summary><p>Konvensi umum untuk EEG istirahat dewasa; amplitudo latar normal ±10–50 µV, kedipan dan gerak jauh di atas 100 µV. Hasil diuji pada ambang lain (Poin 7).</p></details>
+<details><summary>Mengapa potongan ditolak di semua kanal, bukan hanya di kanal yang kotor?</summary><p>Agar setiap kanal dihitung dari interval waktu yang sama. Fitur yang membandingkan kanal (FAA, area) akan bias bila kanal kiri dan kanan memakai potongan berbeda.</p></details>
+<details><summary>Bukankah menghapus puncak spektrum sama dengan memanipulasi data?</summary><p>Aturannya objektif (rasio ≥ 8 dan FWHM ≤ 0,4 Hz), ditetapkan sebelum uji, diterapkan sama pada semua file tanpa melihat label, dapat dimatikan, dan hasil tanpa penghapusan dilaporkan di Poin 7.</p></details>
+<details><summary>Bagaimana yakin bahwa puncak 4,4–5,6 Hz bukan theta otak?</summary><p>Lebarnya ≤ 0,4 Hz pada resolusi 0,125 Hz (ritme otak 1–3 Hz), tingginya puluhan hingga ratusan kali lantai spektral, muncul di semua kanal, disertai harmonik pada 2f<sub>0</sub> dan 3f<sub>0</sub>, dan hampir hanya ada pada rekaman satu kelompok. Pola ini khas osilator elektronik.</p></details>
+<details><summary>Mengapa interpolasi spektrum, bukan filter takik?</summary><p>Filter takik IIR menimbulkan <i>ringing</i> dan menekan daya di sekitar frekuensi takik; frekuensi derau berbeda per rekaman sehingga setiap file butuh takik berbeda. Interpolasi bekerja langsung pada spektrum yang dipakai untuk fitur dan hanya mengganti bin yang tercemar.</p></details>
+<details><summary>Mengapa laju penolakan dibandingkan antarkelompok?</summary><p>Bila artefak tidak seimbang, perbedaan fitur dapat berasal dari artefak sisa atau jumlah data yang berbeda. Kesetaraan kualitas adalah prasyarat interpretasi perbedaan kelompok.</p></details>
+</div>
+<h3 id="p2-12">2.12 Butir kunci</h3>
+<ol class="key">
+<li>Artefak transien ditangani dengan menolak potongan 2 detik yang setelah detrending melampaui 100 µV pada kanal mana pun.</li>
+<li>Derau instrumen stasioner dideteksi sebagai garis spektral tajam (rasio ≥ 8, FWHM ≤ 0,4 Hz) dan dihapus dengan interpolasi log-linear.</li>
+<li>Di dataset ini derau 4,4–5,6 Hz terdapat hampir hanya pada rekaman sehat, tepat di pita theta; tanpa penghapusan muncul perbedaan theta palsu.</li>
+<li>Semua aturan buta label dan sama untuk semua subjek; kualitas data dibandingkan antarkelompok.</li>
+</ol>
+<div class="navb"><a class="btn ghost" href="#p1">← Poin 1</a><a class="btn" href="#p3">Poin 3 · Spektrum →</a></div>
+</div></section>

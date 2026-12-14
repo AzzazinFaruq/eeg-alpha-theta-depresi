@@ -10,18 +10,20 @@ deteksi sehat/depresi. Tidak ada data yang dikirim ke server.
 
 | File | Keterangan |
 |---|---|
-| `index.html` | Web analisis (versi 7, tampilan *pipeline* 7 langkah), satu file, tanpa pustaka eksternal |
-| `EEG_Alpha_Theta_v6.bat` | Versi Windows: klik dua kali → halaman dipasang di `%LOCALAPPDATA%` dan dibuka di browser |
-| `Panduan_Belajar_EEG_Alpha_Theta.pdf` | Panduan ringkas 7 halaman: rumus, cara model belajar, cara membaca tiap langkah, tabel skenario parameter, tanya-jawab |
-| `panduan/` | Sumber PDF (`panduan.html` + gambar), dicetak dengan WeasyPrint |
+| `index.html` | Web analisis versi 9 (satu file, tanpa pustaka eksternal): ringkasan penelitian + 7 poin |
+| `EEG_Alpha_Theta_v6.bat` | Versi Windows: klik dua kali → halaman dipasang di `%LOCALAPPDATA%` dan dibuka di browser (isi = `index.html`) |
+| `panduan/pdf_per_poin/` | PDF per poin (Ringkasan, 1 Dataset … 7 Kesimpulan), dicetak dari web dengan 27 + 29 rekaman termuat |
+| `panduan/sumber_v9/` | Sumber versi 9 (bagian HTML, CSS, JS tampilan, `build.py`) dan hasil analisis sensitivitas. Merakit ulang: `git show f8ebabd:index.html > panduan/sumber_v9/v7.html` (mesin hitung), lalu `python3 panduan/sumber_v9/build.py` |
+| `Panduan_Belajar_EEG_Alpha_Theta.pdf`, `panduan/panduan.html` | Panduan lama versi 7 (tidak diperbarui) |
 
-## Tampilan
+## Tampilan (versi 9)
 
-Web disusun sebagai *pipeline* bertahap: **0 Mulai → 1 Muat data → 2 Bersihkan sinyal → 3 Spektrum → 4 Fitur →
-5 Bandingkan kelompok → 6 Uji model → 7 Kesimpulan**. Setiap langkah punya kotak pengibaratan untuk orang awam dan tombol
-*Cara kerja · Rumus · Cara membaca · Kesimpulan*. Rumus dan kesimpulan dihitung dari data yang sedang dimuat, misalnya uji-t
-langkah demi langkah per fitur (SE, t, df, p, FDR, d, CI, Mann–Whitney) dan cara model belajar (standardisasi, sigmoid,
-log-loss, putaran Newton–Raphson, tabel pemilihan λ, akurasi data latih vs leave-one-out).
+Ringkasan penelitian (latar belakang, pertanyaan & hipotesis, desain, data, alur kerja teknis dengan dimensi data tiap tahap,
+hasil utama, pembagian tugas) lalu tujuh poin. Poin 1–6 dibagi ke enam anggota (nama diketik di Ringkasan R.7), Poin 7 dikerjakan bersama:
+**1 Dataset → 2 Pembersihan sinyal → 3 Spektrum → 4 Fitur → 5 Perbandingan → 6 Uji model → 7 Kesimpulan**.
+Setiap poin berisi spesifikasi (tujuan, masukan, proses, keluaran, parameter), teori dengan 53 rumus bernomor beserta arti
+setiap lambang, blok **Hasil pada data** yang menghitung rumus dengan rekaman yang dimuat, pertanyaan penguji, dan butir kunci.
+Tombol *Cetak / simpan PDF* pada setiap poin mencetak poin itu saja.
 
 ## Alur kerja
 

@@ -1,0 +1,155 @@
+<!-- ===================== POIN 1 · DATASET ===================== -->
+<section class="tab" id="p1"><div class="wrap">
+<div class="ponly phdr"><b>Poin 1 · Dataset</b> · Perbandingan Aktivitas Gelombang Alpha dan Theta pada Sinyal EEG antara Pasien Depresi dan Manusia Sehat · <span data-pdate></span></div>
+<div class="phead"><div><p class="kick">Poin 1 dari 7</p><h2>Dataset</h2></div><span class="owner">Penanggung jawab: <b data-owner="1">Anggota 1</b></span></div>
+<p class="lead">Asal fisiologis sinyal EEG, cara sinyal itu diubah menjadi bilangan, sumber dan protokol dataset Mumtaz, struktur file EDF, pelabelan kelompok, kontrol kualitas data, dan desain statistik yang menentukan seluruh analisis sesudahnya.</p>
+<div class="spec">
+ <div><b>Tujuan</b><span>Menghasilkan himpunan rekaman yang terbaca benar dalam µV, berlabel benar, kondisinya seragam, dan bebas duplikat.</span></div>
+ <div><b>Masukan</b><span>58 file <code>… EC.edf</code> dari figshare (±3,5 MB per file)</span></div>
+ <div><b>Proses</b><span>Parsing header EDF → konversi digital ke µV → seleksi 19 kanal 10–20 → label dari nama file → sidik jari isi sinyal → penyisihan duplikat</span></div>
+ <div><b>Keluaran</b><span>S = 56 subjek (27 sehat, 29 MDD), tiap subjek x<sub>c</sub>[n] untuk c = 1…19, n = 0…N−1, dalam µV</span></div>
+ <div class="w"><b>Parameter tetap</b><span>f<sub>s</sub> = 256 Hz · 19 kanal (Fp1, Fp2, F7, F3, Fz, F4, F8, T3, C3, Cz, C4, T4, T5, P3, Pz, P4, T6, O1, O2) · referensi telinga terhubung · kondisi mata tertutup</span></div>
+</div>
+<button class="btn ghost prbtn noprint" type="button" data-print>Cetak / simpan PDF Poin 1</button>
+<nav class="toc" aria-label="Isi poin 1"><b>Isi</b>
+<a href="#p1-1">1.1 Asal sinyal EEG</a><a href="#p1-2">1.2 Sistem 10–20 dan referensi</a><a href="#p1-3">1.3 Pita frekuensi</a><a href="#p1-4">1.4 Digitalisasi: sampling dan kuantisasi</a><a href="#p1-5">1.5 Sumber dan protokol dataset</a><a href="#p1-6">1.6 Struktur file EDF</a><a href="#p1-7">1.7 Pelabelan dan kondisi</a><a href="#p1-8">1.8 Kontrol kualitas data</a><a href="#p1-9">1.9 Desain statistik dan ukuran sampel</a><a href="#p1-10">1.10 Memuat data</a><a href="#p1-11">1.11 Pertanyaan penguji</a><a href="#p1-12">1.12 Butir kunci</a></nav>
+
+<h3 id="p1-1">1.1 Asal sinyal EEG</h3>
+<p>EEG kulit kepala merekam selisih potensial listrik antara dua titik di permukaan kepala. Sumber utamanya bukan potensial aksi, melainkan <b>potensial pascasinaps</b> (eksitatori dan inhibitori) pada dendrit apikal <b>neuron piramidal</b> korteks. Neuron-neuron ini tersusun sejajar dan tegak lurus terhadap permukaan korteks, sehingga arus pascasinaps yang terjadi serentak membentuk dipol arus yang searah dan saling menjumlah (medan terbuka). Potensial aksi berlangsung terlalu singkat (±1 ms) dan arahnya tidak serempak, sehingga sumbangannya terhadap EEG kulit kepala dapat diabaikan.</p>
+<p>Sinyal harus melewati cairan serebrospinal, tulang tengkorak, dan kulit yang bersifat sebagai konduktor volume. Akibatnya amplitudo di kulit kepala hanya ±10–100 µV, dan setiap elektroda menangkap campuran aktivitas dari area korteks yang luas (beberapa cm²). Diperkirakan diperlukan aktivitas sinkron pada area korteks sekitar 6–10 cm² agar terlihat di kulit kepala.</p>
+<div class="def"><b>Konsekuensi untuk analisis.</b> (1) EEG mengukur derajat <i>sinkroni</i> populasi neuron, sehingga daya pita adalah ukuran sinkronisasi, bukan “jumlah aktivitas”. (2) Resolusi spasial rendah: perbedaan antarkanal yang bertetangga sangat berkorelasi. (3) Sinyal non-otak (mata, otot, jantung, alat) sering berorde sama atau lebih besar daripada sinyal otak, sehingga pembersihan (Poin 2) wajib. (4) Faktor non-neural (tebal tengkorak, impedansi kontak, penguatan alat) mengalikan seluruh spektrum, sehingga daya absolut antar-subjek sulit dibandingkan dan daya relatif diperlukan (Poin 4).</div>
+
+<h3 id="p1-2">1.2 Sistem 10–20 dan referensi</h3>
+<div class="g2"><div>
+<div id="head1"></div>
+<div class="legend"><span><i class="sw" style="background:var(--rFp)"></i>Fp (prefrontal)</span><span><i class="sw" style="background:var(--rF)"></i>F (frontal)</span><span><i class="sw" style="background:var(--rC)"></i>C, T3, T4 (sentral)</span><span><i class="sw" style="background:var(--rP)"></i>P, T5, T6 (parietal)</span><span><i class="sw" style="background:var(--rO)"></i>O (oksipital)</span></div>
+<p class="cap">Gambar 1.1. Posisi 19 elektroda dataset, kepala dilihat dari atas (nasion di atas). Warna menunjukkan pengelompokan area yang dipakai di Poin 4.</p>
+</div><div>
+<p>Posisi elektroda mengikuti <b>sistem internasional 10–20</b>: jarak antar-elektroda adalah 10% atau 20% dari jarak nasion–inion dan jarak preaurikular kiri–kanan, sehingga posisinya sebanding secara anatomis pada ukuran kepala yang berbeda.</p>
+<ul class="small">
+<li><b>Huruf</b>: Fp prefrontal, F frontal, C sentral, T temporal, P parietal, O oksipital.</li>
+<li><b>Angka</b>: ganjil = hemisfer kiri, genap = kanan; makin besar makin lateral. Akhiran <b>z</b> = garis tengah.</li>
+<li><b>T3, T4, T5, T6</b> adalah nomenklatur lama; pada sistem 10–10 disebut T7, T8, P7, P8.</li>
+</ul>
+<p><b>Referensi.</b> Potensial selalu diukur sebagai selisih terhadap elektroda referensi. Dataset ini memakai referensi <b>telinga terhubung</b> (<i>linked ears</i>, LE): label kanal <code>EEG Fp1-LE</code> berarti V<sub>Fp1</sub> − V<sub>LE</sub>. Pilihan referensi mengubah amplitudo dan topografi, tetapi tidak menghilangkan aktivitas yang sama di semua kanal kecuali dengan re-referensi (Poin 2).</p>
+</div></div>
+<div class="eq"><span class="ex">v<sub>c</sub>(t) = φ<sub>c</sub>(t) − φ<sub>ref</sub>(t)</span><span class="no">(1.1)</span></div>
+<dl class="sym"><dt>v<sub>c</sub>(t)</dt><dd>tegangan yang terekam pada kanal c (µV)</dd><dt>φ<sub>c</sub>(t)</dt><dd>potensial pada elektroda c</dd><dt>φ<sub>ref</sub>(t)</dt><dd>potensial referensi; pada LE ≈ rata-rata potensial kedua mastoid/telinga</dd></dl>
+
+<h3 id="p1-3">1.3 Pita frekuensi</h3>
+<p>Ritme EEG dikelompokkan menurut frekuensinya. Batas pita adalah konvensi; literatur memakai variasi seperti alpha 8–12 Hz atau theta 4–7 Hz. Penelitian ini memakai theta [4, 8) Hz dan alpha [8, 13) Hz, dan menguji pengaruh batas lain di Poin 7.</p>
+<div class="bands" id="bands"></div>
+<p>Alpha istirahat dominan di area posterior (oksipital–parietal) saat terjaga dengan mata tertutup, dan tertekan ketika mata dibuka (reaktivitas alpha, efek Berger). Theta pada orang dewasa terjaga relatif kecil; theta tinggi saat istirahat dapat menandakan kantuk. Karena alpha sangat bergantung pada kondisi mata, <b>semua rekaman harus dari kondisi yang sama</b>.</p>
+
+<h3 id="p1-4">1.4 Digitalisasi: sampling dan kuantisasi</h3>
+<p>Tegangan analog v(t) dicuplik setiap T<sub>s</sub> detik oleh konverter analog-ke-digital (ADC):</p>
+<div class="eq"><span class="ex">x[n] = v(n·T<sub>s</sub>),&nbsp;&nbsp; T<sub>s</sub> = \frac{1}{f<sub>s</sub>},&nbsp;&nbsp; N = f<sub>s</sub> · T</span><span class="no">(1.2)</span></div>
+<dl class="sym"><dt>x[n]</dt><dd>sampel ke-n (n = 0, 1, …, N−1)</dd><dt>f<sub>s</sub></dt><dd>frekuensi sampling, 256 Hz pada dataset ini</dd><dt>T<sub>s</sub></dt><dd>periode sampling, 1/256 = 3,906 ms</dd><dt>T</dt><dd>durasi rekaman (detik); N = jumlah sampel per kanal</dd></dl>
+<p><b>Teorema sampling Nyquist–Shannon.</b> Sinyal yang tidak memiliki komponen di atas f<sub>s</sub>/2 dapat direkonstruksi sempurna dari sampelnya. Komponen di atas batas ini tidak hilang, tetapi muncul sebagai frekuensi semu (<i>aliasing</i>):</p>
+<div class="eq"><span class="ex">f<sub>N</sub> = \frac{f<sub>s</sub>}{2} = 128 Hz,&nbsp;&nbsp;&nbsp; f<sub>alias</sub> = | f − k · f<sub>s</sub> |,&nbsp; k = bilangan bulat yang membuat f<sub>alias</sub> ≤ f<sub>N</sub></span><span class="no">(1.3)</span></div>
+<p>Karena itu amplifier memasang filter lolos-rendah analog (<i>anti-aliasing</i>) sebelum ADC. Makalah asli menyebut filter 0,1–70 Hz dan filter takik 50 Hz; header EDF menuliskan <code>HP:0.5Hz LP:80Hz</code>. Keduanya jauh di bawah f<sub>N</sub>, dan pita theta–alpha (4–13 Hz) berada di daerah lolos filter.</p>
+<p><b>Kuantisasi.</b> EDF menyimpan setiap sampel sebagai bilangan bulat bertanda 16-bit. Resolusi amplitudo ditentukan oleh rentang fisik dibagi jumlah tingkat digital:</p>
+<div class="eq"><span class="ex">q = \frac{p<sub>max</sub> − p<sub>min</sub>}{d<sub>max</sub> − d<sub>min</sub>} = \frac{3.277 − (−3.277)}{32.767 − (−32.768)} = 0,10001 µV per tingkat</span><span class="no">(1.4)</span></div>
+<p>Galat kuantisasi seragam ±q/2 memiliki varians q²/12 ≈ 8,3·10<sup>−4</sup> µV², dapat diabaikan dibanding daya EEG (puluhan µV²).</p>
+
+<h3 id="p1-5">1.5 Sumber dan protokol dataset</h3>
+<div class="scroll"><table class="small"><tbody>
+<tr><th style="width:26%">Nama</th><td>MDD Patients and Healthy Controls EEG Data (New)</td></tr>
+<tr><th>Penyusun dan tahun</th><td>Wajid Mumtaz dkk. (Universiti Teknologi PETRONAS; Universiti Sains Malaysia), 2016</td></tr>
+<tr><th>Repositori</th><td>figshare, doi:10.6084/m9.figshare.4244171.v2, lisensi CC BY 4.0</td></tr>
+<tr><th>Makalah utama</th><td>Mumtaz W, Xia L, Mohd Yasin MA, Azhar Ali SS, Malik AS (2017). A wavelet-based technique to predict treatment outcome for Major Depressive Disorder. <i>PLoS ONE</i> 12(2):e0171409</td></tr>
+<tr><th>Tujuan asli</th><td>Memprediksi respons terhadap antidepresan SSRI dari EEG sebelum pengobatan. Penelitian ini memakai data untuk pertanyaan lain (perbandingan MDD vs sehat).</td></tr>
+<tr><th>Lokasi dan etik</th><td>Hospital Universiti Sains Malaysia (HUSM), Kelantan; disetujui komite etik HUSM</td></tr>
+</tbody></table></div>
+<h4>Peserta</h4>
+<div class="scroll"><table class="small"><thead><tr><th></th><th class="D">MDD</th><th class="H">Kontrol sehat</th></tr></thead><tbody>
+<tr><td>Jumlah (penelitian asli)</td><td>34 pasien rawat jalan</td><td>30, sepadan usia</td></tr>
+<tr><td>Jenis kelamin</td><td>17 laki-laki, 17 perempuan</td><td>21 laki-laki, 9 perempuan</td></tr>
+<tr><td>Usia (rerata ± SD)</td><td>40,3 ± 12,9 tahun</td><td>38,3 ± 15,6 tahun</td></tr>
+<tr><td>Kriteria</td><td>Memenuhi kriteria diagnosis MDD DSM-IV</td><td>Tanpa gangguan psikiatri</td></tr>
+<tr><td>Obat</td><td>Masa <i>washout</i> 2 minggu sebelum perekaman pertama; sesudahnya mulai SSRI</td><td>–</td></tr>
+<tr><td>Skala klinis</td><td>BDI-II dan HADS (dinilai klinisi)</td><td>–</td></tr>
+</tbody></table></div>
+<h4>Protokol perekaman</h4>
+<div class="scroll"><table class="small"><tbody>
+<tr><th style="width:26%">Amplifier</th><td>Brain Master Discovery 24e (Brainmaster Technologies Inc.)</td></tr>
+<tr><th>Elektroda</th><td>Topi EEG 19 sensor ber-gel, sistem 10–20</td></tr>
+<tr><th>Referensi</th><td>Telinga terhubung (LE). Pada makalahnya data kemudian direferensi ulang ke <i>infinity reference</i>; file publik tetap berreferensi LE.</td></tr>
+<tr><th>Sampling dan filter</th><td>256 Hz; makalah: band-pass 0,1–70 Hz dan takik 50 Hz; header EDF: HP 0,5 Hz, LP 80 Hz</td></tr>
+<tr><th>Kondisi</th><td>Mata tertutup (EC) 5 menit, mata terbuka (EO) 5 menit, tugas <i>visual oddball</i> tiga rangsang 10 menit (TASK). Subjek duduk setengah berbaring dan diminta meminimalkan kedipan dan gerakan kepala.</td></tr>
+<tr><th>Pra-pemrosesan makalah</th><td>Koreksi artefak mata, otot, dan jantung dengan <i>multiple source eye correction</i> (BESA); dipakai 2 menit data bersih. File publik tampak belum dikoreksi (kedipan masih terlihat), sehingga pembersihan dilakukan sendiri di Poin 2.</td></tr>
+</tbody></table></div>
+<p class="note small"><b>Label tidak berasal dari EEG.</b> Status MDD atau sehat ditetapkan oleh pemeriksaan klinis tim peneliti asli. Bila EEG dipakai untuk menentukan label lalu diuji terhadap label itu, penalaran menjadi melingkar.</p>
+
+<h3 id="p1-6">1.6 Struktur file EDF</h3>
+<p><i>European Data Format</i> (Kemp dkk., 1992) terdiri dari header ASCII dan blok data biner. Header umum berukuran 256 byte, diikuti 256 byte untuk setiap sinyal (disusun per field, bukan per sinyal). Blok data berisi <i>data record</i> berurutan; tiap record memuat sampel semua sinyal secara berurutan, masing-masing bilangan bulat 16-bit <i>little-endian</i> komplemen dua.</p>
+<div class="g2"><div><h4>Header umum (256 byte)</h4>
+<table class="small"><thead><tr><th class="n">Byte</th><th>Isi</th></tr></thead><tbody>
+<tr><td class="n">8</td><td>versi format (“0”)</td></tr><tr><td class="n">80</td><td>identitas pasien <span class="mute">(tidak dibaca/ditampilkan)</span></td></tr><tr><td class="n">80</td><td>identitas rekaman</td></tr><tr><td class="n">8 + 8</td><td>tanggal dan jam mulai</td></tr><tr><td class="n">8</td><td>panjang header (byte)</td></tr><tr><td class="n">44</td><td>cadangan</td></tr><tr><td class="n">8</td><td>jumlah data record n<sub>r</sub></td></tr><tr><td class="n">8</td><td>durasi satu record d<sub>r</sub> (detik)</td></tr><tr><td class="n">4</td><td>jumlah sinyal n<sub>s</sub></td></tr></tbody></table></div>
+<div><h4>Header per sinyal (n<sub>s</sub> × 256 byte)</h4>
+<table class="small"><thead><tr><th class="n">Byte</th><th>Isi</th><th>Nilai pada dataset</th></tr></thead><tbody>
+<tr><td class="n">16</td><td>label</td><td><code>EEG Fp1-LE</code> …</td></tr><tr><td class="n">80</td><td>jenis transduser</td><td>kosong</td></tr><tr><td class="n">8</td><td>satuan fisik</td><td>uV</td></tr><tr><td class="n">8 + 8</td><td>p<sub>min</sub>, p<sub>max</sub></td><td>−3277, 3277</td></tr><tr><td class="n">8 + 8</td><td>d<sub>min</sub>, d<sub>max</sub></td><td>−32768, 32767</td></tr><tr><td class="n">80</td><td>pra-filter</td><td>HP:0.5Hz LP:80Hz</td></tr><tr><td class="n">8</td><td>sampel per record</td><td>256</td></tr><tr><td class="n">32</td><td>cadangan</td><td></td></tr></tbody></table></div></div>
+<p>Konversi nilai digital d ke nilai fisik adalah pemetaan linear dua titik:</p>
+<div class="eq"><span class="ex">x = (d − d<sub>min</sub>) · \frac{p<sub>max</sub> − p<sub>min</sub>}{d<sub>max</sub> − d<sub>min</sub>} + p<sub>min</sub></span><span class="no">(1.5)</span></div>
+<div class="eq"><span class="ex">f<sub>s</sub> = \frac{n<sub>samp</sub>}{d<sub>r</sub>},&nbsp;&nbsp; T = n<sub>r</sub> · d<sub>r</sub>,&nbsp;&nbsp; ukuran file = 256 · (1 + n<sub>s</sub>) + 2 · n<sub>r</sub> · <span class="big-op">Σ</span><sub>i</sub> n<sub>samp,i</sub>&nbsp; byte</span><span class="no">(1.6)</span></div>
+<dl class="sym"><dt>n<sub>samp,i</sub></dt><dd>jumlah sampel sinyal i dalam satu record (256 untuk semua sinyal di dataset ini)</dd><dt>n<sub>r</sub>, d<sub>r</sub></dt><dd>jumlah record dan durasi satu record (1 detik)</dd><dt>n<sub>s</sub></dt><dd>jumlah sinyal termasuk non-EEG: 21 (35 file) atau 23 (23 file)</dd></dl>
+<p>Setiap file memuat 19 kanal EEG, kanal <code>EEG A2-A1</code> (selisih kedua telinga), pada 23 file dua kanal cadangan <code>23A-23R</code> dan <code>24A-24R</code>, serta kanal <code>EDF Annotations</code>. Parser memilih kanal yang frekuensi samplingnya paling umum, membuang anotasi, lalu menyimpan hanya kanal yang namanya (setelah awalan <code>EEG</code> dan akhiran <code>-LE</code> dibuang) termasuk daftar baku 10–20. Satuan dinormalkan ke µV (V × 10<sup>6</sup>, mV × 10<sup>3</sup>).</p>
+
+<h3 id="p1-7">1.7 Pelabelan dan kondisi</h3>
+<p>Nama file berpola <code>&lt;kelompok&gt; S&lt;nomor&gt; &lt;kondisi&gt;.edf</code>, misalnya <code>MDD S7 EC.edf</code>. Beberapa nama mengandung spasi ganda (<code>MDD S11  EC.edf</code>), sehingga pencocokan memakai ekspresi reguler yang toleran spasi.</p>
+<div class="scroll"><table class="small"><thead><tr><th>Pola pada nama file (huruf kecil)</th><th>Hasil</th></tr></thead><tbody>
+<tr><td><code>/depres|mdd|pasien|patient/</code></td><td>Kelompok = Depresi (y = 1)</td></tr>
+<tr><td><code>/sehat|healthy|control|kontrol|normal/</code> atau <code>/(^|[^a-z])h[\s_]?s?\d/</code></td><td>Kelompok = Sehat (y = 0)</td></tr>
+<tr><td>lainnya</td><td>Belum diketahui: tidak dipakai dalam uji kelompok dan pelatihan model; hanya diberi prediksi</td></tr>
+<tr><td><code>/(^|[^a-z])ec([^a-z]|$)/</code> · <code>eo</code></td><td>Kondisi mata tertutup · mata terbuka</td></tr></tbody></table></div>
+<p>Label dapat dikoreksi manual pada tabel di 1.10. Bila kondisi tercampur, halaman memberi peringatan dan tombol untuk menyaring hanya EC.</p>
+
+<h3 id="p1-8">1.8 Kontrol kualitas data</h3>
+<p><b>Sidik jari isi sinyal.</b> Dua file dianggap duplikat bila isi sinyalnya identik, terlepas dari namanya. Dari kanal pertama diambil ±4.096 sampel berjarak sama, dibulatkan ke nV, lalu di-<i>hash</i> dengan FNV-1a 32-bit:</p>
+<div class="eq"><span class="ex">h<sub>0</sub> = 2.166.136.261;&nbsp;&nbsp; h ← (h ⊕ b) · 16.777.619&nbsp; mod 2<sup>32</sup>&nbsp;&nbsp; untuk setiap potongan 16-bit b</span><span class="no">(1.7)</span></div>
+<p>Sidik jari akhir = (jumlah kanal : jumlah sampel : h). Probabilitas dua rekaman berbeda menghasilkan sidik jari sama dapat diabaikan (≈ 2<sup>−32</sup> per pasangan, ditambah syarat jumlah kanal dan sampel sama).</p>
+<div class="scroll"><table class="small"><thead><tr><th>Temuan</th><th>Rincian</th><th>Akibat bila diabaikan</th><th>Tindakan</th></tr></thead><tbody>
+<tr><td><b>File tidak tersedia</b></td><td>6 dari 64 file EC tidak ada di figshare: H S12, H S18, MDD S4, MDD S8, MDD S12, MDD S16</td><td>–</td><td>Tersedia 28 H + 30 MDD</td></tr>
+<tr><td><b>Duplikat</b></td><td>H S27 ≡ H S30 dan MDD S33 ≡ MDD S34 (identik byte demi byte)</td><td>Pelanggaran independensi; n semu; kebocoran pada validasi silang</td><td>Disisihkan → <b>27 H + 29 MDD</b></td></tr>
+<tr><td><b>Durasi bervariasi</b></td><td>180 detik (MDD S3) sampai 376 detik (H S10)</td><td>Jumlah potongan berbeda</td><td>Welch merata-ratakan, sehingga estimasi tetap sebanding; varians estimasi sedikit lebih besar pada rekaman pendek</td></tr>
+<tr><td><b>Jumlah sinyal berbeda</b></td><td>21 atau 23 sinyal per file</td><td>Indeks kanal tidak sejajar antar-file</td><td>Kanal dipilih berdasarkan nama, bukan urutan</td></tr>
+<tr><td><b>Derau pita sempit</b></td><td>Garis spektral tajam 4,4–5,6 Hz pada 12 rekaman sehat</td><td>Theta palsu</td><td>Dideteksi dan dihapus di Poin 2</td></tr>
+<tr><td><b>Perbedaan bentuk spektrum &lt; 3 Hz</b></td><td>Daya 1 Hz jauh lebih rendah pada MDD</td><td>Perancu alat pada daya total</td><td>Dilaporkan di Poin 3, diuji di Poin 7</td></tr>
+</tbody></table></div>
+
+<h3 id="p1-9">1.9 Desain statistik dan ukuran sampel</h3>
+<p>Setiap subjek diringkas menjadi satu vektor fitur, sehingga data statistik akhir adalah matriks <b>X</b> ∈ ℝ<sup>S×p</sup> dengan S = 56 baris (subjek) dan vektor label <b>y</b> ∈ {0, 1}<sup>S</sup>. Potongan 2 detik tidak pernah diperlakukan sebagai observasi independen, karena potongan dari subjek yang sama berkorelasi kuat (pseudoreplikasi).</p>
+<p><b>Daya uji.</b> Untuk uji dua sisi dua kelompok berukuran n per kelompok, efek terkecil yang dapat dideteksi dengan daya 1 − β mendekati:</p>
+<div class="eq"><span class="ex">d<sub>min</sub> ≈ (z<sub>1−α/2</sub> + z<sub>1−β</sub>) · <span class="sq">√<span class="rt">2/n</span></span></span><span class="no">(1.8)</span></div>
+<p>Dengan α = 0,05, daya 80% (z = 1,960 dan 0,842), dan n ≈ 28: d<sub>min</sub> ≈ 2,802 × √(2/28) ≈ <b>0,75</b> (sedikit lebih besar bila memakai distribusi t). Penelitian ini memadai untuk mendeteksi efek besar, tetapi tidak untuk efek kecil–sedang (d ≈ 0,2–0,5) yang dilaporkan sebagian literatur. Setelah koreksi FDR, ambang efektif lebih ketat lagi.</p>
+
+<h3 id="p1-10">1.10 Memuat data</h3>
+<div class="live"><span class="lt">Hasil pada data</span>
+<div class="drop noprint" id="drop">
+ <p><b>Seret semua file <code>… EC.edf</code> ke sini</b> (EDF, BDF, atau CSV)</p><p class="mute small">atau</p>
+ <div class="row"><label class="btn" for="inp" tabindex="0">Pilih file…</label><input id="inp" type="file" multiple accept=".edf,.bdf,.csv" class="vh"><button class="btn ghost" id="clear" disabled>Hapus semua file</button></div>
+ <div class="prog" id="prog1"><i></i></div><div class="msg" id="msg1"></div>
+</div>
+<div id="o1"></div></div>
+
+<h3 id="p1-11">1.11 Pertanyaan penguji</h3>
+<div class="qa">
+<details><summary>Apa yang sebenarnya diukur EEG?</summary><p>Selisih potensial di kulit kepala akibat penjumlahan potensial pascasinaps sinkron dari populasi neuron piramidal korteks yang tersusun sejajar. Bukan potensial aksi, bukan aktivitas struktur dalam secara langsung.</p></details>
+<details><summary>Mengapa hanya kondisi mata tertutup?</summary><p>Alpha istirahat bergantung kuat pada kondisi mata; mencampur EC dan EO akan memasukkan variasi kondisi yang lebih besar daripada efek kelompok. EC juga memiliki artefak kedipan paling sedikit dan alpha paling stabil.</p></details>
+<details><summary>Siapa yang menentukan label MDD?</summary><p>Tim klinis penelitian asli menggunakan kriteria DSM-IV. Halaman ini hanya membaca label dari nama file.</p></details>
+<details><summary>Mengapa 56 subjek, bukan 64?</summary><p>Enam file EC tidak tersedia di figshare dan dua pasang file identik. Satu file dari setiap pasangan duplikat disisihkan sehingga tersisa 27 sehat dan 29 MDD.</p></details>
+<details><summary>Apa bahayanya file duplikat?</summary><p>Satu subjek terhitung dua kali sehingga asumsi independensi dilanggar dan n membesar semu. Pada validasi silang, salinan subjek bisa berada di data latih ketika aslinya diuji, sehingga akurasi naik palsu.</p></details>
+<details><summary>Apakah 256 Hz cukup?</summary><p>Ya. Frekuensi Nyquist 128 Hz jauh di atas pita yang dianalisis (1–40 Hz), dan filter alat (LP 70–80 Hz) mencegah aliasing.</p></details>
+<details><summary>Mengapa jumlah laki-laki dan perempuan berbeda antarkelompok menjadi masalah?</summary><p>Jenis kelamin dapat berhubungan dengan daya alpha dan frekuensi puncak alpha. Karena proporsinya berbeda (70% vs 50% laki-laki) dan data per subjek tidak tersedia, efeknya tidak dapat dikendalikan secara statistik; ini perancu potensial.</p></details>
+<details><summary>Apakah ukuran sampel cukup?</summary><p>Cukup untuk efek besar (d ≈ 0,75 pada daya 80%), tidak cukup untuk efek kecil. Karena itu besar efek dan interval kepercayaan selalu dilaporkan, bukan hanya keputusan signifikan atau tidak.</p></details>
+</div>
+<h3 id="p1-12">1.12 Butir kunci</h3>
+<ol class="key">
+<li>EEG mengukur sinkroni potensial pascasinaps neuron piramidal; amplitudonya puluhan µV sehingga artefak mudah mendominasi.</li>
+<li>Data: 19 kanal 10–20, referensi telinga terhubung, 256 Hz, mata tertutup ±5 menit; resolusi kuantisasi 0,1 µV.</li>
+<li>Label berasal dari diagnosis klinis DSM-IV, bukan dari EEG.</li>
+<li>Dari 58 file tersedia, dua pasang identik → dianalisis 27 sehat dan 29 MDD; unit analisis adalah subjek.</li>
+<li>Dengan ±28 subjek per kelompok hanya efek besar (d ≳ 0,75) yang dapat dideteksi dengan andal.</li>
+</ol>
+<div class="navb"><a class="btn ghost" href="#p0">← Ringkasan</a><a class="btn" href="#p2">Poin 2 · Pembersihan sinyal →</a></div>
+</div></section>

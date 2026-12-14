@@ -1,0 +1,97 @@
+<!-- ===================== POIN 5 · PERBANDINGAN ===================== -->
+<section class="tab" id="p5"><div class="wrap">
+<div class="ponly phdr"><b>Poin 5 · Perbandingan kelompok</b> · Perbandingan Aktivitas Gelombang Alpha dan Theta pada Sinyal EEG antara Pasien Depresi dan Manusia Sehat · <span data-pdate></span></div>
+<div class="phead"><div><p class="kick">Poin 5 dari 7</p><h2>Perbandingan kelompok</h2></div><span class="owner">Penanggung jawab: <b data-owner="5">Anggota 5</b></span></div>
+<p class="lead">Inferensi statistik dua kelompok independen untuk setiap fitur: uji-t Welch dengan interval kepercayaan dan besar efek, uji Mann–Whitney U sebagai pembanding non-parametrik, dan pengendalian <i>false discovery rate</i> atas banyak uji.</p>
+<div class="spec">
+ <div><b>Tujuan</b><span>Menjawab RQ1: apakah rata-rata fitur berbeda antara MDD dan sehat, seberapa besar, dan seberapa pasti.</span></div>
+ <div><b>Masukan</b><span>Matriks fitur 56 × 8 (Poin 4) dan label y ∈ {0, 1}</span></div>
+ <div><b>Proses</b><span>Statistik deskriptif → (ln bila perlu) → uji-t Welch, df Welch–Satterthwaite, 95% CI → Cohen's d → Mann–Whitney U → FDR Benjamini–Hochberg per keluarga uji</span></div>
+ <div><b>Keluaran</b><span>Per fitur: rerata ± SD per kelompok, selisih/rasio [95% CI], t, df, p, q, d, p<sub>MW</sub>, r<sub>rb</sub>; peta efek per area dan kanal</span></div>
+ <div class="w"><b>Parameter</b><span>α = 0,05 dua sisi · FDR diterapkan terpisah untuk tiga keluarga: 8 fitur utama; 8 uji area (4 area × 2 pita); 38 uji kanal (19 × 2 pita) · tidak ada uji satu sisi</span></div>
+</div>
+<button class="btn ghost prbtn noprint" type="button" data-print>Cetak / simpan PDF Poin 5</button>
+<nav class="toc" aria-label="Isi poin 5"><b>Isi</b>
+<a href="#p5-1">5.1 Logika uji hipotesis</a><a href="#p5-2">5.2 Statistik deskriptif</a><a href="#p5-3">5.3 Uji-t Welch</a><a href="#p5-4">5.4 Nilai p dan interval kepercayaan</a><a href="#p5-5">5.5 Besar efek: Cohen's d</a><a href="#p5-6">5.6 Uji Mann–Whitney U</a><a href="#p5-7">5.7 Perbandingan berganda: FDR</a><a href="#p5-8">5.8 Daya uji</a><a href="#p5-9">5.9 Simulasi: p, d, dan n</a><a href="#p5-10">5.10 Hasil pada data</a><a href="#p5-11">5.11 Pertanyaan penguji</a><a href="#p5-12">5.12 Butir kunci</a></nav>
+
+<h3 id="p5-1">5.1 Logika uji hipotesis</h3>
+<p>Untuk setiap fitur, H<sub>0</sub>: μ<sub>D</sub> = μ<sub>H</sub> melawan H<sub>1</sub>: μ<sub>D</sub> ≠ μ<sub>H</sub>. Statistik uji dihitung dari sampel; nilai p adalah probabilitas memperoleh statistik setidaknya seekstrem yang teramati <b>bila H<sub>0</sub> benar</b>. H<sub>0</sub> ditolak bila p (atau q setelah koreksi) &lt; α.</p>
+<div class="scroll"><table class="small"><thead><tr><th></th><th>H<sub>0</sub> benar (tidak ada beda)</th><th>H<sub>0</sub> salah (ada beda)</th></tr></thead><tbody>
+<tr><th>Tolak H<sub>0</sub></th><td>Galat tipe I (positif palsu), peluang α</td><td>Benar; peluang = daya uji 1 − β</td></tr>
+<tr><th>Gagal menolak H<sub>0</sub></th><td>Benar; peluang 1 − α</td><td>Galat tipe II (negatif palsu), peluang β</td></tr></tbody></table></div>
+<p>Dua kesalahan tafsir yang harus dihindari: (1) p bukan probabilitas H<sub>0</sub> benar; (2) p ≥ 0,05 bukan bukti tidak ada beda, hanya tidak cukup bukti adanya beda. Untuk menilai “tidak ada beda yang berarti”, yang dilihat adalah interval kepercayaan besar efek: bila interval itu sempit dan berpusat dekat nol, efek besar dapat disingkirkan.</p>
+
+<h3 id="p5-2">5.2 Statistik deskriptif</h3>
+<div class="eq"><span class="ex">x̄ = \frac{1}{n} <span class="big-op">Σ</span><sub>i=1</sub><sup>n</sup> x<sub>i</sub>,&nbsp;&nbsp;&nbsp; s<sup>2</sup> = \frac{1}{n − 1} <span class="big-op">Σ</span><sub>i=1</sub><sup>n</sup> (x<sub>i</sub> − x̄)<sup>2</sup>,&nbsp;&nbsp;&nbsp; SE(x̄) = \frac{s}{<span class="sq">√<span class="rt">n</span></span>}</span><span class="no">(5.1)</span></div>
+<dl class="sym"><dt>n − 1</dt><dd>koreksi Bessel: s² menjadi estimator tak bias bagi σ²</dd><dt>SE</dt><dd>galat baku rerata: simpangan baku distribusi sampling x̄, menyusut ∝ 1/√n</dd></dl>
+<p>SD menggambarkan sebaran individu (tidak menyusut dengan n); SE menggambarkan ketidakpastian rerata. Untuk fitur yang diuji di skala ln, yang dilaporkan adalah rerata geometrik GM = exp(mean ln x).</p>
+
+<h3 id="p5-3">5.3 Uji-t Welch</h3>
+<p>Uji-t Student mengasumsikan varians kedua kelompok sama. Welch (1947) tidak memerlukan asumsi itu, dan bila varians memang sama kehilangan dayanya hampir nol; karena itu Welch dipakai sebagai bawaan (Delacre dkk., 2017).</p>
+<div class="eq"><span class="ex">t = \frac{x̄<sub>D</sub> − x̄<sub>H</sub>}{SE<sub>Δ</sub>},&nbsp;&nbsp;&nbsp; SE<sub>Δ</sub> = <span class="sq">√<span class="rt">\frac{s<sub>D</sub><sup>2</sup>}{n<sub>D</sub>} + \frac{s<sub>H</sub><sup>2</sup>}{n<sub>H</sub>}</span></span></span><span class="no">(5.2)</span></div>
+<div class="eq"><span class="ex">ν = \frac{(v<sub>D</sub> + v<sub>H</sub>)<sup>2</sup>}{\frac{v<sub>D</sub><sup>2</sup>}{n<sub>D</sub> − 1} + \frac{v<sub>H</sub><sup>2</sup>}{n<sub>H</sub> − 1}},&nbsp;&nbsp;&nbsp; v<sub>G</sub> = \frac{s<sub>G</sub><sup>2</sup>}{n<sub>G</sub>}</span><span class="no">(5.3)</span></div>
+<dl class="sym"><dt>t</dt><dd>selisih rerata dalam satuan galat bakunya</dd><dt>ν</dt><dd>derajat kebebasan Welch–Satterthwaite; tidak bulat; min(n<sub>D</sub>, n<sub>H</sub>) − 1 ≤ ν ≤ n<sub>D</sub> + n<sub>H</sub> − 2</dd></dl>
+<p><b>Asumsi:</b> observasi independen (satu nilai per subjek, Poin 1), dan distribusi sampling selisih rerata mendekati normal. Dengan n ≈ 28 per kelompok, teorema limit pusat membuat uji-t cukup tahan terhadap ketidaknormalan sedang; kemiringan kuat ditangani dengan transformasi ln (Poin 4.8) dan diperiksa dengan uji Mann–Whitney.</p>
+
+<h3 id="p5-4">5.4 Nilai p dan interval kepercayaan</h3>
+<div class="eq"><span class="ex">p = 2 · [1 − F<sub>t,ν</sub>(|t|)] = I<sub>ν/(ν+t²)</sub>\left( \frac{ν}{2}, \frac{1}{2} \right),&nbsp;&nbsp;&nbsp; 95% CI = (x̄<sub>D</sub> − x̄<sub>H</sub>) ± t<sub>0,975; ν</sub> · SE<sub>Δ</sub></span><span class="no">(5.4)</span></div>
+<dl class="sym"><dt>F<sub>t,ν</sub></dt><dd>fungsi distribusi kumulatif distribusi t dengan ν derajat kebebasan</dd><dt>I<sub>x</sub>(a, b)</dt><dd>fungsi beta tak lengkap teregularisasi; dihitung dengan pecahan berlanjut (Lentz)</dd><dt>t<sub>0,975; ν</sub></dt><dd>kuantil 97,5% distribusi t (≈ 2,01 untuk ν ≈ 50); dihitung dengan pencarian biseksi atas F<sub>t,ν</sub></dd></dl>
+<p>Interval 95% berarti: bila prosedur yang sama diulang pada banyak sampel, 95% interval akan memuat selisih sebenarnya. Interval yang memuat 0 setara dengan p ≥ 0,05. Untuk fitur di skala ln, batas interval dieksponensialkan menjadi interval <b>rasio</b> GM<sub>D</sub>/GM<sub>H</sub>; interval yang memuat 1 berarti tidak bermakna.</p>
+
+<h3 id="p5-5">5.5 Besar efek: Cohen's d</h3>
+<div class="eq"><span class="ex">d = \frac{x̄<sub>D</sub> − x̄<sub>H</sub>}{s<sub>p</sub>},&nbsp;&nbsp;&nbsp; s<sub>p</sub> = <span class="sq">√<span class="rt">\frac{(n<sub>D</sub> − 1)s<sub>D</sub><sup>2</sup> + (n<sub>H</sub> − 1)s<sub>H</sub><sup>2</sup>}{n<sub>D</sub> + n<sub>H</sub> − 2}</span></span></span><span class="no">(5.5)</span></div>
+<dl class="sym"><dt>s<sub>p</sub></dt><dd>simpangan baku gabungan (<i>pooled</i>)</dd><dt>d</dt><dd>selisih rerata dalam satuan SD individu; tidak bergantung pada n</dd></dl>
+<p>Patokan Cohen: |d| ≈ 0,2 kecil, 0,5 sedang, 0,8 besar. Di bawah asumsi normal dengan varians sama, d menentukan tumpang-tindih distribusi: proporsi pasangan acak (MDD, sehat) yang urutannya sesuai arah efek adalah Φ(d/√2); untuk d = 0,5 hanya 64%, untuk d = 0,2 hanya 56%. Inilah alasan efek kelompok yang “bermakna” belum tentu berguna untuk diagnosis individu (Poin 6). Nilai p mencampurkan besar efek dengan n; d memisahkan keduanya.</p>
+
+<h3 id="p5-6">5.6 Uji Mann–Whitney U</h3>
+<p>Uji non-parametrik berbasis peringkat; tidak mengasumsikan normalitas dan tahan terhadap pencilan. Menguji H<sub>0</sub>: P(X<sub>D</sub> &gt; X<sub>H</sub>) = ½.</p>
+<div class="eq"><span class="ex">U<sub>H</sub> = R<sub>H</sub> − \frac{n<sub>H</sub>(n<sub>H</sub> + 1)}{2},&nbsp;&nbsp; μ<sub>U</sub> = \frac{n<sub>H</sub> n<sub>D</sub>}{2},&nbsp;&nbsp; σ<sub>U</sub> = <span class="sq">√<span class="rt">\frac{n<sub>H</sub> n<sub>D</sub>}{12} \left[ (n + 1) − \frac{<span class="big-op">Σ</span>(t<sub>j</sub><sup>3</sup> − t<sub>j</sub>)}{n(n − 1)} \right]</span></span></span><span class="no">(5.6)</span></div>
+<div class="eq"><span class="ex">z = \frac{|U<sub>H</sub> − μ<sub>U</sub>| − 0,5}{σ<sub>U</sub>},&nbsp;&nbsp; p = 2[1 − Φ(z)],&nbsp;&nbsp;&nbsp; r<sub>rb</sub> = 1 − \frac{2U<sub>H</sub>}{n<sub>H</sub> n<sub>D</sub>}</span><span class="no">(5.7)</span></div>
+<dl class="sym"><dt>R<sub>H</sub></dt><dd>jumlah peringkat subjek sehat setelah semua n = n<sub>H</sub> + n<sub>D</sub> nilai diurutkan; nilai kembar mendapat peringkat rata-rata</dd><dt>t<sub>j</sub></dt><dd>ukuran kelompok nilai kembar ke-j (koreksi ties)</dd><dt>−0,5</dt><dd>koreksi kontinuitas (aproksimasi normal untuk statistik diskret)</dd><dt>r<sub>rb</sub></dt><dd>korelasi rank-biserial ∈ [−1, 1]; positif = MDD cenderung lebih tinggi; r<sub>rb</sub> = 2·P(X<sub>D</sub> &gt; X<sub>H</sub>) − 1</dd></dl>
+<p>Implementasi ini sama dengan <code>scipy.stats.mannwhitneyu(…, method='asymptotic', use_continuity=True)</code>. Uji peringkat tidak dipengaruhi transformasi monoton, sehingga dihitung pada skala asli. Bila uji-t dan Mann–Whitney memberi kesimpulan berbeda, hasilnya dianggap tidak kokoh.</p>
+
+<h3 id="p5-7">5.7 Perbandingan berganda: FDR Benjamini–Hochberg</h3>
+<p>Dengan m uji independen dan semua H<sub>0</sub> benar, peluang setidaknya satu positif palsu adalah 1 − (1 − α)<sup>m</sup>; untuk m = 8 sebesar 34%, untuk m = 38 sebesar 86%. Prosedur Benjamini–Hochberg (1995) mengendalikan <i>false discovery rate</i>, yaitu proporsi harapan positif palsu di antara semua temuan, pada tingkat α:</p>
+<div class="eq"><span class="ex">urutkan p<sub>(1)</sub> ≤ … ≤ p<sub>(m)</sub>;&nbsp;&nbsp; q<sub>(i)</sub> = <span class="big-op">min</span><sub>j ≥ i</sub> \left\{ \frac{m · p<sub>(j)</sub>}{j} \right\},&nbsp;&nbsp; q<sub>(i)</sub> ≤ 1;&nbsp;&nbsp; temuan bila q &lt; 0,05</span><span class="no">(5.8)</span></div>
+<dl class="sym"><dt>p<sub>(i)</sub></dt><dd>nilai p ke-i setelah diurutkan naik</dd><dt>m · p<sub>(i)</sub> / i</dt><dd>ambang yang makin longgar untuk peringkat yang lebih tinggi</dd><dt>min<sub>j≥i</sub></dt><dd>menjamin q tidak menurun (monoton) terhadap peringkat</dd></dl>
+<p>BH lebih bertenaga daripada Bonferroni (yang mengendalikan peluang satu pun positif palsu, p·m) dan valid untuk uji independen atau berkorelasi positif, sebagaimana fitur EEG yang saling berhubungan. Keluarga uji ditetapkan sebelum melihat hasil: 8 fitur utama satu keluarga; area dan kanal masing-masing keluarga tersendiri.</p>
+
+<h3 id="p5-8">5.8 Daya uji</h3>
+<p>Untuk uji-t dua sisi dengan d sebenarnya, daya ≈ Φ(|d|·√(n<sub>H</sub>n<sub>D</sub>/(n<sub>H</sub>+n<sub>D</sub>)) − z<sub>1−α/2</sub>). Dengan n<sub>H</sub> = 27, n<sub>D</sub> = 29, α = 0,05: d = 0,2 → daya ≈ 11%; d = 0,5 → ≈ 46%; d = 0,8 → ≈ 85%. Setelah koreksi FDR ambang efektif lebih ketat. Jadi “tidak bermakna” di sini wajar bila efek sebenarnya kecil–sedang; karena itu interval kepercayaan d dilaporkan untuk menunjukkan rentang efek yang masih sesuai dengan data.</p>
+
+<h3 id="p5-9">5.9 Simulasi: p, d, dan n</h3>
+<div class="blk noprint">
+<p class="small mute" style="margin-top:0">Data tiruan dari dua distribusi normal dengan SD = 1 dan selisih rerata sebenarnya δ. Uji dihitung dengan fungsi yang sama dengan analisis data.</p>
+<div class="ctl">
+ <label class="grow">Selisih sebenarnya δ (dalam SD): <b id="smDv">0,5</b><input id="smD" type="range" min="0" max="1.5" step="0.1" value="0.5"></label>
+ <label class="grow">n per kelompok: <b id="smNv">28</b><input id="smN" type="range" min="5" max="200" step="1" value="28"></label>
+ <button class="btn ghost" id="smNew" type="button">Sampel baru</button>
+ <button class="btn ghost" id="smRep" type="button">Ulang 1.000×</button>
+</div>
+<div class="g2"><div class="fig sm box" id="smFig"><svg></svg></div><div id="smOut"></div></div>
+<p class="small">Percobaan yang disarankan: (1) δ = 0, ulang 1.000×: sekitar 5% p &lt; 0,05 (galat tipe I). (2) δ = 0,5, n = 28: daya sekitar 45%. (3) δ = 0,5, n = 150: daya &gt; 95%, sedangkan d tetap ≈ 0,5.</p>
+</div>
+
+<h3 id="p5-10">5.10 Hasil pada data</h3>
+<div class="live"><span class="lt">Hasil pada data</span><div id="o5"></div></div>
+
+<h3 id="p5-11">5.11 Pertanyaan penguji</h3>
+<div class="qa">
+<details><summary>Mengapa uji-t Welch, bukan uji-t Student atau ANOVA?</summary><p>Welch tidak mengasumsikan varians sama dan hampir tidak kehilangan daya bila varians memang sama. Untuk dua kelompok, ANOVA satu arah setara dengan uji-t Student (F = t²), sehingga tidak memberi informasi tambahan.</p></details>
+<details><summary>Apakah data berdistribusi normal? Mengapa tidak diuji Shapiro–Wilk?</summary><p>Uji normalitas formal pada n ≈ 28 dayanya rendah untuk penyimpangan kecil dan terlalu sensitif pada n besar; keputusan berbasis uji pendahuluan juga mengubah tingkat galat tipe I. Pendekatan yang dipakai: transformasi ln untuk variabel positif-miring berdasarkan pengetahuan sebelumnya, dan uji Mann–Whitney sebagai pemeriksaan kekokohan.</p></details>
+<details><summary>Apa beda p dan q?</summary><p>p dari satu uji; q adalah p yang disesuaikan Benjamini–Hochberg untuk banyak uji dalam satu keluarga, sehingga di antara fitur yang dinyatakan bermakna (q &lt; 0,05) harapan proporsi positif palsunya ≤ 5%.</p></details>
+<details><summary>FAA memiliki p = 0,09 dan d = −0,48. Mengapa tidak disebut kecenderungan bermakna?</summary><p>Setelah koreksi, q = 0,26; interval d memuat nol dan juga memuat efek sedang. Kesimpulan yang tepat: data tidak cukup untuk menyatakan ada atau tidak ada efek sedang; tidak ada bukti efek. Menyebut “kecenderungan” mengundang tafsir berlebihan.</p></details>
+<details><summary>Mengapa melaporkan Cohen's d bila sudah ada p?</summary><p>p bergantung pada besar efek dan n sekaligus; d hanya besar efek, sehingga dapat dibandingkan dengan meta-analisis dan dipakai menilai kegunaan praktis. Interval d menunjukkan efek terbesar yang masih sesuai dengan data.</p></details>
+<details><summary>Mengapa daya absolut diuji di skala ln?</summary><p>Daya berdistribusi miring kanan dan bersifat multiplikatif antar-subjek. Pada skala ln distribusinya mendekati normal, variansnya lebih stabil, dan selisih rerata menjadi rasio rerata geometrik yang mudah ditafsirkan.</p></details>
+<details><summary>Mengapa per kanal tidak ada yang bermakna padahal beberapa p &lt; 0,05?</summary><p>Ada 38 uji kanal. Pada H<sub>0</sub> benar, sekitar 2 di antaranya diharapkan p &lt; 0,05 karena kebetulan; FDR menyaring hal ini.</p></details>
+</div>
+<h3 id="p5-12">5.12 Butir kunci</h3>
+<ol class="key">
+<li>Satu nilai per subjek; uji-t Welch dua sisi dengan df Welch–Satterthwaite, daya absolut dan TAR di skala ln.</li>
+<li>Setiap fitur dilaporkan dengan selisih/rasio [95% CI], d, p, dan q; Mann–Whitney sebagai pemeriksaan kekokohan.</li>
+<li>FDR Benjamini–Hochberg per keluarga uji (8 fitur; 8 area; 38 kanal).</li>
+<li>Dengan ±28 per kelompok, daya untuk d = 0,5 hanya ≈ 46%; “tidak bermakna” bukan bukti “tidak ada beda”.</li>
+<li>d menentukan tumpang-tindih individu: d = 0,5 berarti hanya 64% pasangan acak berurutan sesuai arah efek.</li>
+</ol>
+<div class="navb"><a class="btn ghost" href="#p4">← Poin 4</a><a class="btn" href="#p6">Poin 6 · Uji model →</a></div>
+</div></section>

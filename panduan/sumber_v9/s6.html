@@ -1,0 +1,95 @@
+<!-- ===================== POIN 6 · UJI MODEL ===================== -->
+<section class="tab" id="p6"><div class="wrap">
+<div class="ponly phdr"><b>Poin 6 · Uji model klasifikasi</b> · Perbandingan Aktivitas Gelombang Alpha dan Theta pada Sinyal EEG antara Pasien Depresi dan Manusia Sehat · <span data-pdate></span></div>
+<div class="phead"><div><p class="kick">Poin 6 dari 7</p><h2>Uji model klasifikasi</h2></div><span class="owner">Penanggung jawab: <b data-owner="6">Anggota 6</b></span></div>
+<p class="lead">Regresi logistik dengan regularisasi L2 memetakan 16 fitur spektral menjadi probabilitas MDD. Kinerjanya diestimasi dengan validasi <i>leave-one-out</i> bersarang sehingga setiap subjek diprediksi oleh model yang tidak pernah melihatnya, lalu diuji terhadap tingkat peluang dengan uji permutasi.</p>
+<div class="spec">
+ <div><b>Tujuan</b><span>Menjawab RQ2: apakah fitur theta–alpha dapat mengklasifikasikan individu baru lebih baik daripada peluang.</span></div>
+ <div><b>Masukan</b><span><b>X</b> ∈ ℝ<sup>56×16</sup>, <b>y</b> ∈ {0,1}<sup>56</sup> (1 = MDD)</span></div>
+ <div><b>Proses</b><span>Imputasi rerata dan standardisasi (dari data latih) → regresi logistik L2 via Newton–Raphson → pemilihan λ dengan CV 5-lipat berstrata → LOO bersarang → metrik + CI → uji permutasi</span></div>
+ <div><b>Keluaran</b><span>p̂<sub>s</sub> untuk 56 subjek; matriks kebingungan; akurasi, sensitivitas, spesifisitas, akurasi seimbang, AUC dengan 95% CI; p<sub>perm</sub></span></div>
+ <div class="w"><b>Parameter</b><span>λ ∈ {0,3; 1; 3; 10; 30; 100} · CV dalam 5 lipatan berstrata · ambang keputusan 0,5 · konvergensi Newton max|Δβ| &lt; 10<sup>−7</sup>, maks. 40 iterasi · permutasi B = 100, seed 12345</span></div>
+</div>
+<button class="btn ghost prbtn noprint" type="button" data-print>Cetak / simpan PDF Poin 6</button>
+<nav class="toc" aria-label="Isi poin 6"><b>Isi</b>
+<a href="#p6-1">6.1 Dari perbedaan kelompok ke klasifikasi individu</a><a href="#p6-2">6.2 Pra-pemrosesan fitur</a><a href="#p6-3">6.3 Model regresi logistik</a><a href="#p6-4">6.4 Fungsi kerugian dan regularisasi L2</a><a href="#p6-5">6.5 Optimasi Newton–Raphson (IRLS)</a><a href="#p6-6">6.6 Pemilihan λ: validasi silang</a><a href="#p6-7">6.7 Leave-one-out bersarang</a><a href="#p6-8">6.8 Metrik kinerja</a><a href="#p6-9">6.9 ROC dan AUC</a><a href="#p6-10">6.10 Interval kepercayaan</a><a href="#p6-11">6.11 Uji permutasi</a><a href="#p6-12">6.12 Hasil pada data</a><a href="#p6-13">6.13 Pertanyaan penguji</a><a href="#p6-14">6.14 Butir kunci</a></nav>
+
+<h3 id="p6-1">6.1 Dari perbedaan kelompok ke klasifikasi individu</h3>
+<p>Poin 5 menilai rata-rata; Poin 6 menilai apakah satu orang dapat ditempatkan pada kelompok yang benar. Kombinasi banyak fitur yang masing-masing lemah dapat memisahkan lebih baik daripada satu fitur, sehingga klasifikasi multivariat dapat menemukan pola yang tidak terlihat pada uji per fitur. Sebaliknya, dengan 16 fitur dan hanya 56 subjek, model mudah <b>overfitting</b>: menghafal derau sampel latih. Karena itu dua hal wajib: regularisasi, dan pengujian pada subjek yang tidak dipakai melatih.</p>
+<div class="def"><b>Kebocoran data</b> terjadi bila informasi dari data uji masuk ke pelatihan, misalnya standardisasi atau pemilihan fitur memakai seluruh data, pemilihan λ memakai subjek uji, atau potongan dari subjek yang sama ada di data latih dan uji (validasi tingkat epoch). Semua bentuk ini menaikkan akurasi secara semu. Banyak laporan akurasi &gt; 90% pada dataset ini memakai validasi tingkat epoch.</div>
+
+<h3 id="p6-2">6.2 Pra-pemrosesan fitur</h3>
+<div class="eq"><span class="ex">z<sub>ij</sub> = \frac{x<sub>ij</sub> − μ<sub>j</sub>}{σ<sub>j</sub>},&nbsp;&nbsp; μ<sub>j</sub>, σ<sub>j</sub> dihitung <b>hanya</b> dari subjek latih</span><span class="no">(6.1)</span></div>
+<p>Nilai kosong (misalnya PAF tak terdefinisi) diisi rerata fitur pada data latih, yaitu z = 0. Standardisasi membuat semua fitur bersatuan SD sehingga penalti L2 memperlakukan fitur secara setara dan Newton–Raphson terkondisi baik. Fitur dengan σ<sub>j</sub> = 0 diberi σ<sub>j</sub> = 1.</p>
+
+<h3 id="p6-3">6.3 Model regresi logistik</h3>
+<div class="eq"><span class="ex">η<sub>i</sub> = b + <span class="big-op">Σ</span><sub>j=1</sub><sup>p</sup> w<sub>j</sub> z<sub>ij</sub> = <b>x̃</b><sub>i</sub><sup>⊤</sup><b>β</b>,&nbsp;&nbsp;&nbsp; p̂<sub>i</sub> = σ(η<sub>i</sub>) = \frac{1}{1 + e<sup>−η<sub>i</sub></sup>}</span><span class="no">(6.2)</span></div>
+<div class="eq"><span class="ex">ln \frac{p̂<sub>i</sub>}{1 − p̂<sub>i</sub>} = η<sub>i</sub>,&nbsp;&nbsp;&nbsp; OR<sub>j</sub> = e<sup>w<sub>j</sub></sup></span><span class="no">(6.3)</span></div>
+<dl class="sym"><dt>η<sub>i</sub></dt><dd>skor linear (log-odds) subjek i</dd><dt><b>β</b> = (b, w<sub>1</sub>…w<sub>p</sub>)</dt><dd>intersep dan bobot; <b>x̃</b><sub>i</sub> = (1, z<sub>i1</sub>…z<sub>ip</sub>)</dd><dt>σ</dt><dd>fungsi sigmoid (logistik), memetakan ℝ → (0, 1)</dd><dt>OR<sub>j</sub></dt><dd>rasio odds MDD bila fitur j naik 1 SD dan fitur lain tetap</dd></dl>
+<p>Regresi logistik adalah model linear tergeneralisasi dengan fungsi tautan logit dan distribusi Bernoulli. Batas keputusan p̂ = 0,5 ⇔ η = 0 adalah hyperplane di ruang fitur. Dipilih karena sederhana, koefisiennya dapat ditafsirkan, keluarannya probabilitas yang terkalibrasi, dan cocok untuk n kecil.</p>
+
+<h3 id="p6-4">6.4 Fungsi kerugian dan regularisasi L2</h3>
+<div class="eq"><span class="ex">J(<b>β</b>) = − <span class="big-op">Σ</span><sub>i=1</sub><sup>n</sup> [ y<sub>i</sub> ln p̂<sub>i</sub> + (1 − y<sub>i</sub>) ln(1 − p̂<sub>i</sub>) ] + \frac{λ}{2} <span class="big-op">Σ</span><sub>j=1</sub><sup>p</sup> w<sub>j</sub><sup>2</sup></span><span class="no">(6.4)</span></div>
+<dl class="sym"><dt>suku pertama</dt><dd>negatif log-likelihood Bernoulli (entropi silang / log-loss)</dd><dt>λ</dt><dd>kekuatan penalti; intersep b tidak dipenalti</dd></dl>
+<p>Penalti L2 (ridge) menyusutkan bobot ke nol, mengurangi varians estimasi dengan sedikit menambah bias, menstabilkan estimasi bila fitur berkorelasi tinggi (misalnya theta relatif global dan theta relatif frontal), dan menjamin solusi ada walau data terpisah sempurna. Secara Bayes setara dengan prior normal w<sub>j</sub> ~ N(0, 1/λ). Fungsi J cembung tegas, sehingga minimum globalnya tunggal. Setara dengan <code>sklearn.linear_model.LogisticRegression(C = 1/λ)</code>.</p>
+
+<h3 id="p6-5">6.5 Optimasi Newton–Raphson (IRLS)</h3>
+<div class="eq"><span class="ex">∇J = <b>X̃</b><sup>⊤</sup>(<b>p̂</b> − <b>y</b>) + λ<b>Iβ</b>,&nbsp;&nbsp;&nbsp; <b>H</b> = <b>X̃</b><sup>⊤</sup><b>W X̃</b> + λ<b>I</b>,&nbsp;&nbsp; <b>W</b> = diag(p̂<sub>i</sub>(1 − p̂<sub>i</sub>))</span><span class="no">(6.5)</span></div>
+<div class="eq"><span class="ex"><b>β</b><sup>(t+1)</sup> = <b>β</b><sup>(t)</sup> − <b>H</b><sup>−1</sup> ∇J,&nbsp;&nbsp;&nbsp; berhenti bila <span class="big-op">max</span><sub>j</sub> |Δβ<sub>j</sub>| &lt; 10<sup>−7</sup> (maks. 40 iterasi)</span><span class="no">(6.6)</span></div>
+<dl class="sym"><dt>∇J</dt><dd>gradien: jumlah galat prediksi dikali fitur, ditambah tarikan penalti</dd><dt><b>H</b></dt><dd>matriks Hessian (turunan kedua), definit positif; <b>I</b> diagonal dengan 0 pada posisi intersep</dd><dt><b>W</b></dt><dd>bobot per subjek: maksimum 0,25 saat p̂ = 0,5</dd></dl>
+<p>Sistem linear <b>H</b>Δ = ∇J diselesaikan dengan eliminasi Gauss berpivot parsial. Newton konvergen kuadratik dekat minimum, biasanya 5–8 iterasi. Karena setiap langkah sama dengan kuadrat terkecil berbobot dengan respons kerja η + (y − p̂)/w, metode ini disebut <i>iteratively reweighted least squares</i>.</p>
+
+<h3 id="p6-6">6.6 Pemilihan λ: validasi silang 5-lipat berstrata</h3>
+<div class="eq"><span class="ex">λ* = arg <span class="big-op">min</span><sub>λ ∈ Λ</sub> \frac{1}{n} <span class="big-op">Σ</span><sub>k=1</sub><sup>5</sup> <span class="big-op">Σ</span><sub>i ∈ fold k</sub> −[y<sub>i</sub> ln p̂<sub>i</sub><sup>(−k)</sup> + (1 − y<sub>i</sub>) ln(1 − p̂<sub>i</sub><sup>(−k)</sup>)]</span><span class="no">(6.7)</span></div>
+<dl class="sym"><dt>Λ</dt><dd>{0,3; 1; 3; 10; 30; 100}, grid logaritmik</dd><dt>p̂<sup>(−k)</sup></dt><dd>prediksi dari model yang dilatih tanpa lipatan k (standardisasi juga dihitung ulang)</dd><dt>berstrata</dt><dd>setiap lipatan berisi proporsi MDD/sehat yang sama dengan keseluruhan</dd></dl>
+<p>Anggota lipatan ditetapkan secara deterministik: dalam setiap kelas, subjek ke-i (menurut urutan nama file) masuk lipatan i mod 5. Hasil karenanya dapat diulang persis. Urutan berbeda menghasilkan pembagian lipatan yang lain dan dapat menggeser akurasi LOO beberapa poin persen (misalnya 46% menjadi 50%); variasi sebesar ini adalah gambaran nyata ketidakpastian validasi silang pada n kecil (Varoquaux, 2018) dan tercakup dalam interval kepercayaan.</p>
+<p>Log-loss dipakai (bukan akurasi) karena kontinu dan menilai kalibrasi probabilitas, sehingga pemilihan lebih stabil pada n kecil. Bila beberapa λ hampir sama, λ yang lebih besar (model lebih sederhana) cenderung lebih aman.</p>
+
+<h3 id="p6-7">6.7 Leave-one-out bersarang</h3>
+<div class="eq"><span class="ex">untuk s = 1 … n:&nbsp; 𝒟<sub>latih</sub> = 𝒟 ∖ {s} → (μ, σ dari 𝒟<sub>latih</sub>) → λ*<sub>(−s)</sub> dari CV 5-lipat di 𝒟<sub>latih</sub> → <b>β</b><sub>(−s)</sub> → p̂<sub>s</sub> = σ(<b>x̃</b><sub>s</sub><sup>⊤</sup><b>β</b><sub>(−s)</sub>)</span><span class="no">(6.8)</span></div>
+<p>Lingkar luar (LOO, 56 lipatan) mengestimasi kinerja; lingkar dalam (5-lipat) memilih λ. Karena seluruh prosedur, termasuk pemilihan λ dan standardisasi, diulang tanpa subjek uji, estimasi kinerja hampir tak bias untuk model yang dilatih dengan n − 1 subjek. LOO memaksimalkan data latih pada n kecil; varians estimasinya ditangani dengan interval kepercayaan dan uji permutasi. Model akhir untuk ditampilkan (bobot, prediksi file tak berlabel) dilatih pada seluruh 56 subjek dengan λ* dari CV seluruh data.</p>
+
+<h3 id="p6-8">6.8 Metrik kinerja</h3>
+<p>Dengan ambang 0,5, prediksi ŷ<sub>s</sub> = 1 bila p̂<sub>s</sub> ≥ 0,5. Dari matriks kebingungan (TP, FN, TN, FP; positif = MDD):</p>
+<div class="eq"><span class="ex">Akurasi = \frac{TP + TN}{n},&nbsp; Sens = \frac{TP}{TP + FN},&nbsp; Spes = \frac{TN}{TN + FP},&nbsp; BA = \frac{Sens + Spes}{2},&nbsp; PPV = \frac{TP}{TP + FP},&nbsp; NPV = \frac{TN}{TN + FN}</span><span class="no">(6.9)</span></div>
+<p><b>Pembanding:</b> model yang selalu menebak kelas mayoritas memperoleh akurasi max(n<sub>D</sub>, n<sub>H</sub>)/n = 29/56 = 51,8% dan akurasi seimbang 50%. Akurasi seimbang tidak dipengaruhi proporsi kelas, sehingga dipakai sebagai statistik uji permutasi. PPV dan NPV bergantung pada prevalensi; di klinik (prevalensi MDD jauh di bawah 52%) PPV akan jauh lebih rendah daripada di sampel ini.</p>
+
+<h3 id="p6-9">6.9 ROC dan AUC</h3>
+<div class="eq"><span class="ex">ROC: { (1 − Spes(τ), Sens(τ)) : τ ∈ [0, 1] },&nbsp;&nbsp;&nbsp; AUC = \frac{1}{n<sub>D</sub>n<sub>H</sub>} <span class="big-op">Σ</span><sub>i∈D</sub> <span class="big-op">Σ</span><sub>j∈H</sub> [ 𝟙(p̂<sub>i</sub> &gt; p̂<sub>j</sub>) + ½ 𝟙(p̂<sub>i</sub> = p̂<sub>j</sub>) ]</span><span class="no">(6.10)</span></div>
+<p>Kurva ROC menggambarkan semua ambang sekaligus. AUC adalah probabilitas bahwa seorang pasien MDD acak mendapat skor lebih tinggi daripada seorang sehat acak; 0,5 = peluang, 1 = pemisahan sempurna. AUC identik dengan statistik U Mann–Whitney dibagi n<sub>D</sub>n<sub>H</sub>, dan dihitung di sini dengan aturan trapesium atas titik ROC.</p>
+
+<h3 id="p6-10">6.10 Interval kepercayaan</h3>
+<p><b>Akurasi, sensitivitas, spesifisitas</b> adalah proporsi binomial; interval skor Wilson berperilaku baik pada n kecil dan proporsi dekat 0 atau 1:</p>
+<div class="eq"><span class="ex">CI = \frac{p̂ + \frac{z²}{2n} ± z<span class="sq">√<span class="rt">\frac{p̂(1 − p̂)}{n} + \frac{z²}{4n²}</span></span>}{1 + \frac{z²}{n}},&nbsp;&nbsp; z = 1,96</span><span class="no">(6.11)</span></div>
+<p><b>AUC</b>: galat baku Hanley &amp; McNeil (1982):</p>
+<div class="eq"><span class="ex">SE(A) = <span class="sq">√<span class="rt">\frac{A(1 − A) + (n<sub>D</sub> − 1)(Q<sub>1</sub> − A²) + (n<sub>H</sub> − 1)(Q<sub>2</sub> − A²)}{n<sub>D</sub> n<sub>H</sub>}</span></span>,&nbsp;&nbsp; Q<sub>1</sub> = \frac{A}{2 − A},&nbsp; Q<sub>2</sub> = \frac{2A²}{1 + A}</span><span class="no">(6.12)</span></div>
+<p>Interval A ± 1,96·SE dipotong ke [0, 1]. Interval yang memuat 0,5 berarti tidak ada bukti diskriminasi di atas peluang.</p>
+
+<h3 id="p6-11">6.11 Uji permutasi</h3>
+<p>H<sub>0</sub>: label dapat dipertukarkan terhadap fitur. Label diacak B kali (pengacakan Fisher–Yates dengan PRNG mulberry32 ber-seed 12345 agar dapat diulang), dan <b>seluruh</b> prosedur LOO bersarang dijalankan ulang untuk setiap pengacakan:</p>
+<div class="eq"><span class="ex">p<sub>perm</sub> = \frac{1 + #\{ b : BA<sub>b</sub> ≥ BA<sub>obs</sub> \}}{1 + B}</span><span class="no">(6.13)</span></div>
+<p>Uji ini tidak mengasumsikan distribusi apa pun dan secara otomatis memperhitungkan optimisme dari pemilihan λ, karena pemilihan itu juga diulang pada data acak. Penambahan 1 pada pembilang dan penyebut membuat p tidak pernah 0 (Phipson &amp; Smyth, 2010). Dengan B = 100, p terkecil yang dapat dicapai ≈ 0,0099; galat Monte Carlo p ≈ √(p(1−p)/B).</p>
+
+<h3 id="p6-12">6.12 Hasil pada data</h3>
+<div class="live"><span class="lt">Hasil pada data</span><div id="o6"></div></div>
+
+<h3 id="p6-13">6.13 Pertanyaan penguji</h3>
+<div class="qa">
+<details><summary>Mengapa regresi logistik, bukan SVM, random forest, atau deep learning?</summary><p>Dengan 56 subjek, model berkapasitas tinggi hampir pasti overfitting dan estimasi kinerjanya sangat bervariasi. Bila fitur linear sederhana tidak memisahkan kelompok sama sekali (Poin 5, |d| ≤ 0,48), model non-linear tidak dapat menciptakan informasi yang tidak ada. Regresi logistik memberi probabilitas dan bobot yang dapat ditafsirkan.</p></details>
+<details><summary>Mengapa akurasi di bawah 50% padahal pembanding 52%?</summary><p>Pada data tanpa sinyal, LOO cenderung memberi akurasi sedikit di bawah peluang: setiap subjek yang dikeluarkan menggeser rata-rata kelas latih menjauhi dirinya sendiri. Interval 34–59% memuat 50% dan 52%, dan uji permutasi p = 0,41; jadi hasilnya setara peluang.</p></details>
+<details><summary>Mengapa LOO bersarang, bukan satu kali pembagian 80/20?</summary><p>Pembagian tunggal pada n = 56 hanya memberi ±11 subjek uji, sehingga estimasi sangat bergantung pada pembagian acak itu. LOO memakai semua subjek sebagai data uji, dan lingkar dalam memastikan pemilihan λ tidak melihat subjek uji.</p></details>
+<details><summary>Banyak makalah melaporkan akurasi &gt; 90% pada dataset ini. Mengapa hasil di sini jauh berbeda?</summary><p>Umumnya karena validasi di tingkat potongan: potongan dari subjek yang sama ada di data latih dan uji, sehingga model mengenali identitas subjek atau rekaman, bukan diagnosis. Selain itu fitur sering dipilih pada seluruh data dan derau instrumen yang berbeda per kelompok (Poin 2) dapat dipelajari sebagai “penanda”. Validasi tingkat subjek tanpa kebocoran menghilangkan semua keuntungan ini.</p></details>
+<details><summary>Apa arti uji permutasi p = 0,41?</summary><p>41% dari pengacakan label menghasilkan akurasi seimbang setinggi atau lebih tinggi dari hasil sebenarnya. Hasil sebenarnya tidak dapat dibedakan dari model yang belajar dari label acak.</p></details>
+<details><summary>Mengapa λ dipilih dengan log-loss, bukan akurasi?</summary><p>Akurasi pada lipatan kecil bersifat diskret dan sangat berderau; log-loss kontinu, menghargai probabilitas yang terkalibrasi, sehingga pemilihan λ lebih stabil.</p></details>
+<details><summary>Bisakah ambang selain 0,5 memperbaiki hasil?</summary><p>Ambang menggeser keseimbangan sensitivitas–spesifisitas di sepanjang kurva ROC, tetapi tidak dapat mengubah AUC. Dengan AUC 0,47 tidak ada ambang yang memberi sensitivitas dan spesifisitas tinggi bersamaan; memilih ambang setelah melihat hasil juga merupakan bentuk kebocoran.</p></details>
+</div>
+<h3 id="p6-14">6.14 Butir kunci</h3>
+<ol class="key">
+<li>Regresi logistik L2, Newton–Raphson; standardisasi dan imputasi dari data latih saja.</li>
+<li>λ dipilih dengan CV 5-lipat berstrata (log-loss) di dalam setiap lipatan LOO luar: tidak ada kebocoran.</li>
+<li>Metrik dilaporkan dengan CI (Wilson, Hanley–McNeil) dan dibandingkan dengan pembanding kelas mayoritas.</li>
+<li>Uji permutasi mengulang seluruh prosedur pada label acak dan memberi p tanpa asumsi distribusi.</li>
+<li>Pada data ini akurasi 46% [34–59%], AUC 0,47 [0,32–0,63], p<sub>perm</sub> = 0,41: setara peluang.</li>
+</ol>
+<div class="navb"><a class="btn ghost" href="#p5">← Poin 5</a><a class="btn" href="#p7">Poin 7 · Kesimpulan →</a></div>
+</div></section>
